@@ -1,0 +1,31 @@
+name: CardLens checks
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  regression:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    env:
+      CARDLENS_OFFLINE: "1"
+      MS_TELEMETRY: "0"
+      LLM_ENABLED: "0"
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements*.txt
+      - run: python -m pip install -r requirements-dev.txt
+      - run: ruff check --select E9,F app tests scripts deploy
+      - run: python -m pytest -q tests
+      - run: python -m scripts.init_db
+      - run: node --input-type=module --check < web/main.js
+      - run: node --input-type=module --check < web/icons.js

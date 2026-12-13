@@ -1,7 +1,6 @@
 """CardLens ACP bridge. No message content, sender IDs or keys in logs."""
 from datetime import datetime,timezone
 from uuid import uuid4
-from pathlib import Path
 import argparse,asyncio,os,hmac,time
 from dotenv import load_dotenv
 import httpx
