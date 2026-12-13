@@ -40,7 +40,9 @@ def parse_intent(text,ai=None):
     elif names:task='details'
     elif scene:task='compare'
     else:task=(ai or {}).get('task','compare')
-    if ai and not scene:scene=ai['scene']
+    if ai and not scene and task=='compare' and not re.search('cashback|reward|返现',t):
+        scene=ai['scene']
+    if task!='compare':scene='other'
     return dict(task=task,scene=scene or 'other',amount=amount,currency=curr,cards=names,
         rewards=bool(re.search('含返现|算上返现|with cashback|include rewards|after rewards',t)),
         zh=bool(re.search(r'[\u4e00-\u9fff]',t)))
