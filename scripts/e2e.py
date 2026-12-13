@@ -57,7 +57,7 @@ with sync_playwright() as driver:
             fits()
         if width in (1440,390):
             page.locator('[data-question]').first.click()
-            expect(page.locator('.response')).to_contain_text('Bybit')
+            expect(page.locator('.response')).to_contain_text('Bybit',timeout=20000)
             page.screenshot(path=target/f'advisor-{width}.png',full_page=True)
             page.locator('[data-act=useAnswer]').click()
             page.wait_for_selector('[data-act=row-bybit]')

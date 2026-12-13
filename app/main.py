@@ -59,6 +59,7 @@ class Question(Strict):
     text:str=Field(min_length=2,max_length=360)
     lang:str|None=Field(default=None,pattern='^(en|zh)$')
 
+@app.head('/api/health')
 @app.get('/api/health')
 def health():return {'ok':True,'editions':len(CARDS)}
 
@@ -100,6 +101,7 @@ def report(q:Observation):
     if not write('report',row):raise HTTPException(409)
     return {'status':'pending','observation':row}
 
+@app.head('/')
 @app.get('/')
 def root():return FileResponse(ROOT/'web/index.html')
 app.mount('/assets',StaticFiles(directory=ROOT/'web'),name='assets')

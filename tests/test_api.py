@@ -9,6 +9,11 @@ from app import community
 
 client=TestClient(app)
 
+@pytest.mark.parametrize('path', ['/', '/api/health'])
+def test_link_checker(path):
+    response=client.head(path)
+    assert response.status_code==200 and not response.content
+
 @pytest.fixture(autouse=True)
 def db(monkeypatch,tmp_path):
     buckets.clear()
