@@ -1,4 +1,5 @@
 """Decimal fee engine. Never let a missing rate participate in ranking."""
+
 from datetime import date, datetime, timezone
 from decimal import Decimal as D, ROUND_HALF_UP
 from typing import Annotated, Literal
@@ -6,188 +7,306 @@ from pydantic import BaseModel, ConfigDict, Field, field_validator, model_valida
 from .rates import CCY, convert, latest
 from .catalog import CARDS, OFFERS
 
-Money = Annotated[D, Field(ge=0,le=100000000,decimal_places=8,allow_inf_nan=False)]
-Pct = Annotated[D, Field(ge=0,le=100,decimal_places=6,allow_inf_nan=False)]
+Money = Annotated[D, Field(ge=0, le=100000000, decimal_places=8, allow_inf_nan=False)]
+Pct = Annotated[D, Field(ge=0, le=100, decimal_places=6, allow_inf_nan=False)]
 Z = D(0)
-SCENES = ('ai','daily','japan','uk','travel','shop','games','other')
+SCENES = ("ai", "daily", "japan", "uk", "travel", "shop", "games", "other")
 
-def fmt(x,n=6):
-    if x is None: return None
-    d=x.quantize(D(1).scaleb(-n),rounding=ROUND_HALF_UP)
-    if not d: return "0"
-    return format(d,'f').rstrip('0').rstrip('.') if n else str(d)
+
+def fmt(x, n=6):
+    if x is None:
+        return None
+    d = x.quantize(D(1).scaleb(-n), rounding=ROUND_HALF_UP)
+    if not d:
+        return "0"
+    return format(d, "f").rstrip("0").rstrip(".") if n else str(d)
+
 
 class Strict(BaseModel):
-    model_config=ConfigDict(extra='forbid',str_strip_whitespace=True)
+    model_config = ConfigDict(extra="forbid", str_strip_whitespace=True)
+
 
 class Spend(Strict):
     amount: Money = Field(gt=0)
-    currency: str='USD'
-    source: str='USD'
-    scene: str='other'
-    cards:list[str]=Field(default_factory=list,max_length=32)
-    funding:Literal['balance','USDC','USDT','quoted']='balance'
-    chain:Literal['Solana','Ethereum','Base','Arbitrum','Tron','Polygon']='Solana'
-    gas: Money | None=None
-    topup_pct: Pct | None=None
-    conversion_pct: Pct | None=None
+    currency: str = "USD"
+    source: str = "USD"
+    scene: str = "other"
+    cards: list[str] = Field(default_factory=list, max_length=32)
+    funding: Literal["balance", "USDC", "USDT", "quoted"] = "balance"
+    chain: Literal["Solana", "Ethereum", "Base", "Arbitrum", "Tron", "Polygon"] = (
+        "Solana"
+    )
+    gas: Money | None = None
+    topup_pct: Pct | None = None
+    conversion_pct: Pct | None = None
     # Explicit terms for an individual card only, never shared across a shortlist.
-    quote_fx: Pct | None=None
-    infini_confirm:bool=False
-    monthly:Money=Field(default=D('500'),gt=0)
-    previous:Money=Z
-    tier:Literal['standard','premium','private']='standard'
-    rewards:bool=False
-    new:bool=False
-    welcome:bool=False
-    mcc:str=Field(default='',pattern=r'^([0-9]{4})?$')
+    quote_fx: Pct | None = None
+    infini_confirm: bool = False
+    monthly: Money = Field(default=D("500"), gt=0)
+    previous: Money = Z
+    tier: Literal["standard", "premium", "private"] = "standard"
+    rewards: bool = False
+    new: bool = False
+    welcome: bool = False
+    mcc: str = Field(default="", pattern=r"^([0-9]{4})?$")
 
-    @field_validator('currency','source')
+    @field_validator("currency", "source")
     @classmethod
-    def known_currency(cls,v):
-        if v not in CCY: raise ValueError('Unsupported currency')
+    def known_currency(cls, v):
+        if v not in CCY:
+            raise ValueError("Unsupported currency")
         return v
 
-    @model_validator(mode='after')
+    @model_validator(mode="after")
     def valid(self):
         if self.scene not in SCENES or any(k not in CARDS for k in self.cards):
-            raise ValueError('Unknown scene or edition')
-        if self.quote_fx is not None and len(self.cards)!=1:
-            raise ValueError('Apply one FX quote to one card only')
-        if self.funding=='quoted' and (self.conversion_pct is None or self.topup_pct is None or self.gas is None):
-            raise ValueError('Enter all quoted funding costs')
-        if self.funding in ('USDC','USDT') and self.source!='USD':
-            raise ValueError('Use USD equivalent for stablecoin inputs')
+            raise ValueError("Unknown scene or edition")
+        if self.quote_fx is not None and len(self.cards) != 1:
+            raise ValueError("Apply one FX quote to one card only")
+        if self.funding == "quoted" and (
+            self.conversion_pct is None or self.topup_pct is None or self.gas is None
+        ):
+            raise ValueError("Enter all quoted funding costs")
+        if self.funding in ("USDC", "USDT") and self.source != "USD":
+            raise ValueError("Use USD equivalent for stablecoin inputs")
         return self
 
-def get_card_rewards(key,scene,amount,prior,tier):
+
+def get_card_rewards(key, scene, amount, prior, tier):
     """Reward value at credit. The caller must opt in to merchant eligibility."""
+
     def eligible(cap):
-        return max(Z,min(amount,D(cap)-prior))
-    if key=='kast':
-        cap,pct,_=KAST[tier]
-        return eligible(cap)*D(pct)/100
-    if key=='ethena':
-        return (eligible(2500)*D('.04')+(eligible(4000)-eligible(2500))*D('.01')) if amount>=1 else Z
-    if key=='cashi':
-        if scene=='shop': return eligible(500)*D('.02')
-        if scene=='travel': return eligible(2000)*D('.01') if amount<=2000 else Z
+        return max(Z, min(amount, D(cap) - prior))
+
+    if key == "kast":
+        cap, pct, _ = KAST[tier]
+        return eligible(cap) * D(pct) / 100
+    if key == "ethena":
+        return (
+            (eligible(2500) * D(".04") + (eligible(4000) - eligible(2500)) * D(".01"))
+            if amount >= 1
+            else Z
+        )
+    if key == "cashi":
+        if scene == "shop":
+            return eligible(500) * D(".02")
+        if scene == "travel":
+            return eligible(2000) * D(".01") if amount <= 2000 else Z
         return None
-    if key.startswith("krak"): return Z
+    if key.startswith("krak"):
+        return Z
     return None
 
-KAST={'standard':(2000,'1.5',0),'premium':(10000,'2',1000),'private':(40000,'3',10000)}
 
-def fee_for_funding(q,card,settled):
-    if q.funding=='balance': return Z,Z,Z,None
-    if q.gas is None: return None,None,None,'gas'
-    if q.funding=='quoted':
-        swap=settled*q.conversion_pct/100
-        return (settled+swap)*q.topup_pct/100,swap,q.gas,None
-    key=card['id']
-    if key.startswith("jupiter") and q.chain=='Solana':
-        if settled<3: return None,None,q.gas,'minimum'
+KAST = {
+    "standard": (2000, "1.5", 0),
+    "premium": (10000, "2", 1000),
+    "private": (40000, "3", 10000),
+}
+
+
+def fee_for_funding(q, card, settled):
+    if q.funding == "balance":
+        return Z, Z, Z, None
+    if q.gas is None:
+        return None, None, None, "gas"
+    if q.funding == "quoted":
+        swap = settled * q.conversion_pct / 100
+        return (settled + swap) * q.topup_pct / 100, swap, q.gas, None
+    key = card["id"]
+    if key.startswith("jupiter") and q.chain == "Solana":
+        if settled < 3:
+            return None, None, q.gas, "minimum"
         # Values are in pre-acquired USD equivalent. No token market pricing.
-        return Z,Z,q.gas,None
-    if key=='kast' and not ((q.chain=='Tron' and q.funding!='USDT') or (q.chain=='Base' and q.funding!='USDC')):
-        return Z,Z,q.gas,None
-    return None,None,q.gas,'route'
+        return Z, Z, q.gas, None
+    if key == "kast" and not (
+        (q.chain == "Tron" and q.funding != "USDT")
+        or (q.chain == "Base" and q.funding != "USDC")
+    ):
+        return Z, Z, q.gas, None
+    return None, None, q.gas, "route"
 
-def calculate_spending_cost(q,card,fx):
-    key=card['id']
-    usd=lambda v:convert(v,'USD',q.source,fx)
-    base=convert(q.amount,q.currency,q.source,fx)
-    basis=convert(q.amount,q.currency,'USD',fx)
-    cross=card['settlement']!=q.currency
-    missing=[]
-    flags=[]
+
+def calculate_spending_cost(q, card, fx):
+    key = card["id"]
+    usd = lambda v: convert(v, "USD", q.source, fx)
+    base = convert(q.amount, q.currency, q.source, fx)
+    basis = convert(q.amount, q.currency, "USD", fx)
+    cross = card["settlement"] != q.currency
+    missing = []
+    flags = []
+
     def unknown(why):
         missing.append(why)
         return None
+
     def literal(v):
         return D(v) if v is not None else None
-    if not card['settlement'] or card['purchase'] is None:
-        missing.append('schedule')
-    if card.get('conflict') and not q.infini_confirm: missing.append('conflict')
-    if card.get('conflict') and q.infini_confirm: flags.append('confirmed')
-    if fx.get('stale') and (cross or q.source!=q.currency): missing.append('stale')
-    if (datetime.now(timezone.utc).date()-date.fromisoformat(card['checked'])).days>45: missing.append('age')
-    if key=='cashi' and basis+q.previous>20000: missing.append('limit')
-    if key=='bybit' and convert(basis+q.previous,'USD','EUR',fx)>10000: missing.append('limit')
-    if key=='jupiter-dcs' and basis>50000: missing.append('limit')
-    percent=literal(card['fx']) if cross else Z
-    if cross and q.quote_fx is not None:
-        percent=q.quote_fx
-        flags.append('override')
-    if cross and percent is None: unknown('fx')
-    fx_fee=base*percent/100 if percent is not None else None
-    purchase=base*D(card['purchase'])/100 if card['purchase'] is not None else None
-    small=usd(D('.10')) if key=='kast' and cross and basis<25 else Z
-    member=Z
-    if key=='kast':
-        member=usd(D(KAST[q.tier][2])/12*min(D(1),basis/q.monthly))
-        if q.tier!='standard': flags.append('allocated')
-    elif card['annual'] is None and card['monthly'] is None:
-        member=unknown('membership')
-    # Yearly and monthly prices are alternative schedules for the modeled editions.
-    elif card['annual'] or card['monthly']:
-        monthly=D(card['monthly']) if card['monthly'] is not None else D(card['annual'])/12
-        member=usd(monthly*min(D(1),basis/q.monthly))
-    opening=Z
-    credit=Z
-    if q.new:
-        activation=card.get('activation',card['virtual'])
-        if activation is None: opening=unknown('opening')
-        else: opening=convert(D(activation),card['settlement'],q.source,fx)
-        if q.welcome and key=='cashi':
-            credit=usd(min(D(5),basis))
-            flags.append('credit')
-        elif q.welcome: flags.append('noWelcome')
-    excluded=q.mcc in {'6010','6011','6051','4829','7995','6540','6211','6300','9311'}
-    reward=Z
-    if q.rewards:
-        if excluded: flags.append('mcc')
-        else:
-            earned=get_card_rewards(key,q.scene,basis,q.previous,q.tier)
-            if earned is None:
-                reward=unknown('reward')
-            else:
-                reward=usd(earned)
-                if key in ('cashi','ethena') and earned: flags.append('noncash')
-    total=None
-    deposit=swap=gas=None
-    if purchase is not None and fx_fee is not None:
-        deposit,swap,gas,err=fee_for_funding(q,card,base+purchase+fx_fee+small)
-        if err: missing.append(err)
-        if q.funding=='quoted':flags.append('custom')
-    parts={'base':base,'fx':fx_fee,'purchase':purchase,'small':small,'deposit':deposit,'conversion':swap,'gas':gas,'membership':member,'opening':opening}
-    if not [x for x in missing if x!='reward'] and all(v is not None for v in parts.values()):
-        total=sum(parts.values())
-    net=total-reward-credit if total is not None and reward is not None else None
-    regular=net-opening+credit if net is not None else None
-    band=None
-    if card.get('fxRange') and cross and percent is None:
-        band=[fmt(base*D(x)/100+small) for x in card['fxRange']]
-    return dict(id=key,parts={k:fmt(v,8) for k,v in parts.items()},missing=missing,flags=flags,
-        gross=fmt(total,8),cashback=fmt(reward,8),welcome=fmt(credit,8),net=fmt(net,8),ongoing=fmt(regular,8),
-        rate=fmt(net/q.amount,10) if net is not None else None,reference=fmt(base/q.amount,10),
-        loss=fmt(net-base,8) if net is not None else None,
-        pct=fmt((net-base)*100/base) if net is not None else None,fxBand=band,rank=None,_order=net)
 
-def compare_cards(q,fx=None):
-    fx=fx or latest()
-    rows=[calculate_spending_cost(q,CARDS[k],fx) for k in dict.fromkeys(q.cards or CARDS)]
-    rows.sort(key=lambda r: (r['_order'] is None,r['_order'] or Z,r['id']))
-    last=None
-    rank=None
-    for i,row in enumerate(rows):
-        val=row.pop('_order')
+    if not card["settlement"] or card["purchase"] is None:
+        missing.append("schedule")
+    if card.get("conflict") and not q.infini_confirm:
+        missing.append("conflict")
+    if card.get("conflict") and q.infini_confirm:
+        flags.append("confirmed")
+    if fx.get("stale") and (cross or q.source != q.currency):
+        missing.append("stale")
+    if (
+        datetime.now(timezone.utc).date() - date.fromisoformat(card["checked"])
+    ).days > 45:
+        missing.append("age")
+    if key == "cashi" and basis + q.previous > 20000:
+        missing.append("limit")
+    if key == "bybit" and convert(basis + q.previous, "USD", "EUR", fx) > 10000:
+        missing.append("limit")
+    if key == "jupiter-dcs" and basis > 50000:
+        missing.append("limit")
+    percent = literal(card["fx"]) if cross else Z
+    if cross and q.quote_fx is not None:
+        percent = q.quote_fx
+        flags.append("override")
+    if cross and percent is None:
+        unknown("fx")
+    fx_fee = base * percent / 100 if percent is not None else None
+    purchase = (
+        base * D(card["purchase"]) / 100 if card["purchase"] is not None else None
+    )
+    small = usd(D(".10")) if key == "kast" and cross and basis < 25 else Z
+    member = Z
+    if key == "kast":
+        member = usd(D(KAST[q.tier][2]) / 12 * min(D(1), basis / q.monthly))
+        if q.tier != "standard":
+            flags.append("allocated")
+    elif card["annual"] is None and card["monthly"] is None:
+        member = unknown("membership")
+    # Yearly and monthly prices are alternative schedules for the modeled editions.
+    elif card["annual"] or card["monthly"]:
+        monthly = (
+            D(card["monthly"])
+            if card["monthly"] is not None
+            else D(card["annual"]) / 12
+        )
+        member = usd(monthly * min(D(1), basis / q.monthly))
+    opening = Z
+    credit = Z
+    if q.new:
+        activation = card.get("activation", card["virtual"])
+        if activation is None:
+            opening = unknown("opening")
+        else:
+            opening = convert(D(activation), card["settlement"], q.source, fx)
+        if q.welcome and key == "cashi":
+            credit = usd(min(D(5), basis))
+            flags.append("credit")
+        elif q.welcome:
+            flags.append("noWelcome")
+    excluded = q.mcc in {
+        "6010",
+        "6011",
+        "6051",
+        "4829",
+        "7995",
+        "6540",
+        "6211",
+        "6300",
+        "9311",
+    }
+    reward = Z
+    if q.rewards:
+        if excluded:
+            flags.append("mcc")
+        else:
+            earned = get_card_rewards(key, q.scene, basis, q.previous, q.tier)
+            if earned is None:
+                reward = unknown("reward")
+            else:
+                reward = usd(earned)
+                if key in ("cashi", "ethena") and earned:
+                    flags.append("noncash")
+    total = None
+    deposit = swap = gas = None
+    if purchase is not None and fx_fee is not None:
+        deposit, swap, gas, err = fee_for_funding(
+            q, card, base + purchase + fx_fee + small
+        )
+        if err:
+            missing.append(err)
+        if q.funding == "quoted":
+            flags.append("custom")
+    parts = {
+        "base": base,
+        "fx": fx_fee,
+        "purchase": purchase,
+        "small": small,
+        "deposit": deposit,
+        "conversion": swap,
+        "gas": gas,
+        "membership": member,
+        "opening": opening,
+    }
+    if not [x for x in missing if x != "reward"] and all(
+        v is not None for v in parts.values()
+    ):
+        total = sum(parts.values())
+    net = total - reward - credit if total is not None and reward is not None else None
+    regular = net - opening + credit if net is not None else None
+    band = None
+    if card.get("fxRange") and cross and percent is None:
+        band = [fmt(base * D(x) / 100 + small) for x in card["fxRange"]]
+    return dict(
+        id=key,
+        parts={k: fmt(v, 8) for k, v in parts.items()},
+        missing=missing,
+        flags=flags,
+        gross=fmt(total, 8),
+        cashback=fmt(reward, 8),
+        welcome=fmt(credit, 8),
+        net=fmt(net, 8),
+        ongoing=fmt(regular, 8),
+        rate=fmt(net / q.amount, 10) if net is not None else None,
+        reference=fmt(base / q.amount, 10),
+        loss=fmt(net - base, 8) if net is not None else None,
+        pct=fmt((net - base) * 100 / base) if net is not None else None,
+        fxBand=band,
+        rank=None,
+        _order=net,
+    )
+
+
+def compare_cards(q, fx=None):
+    fx = fx or latest()
+    rows = [
+        calculate_spending_cost(q, CARDS[k], fx)
+        for k in dict.fromkeys(q.cards or CARDS)
+    ]
+    rows.sort(key=lambda r: (r["_order"] is None, r["_order"] or Z, r["id"]))
+    last = None
+    rank = None
+    for i, row in enumerate(rows):
+        val = row.pop("_order")
         if val is not None:
-            if val!=last: rank=i+1
-            row['rank']=rank
-            last=val
-    return dict(rows=rows,best=[r['id'] for r in rows if r['rank']==1],query=q.model_dump(mode='json'),fx=fx)
+            if val != last:
+                rank = i + 1
+            row["rank"] = rank
+            last = val
+    return dict(
+        rows=rows,
+        best=[r["id"] for r in rows if r["rank"] == 1],
+        query=q.model_dump(mode="json"),
+        fx=fx,
+    )
+
 
 def offers_today(day=None):
-    today=(day or datetime.now(timezone.utc).date()).isoformat()
-    return [{**r,'status':'expired' if r['expires'] and r['expires']<today else 'listed' if r['expires'] else 'undated'} for r in OFFERS]
+    today = (day or datetime.now(timezone.utc).date()).isoformat()
+    return [
+        {
+            **r,
+            "status": "expired"
+            if r["expires"] and r["expires"] < today
+            else "listed"
+            if r["expires"]
+            else "undated",
+        }
+        for r in OFFERS
+    ]
