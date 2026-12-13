@@ -6,6 +6,7 @@ import argparse,asyncio,os,hmac,time
 from dotenv import load_dotenv
 import httpx
 from uagents import Agent,Context,Protocol
+import uagents.asgi
 from uagents.registration import AlmanacApiRegistrationPolicy
 from uagents_core.contrib.protocols.chat import ChatMessage,ChatAcknowledgement,TextContent,chat_protocol_spec
 from uagents_core.identity import Identity
@@ -65,9 +66,12 @@ async def receive(ctx,sender,msg,*,real=False,worker=specialist,deadline=15):
 
 def create_agent():
     profile()
+    # uAgents 0.26.1 starts its mailbox poller as a background task. Its
+    # loop needs a long-lived server too. Keep Inspector local, behind SSH.
+    uagents.asgi.HOST = '127.0.0.1'
     agent=Agent(name='CardLens',port=int(os.getenv('AGENT_PORT','8101')),seed=os.environ['AGENT_SEED'],
         mailbox=True,registration_policy=AlmanacApiRegistrationPolicy(),
-        enable_agent_inspector=os.getenv('AGENT_INSPECTOR')=='1',
+        enable_agent_inspector=True,
         readme_path=str(ROOT/'docs/AGENT.md'),description='Compare a purchase across crypto cards with daily fiat FX, exact fee arithmetic and issuer links.',report_events=False,store_message_history=False)
     protocol=Protocol(spec=chat_protocol_spec)
     @protocol.on_message(ChatMessage)
