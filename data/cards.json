@@ -1,0 +1,484 @@
+[
+  {
+    "id": "jupiter",
+    "name": "Jupiter Card",
+    "edition": "Rain",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://support.jup.ag/"
+    ],
+    "note": [
+      "Residence sets the issuer. Solana direct deposits start at $3. Other networks cost at least $0.30 plus gas. Check rewards in the app.",
+      "居住地决定发行方。Solana 直接充值最低 3 美元，其他网络至少收 0.30 美元另加链费，奖励请在应用核对。"
+    ],
+    "issuer": "Rain",
+    "settlement": "USD",
+    "region": "Selected markets · 按居住地核验",
+    "kyc": "18+ · ID",
+    "network": "Visa",
+    "assets": "USDC, USDT",
+    "chains": "Solana · USDC/USDT",
+    "deposit": "0% · Solana",
+    "monthly": "0",
+    "annual": "0",
+    "purchase": "0",
+    "fx": "1",
+    "limit": "No published spend ceiling · 无消费上限"
+  },
+  {
+    "id": "jupiter-dcs",
+    "name": "Jupiter Card",
+    "edition": "DCS",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://support.jup.ag/"
+    ],
+    "note": [
+      "Residence sets the issuer. Solana direct deposits start at $3. Other networks cost at least $0.30 plus gas. Check rewards in the app.",
+      "居住地决定发行方。Solana 直接充值最低 3 美元，其他网络至少收 0.30 美元另加链费，奖励请在应用核对。"
+    ],
+    "issuer": "DCS",
+    "settlement": "USD",
+    "region": "Selected markets · 按居住地核验",
+    "kyc": "18+ · ID",
+    "network": "Visa",
+    "assets": "USDC, USDT",
+    "chains": "Solana · USDC/USDT",
+    "deposit": "0% · Solana",
+    "monthly": "0",
+    "annual": "0",
+    "purchase": "0",
+    "fx": "1.8",
+    "limit": "$50,000/day · $990,000/year"
+  },
+  {
+    "id": "krak",
+    "name": "Krak Card",
+    "edition": "EEA · Starter",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://support.kraken.com/ca/articles/kraken-card-faqs"
+    ],
+    "note": [
+      "Also sold as Kraken Debit Card. Uses the Mastercard rate. Asset sales include a variable spread. Only a matching pre-funded fiat balance is modeled.",
+      "同款 Kraken Debit Card，按 Mastercard 汇率结算。资产卖出存在可变价差，仅按已持有相应法币余额计算。"
+    ],
+    "settlement": "EUR",
+    "region": "EEA",
+    "kyc": "Verified · 已验证",
+    "network": "Mastercard",
+    "lock": "Starter · 30-day average / 30 日均余额",
+    "monthly": "0",
+    "annual": "0",
+    "apple": true,
+    "google": true,
+    "conversion": "Variable spread · 浮动价差",
+    "purchase": "0",
+    "fx": "0",
+    "reward": "0",
+    "eligibility": "Starter"
+  },
+  {
+    "id": "krak-uk",
+    "name": "Krak Card",
+    "edition": "UK · Starter",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://support.kraken.com/ca/articles/kraken-card-faqs"
+    ],
+    "note": [
+      "Also sold as Kraken Debit Card. Uses the Mastercard rate. Asset sales include a variable spread. Only a matching pre-funded fiat balance is modeled.",
+      "同款 Kraken Debit Card，按 Mastercard 汇率结算。资产卖出存在可变价差，仅按已持有相应法币余额计算。"
+    ],
+    "settlement": "GBP",
+    "region": "UK",
+    "kyc": "Verified · 已验证",
+    "network": "Mastercard",
+    "lock": "Starter · 30-day average / 30 日均余额",
+    "monthly": "0",
+    "annual": "0",
+    "apple": true,
+    "google": true,
+    "conversion": "Variable spread · 浮动价差",
+    "purchase": "0",
+    "fx": "0",
+    "reward": "0",
+    "eligibility": "Starter"
+  },
+  {
+    "id": "ethena",
+    "name": "Ethena Pay",
+    "edition": "Standard",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://pay.ethena.fi/pricing",
+      "https://pay.ethena.fi/faq"
+    ],
+    "note": [
+      "Non-USD cost is typically ~1% from the network, already inclusive. AVAX is valued at credit, subject to price and transfer minimums.",
+      "非美元网络换汇通常约 1%，已含在换汇价中。AVAX 按入账价值估算，受价格和最低划转额影响。"
+    ],
+    "region": "48 markets · 见 FAQ",
+    "settlement": "USD",
+    "virtual": "0",
+    "monthly": "0",
+    "purchase": "0",
+    "foreign": "0",
+    "fxApprox": "1",
+    "withdrawal": "ATM $1 + 0.65%",
+    "reward": "4",
+    "cap": "$2,500 × 4% + $1,500 × 1% / month",
+    "eligibility": "≥ $1 · settled / 已结算 · AVAX",
+    "exclusions": "ATM, transfers, gift cards, taxes, crypto, insurance · 转账、礼卡、税费、加密资产及保险等",
+    "referral": "$30 equivalent · AVAX"
+  },
+  {
+    "id": "cashi",
+    "name": "Cashi",
+    "edition": "New card",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://help.cashi.com/en/articles/14524303-cashi-card-fees-limits",
+      "https://help.cashi.com/en/articles/15653216-how-3-2-1-cashi-cashback-works",
+      "https://help.cashi.com/en/articles/17578851-how-the-5-card-activation-fee-works",
+      "https://cashi.com/terms",
+      "https://help.cashi.com/en/articles/14524267-what-is-cashi"
+    ],
+    "note": [
+      "Only selected monthly services qualify for 3%. No automatic AI subscription reward. Travel and online shopping require a qualifying merchant.",
+      "仅指定月订阅享 3%，不自动套用于 AI 服务。旅行和网购需符合商户要求。"
+    ],
+    "settlement": "USD",
+    "network": "Visa",
+    "assets": "USDC, USDT",
+    "deposit": "0% · digital assets / 数字资产",
+    "activation": "5",
+    "monthly": "0",
+    "purchase": "0",
+    "fx": "1",
+    "reward": "3",
+    "cap": "2% × $500/store · 1% travel ≤ $20/month",
+    "eligibility": "3% selected subscriptions · 2% online · 1% travel / 指定订阅、网购、旅行",
+    "exclusions": "Apple App Store subscriptions · 苹果商店订阅",
+    "welcome": "$5 spending credit · 消费抵扣",
+    "referral": "$5 credit · $50 spend",
+    "limit": "≤ $20,000/month"
+  },
+  {
+    "id": "pulsar",
+    "name": "Pulsar",
+    "edition": "USD · Standard",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://pulsar.money/en/blog/best-virtual-dollar-card-vietnam",
+      "https://pulsar.money/en/blog/stablecoin-card-turkey"
+    ],
+    "note": [
+      "Use the same balance currency for 0% FX. Network sponsorship depends on route. Confirm the current price before spending.",
+      "消费币种与余额一致时免外汇费。网络费用是否减免取决于路径，请核对应用报价。"
+    ],
+    "region": "Vietnam / Türkiye · 官方示例",
+    "settlement": "USD",
+    "virtual": "0",
+    "monthly": "0",
+    "purchase": "0",
+    "fx": "1",
+    "deposit": "0%",
+    "assets": "USDT, USDC",
+    "conversion": "1:1 · matched balance / 同币种"
+  },
+  {
+    "id": "pulsar-eur",
+    "name": "Pulsar",
+    "edition": "EUR · Standard",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://pulsar.money/en/blog/best-virtual-dollar-card-vietnam",
+      "https://pulsar.money/en/blog/stablecoin-card-turkey"
+    ],
+    "note": [
+      "Use the same balance currency for 0% FX. Network sponsorship depends on route. Confirm the current price before spending.",
+      "消费币种与余额一致时免外汇费。网络费用是否减免取决于路径，请核对应用报价。"
+    ],
+    "region": "Vietnam / Türkiye · 官方示例",
+    "settlement": "EUR",
+    "virtual": "0",
+    "monthly": "0",
+    "purchase": "0",
+    "fx": "1",
+    "deposit": "0%",
+    "assets": "EURC",
+    "conversion": "1:1 · matched balance / 同币种"
+  },
+  {
+    "id": "bybit",
+    "name": "Bybit EU Card",
+    "edition": "EU · Tier 1",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://www.bybit.eu/en-EU/help-center/article/Fees-and-Spending-Limits-Bybit-Card",
+      "https://www.bybit.eu/en-EU/help-center/article/How-to-Apply-for-Bybit-Card-EEA"
+    ],
+    "note": [
+      "Mastercard rate plus 0.5% for non-EUR spend. Selling crypto costs 0.9% above the quoted exchange rate with a €1 minimum conversion amount.",
+      "非欧元按 Mastercard 汇率另收 0.5%。使用加密资产时在卖出报价上另加 0.9%，最低转换额 1 欧元。"
+    ],
+    "region": "EEA",
+    "settlement": "EUR",
+    "network": "Mastercard",
+    "annual": "0",
+    "virtual": "0",
+    "physical": "0",
+    "purchase": "0",
+    "fx": "0.5",
+    "conversion": "0.9% + quoted rate / 另加报价价差",
+    "assets": "USDC",
+    "withdrawal": "ATM 2% > €100/mo",
+    "limit": "€10,000/month"
+  },
+  {
+    "id": "kast",
+    "name": "KAST",
+    "edition": "Standard",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://concierge.kast.xyz/hc/en-us/articles/9850062738703-What-Are-the-Fees-and-Conditions-for-KAST-Cards-and-Accounts",
+      "https://concierge.kast.xyz/hc/en-us/articles/11784729022863-Which-Stablecoins-Are-Supported-on-the-KAST-App"
+    ],
+    "note": [
+      "Enter your in-app FX quote for exact ranking. Virtual cards may cost $2 by region. Declines for insufficient balance cost $0.50.",
+      "提供应用内实际外汇费后才能精确排序。部分地区虚拟卡收 2 美元，余额不足拒付收 0.50 美元。"
+    ],
+    "network": "Visa Platinum",
+    "settlement": "USD",
+    "virtualRange": "$0–2",
+    "physical": "0",
+    "delivery": "50",
+    "annual": "0",
+    "assets": "USDC, USDT, PYUSD, RLUSD",
+    "chains": "USDC/USDT · Solana, Ethereum, Polygon, Arbitrum · USDC Base · USDT Tron",
+    "deposit": "0%",
+    "withdrawal": "ATM $3 + 2% + FX",
+    "conversion": "1:1 on supported stablecoins · 支持的稳定币",
+    "purchase": "0",
+    "fxRange": [
+      "0.5",
+      "1.75"
+    ],
+    "small": "$0.10 · non-USD < $25",
+    "reward": "1.5",
+    "cap": "$2,000 spend/month",
+    "eligibility": "Eligible spend · 合资格消费"
+  },
+  {
+    "id": "infini",
+    "name": "Infini Lite",
+    "edition": "Personal · Standard",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://www.infini.money/en/pricing?type=personal",
+      "https://help.infini.money/en/articles/17340045-select-create-and-manage-cards",
+      "https://www.infini.money/en/personal/cards"
+    ],
+    "note": [
+      "Personal pricing lists 0% cross-border, but the help table conflicts. Confirm which applies before ranking. AI rewards and category limits require in-app confirmation.",
+      "个人定价页列明跨境费 0%，与帮助表冲突。请先确认适用规则再排名。AI 奖励和类别额度需在应用核验。"
+    ],
+    "kyc": "Level 1",
+    "settlement": "USD",
+    "virtual": "0",
+    "monthly": "0",
+    "purchase": "0",
+    "fx": "3",
+    "conflict": true,
+    "foreign": "0% / 3% ?",
+    "deposit": "0% · stablecoins / 稳定币",
+    "assets": "USDT, USDC",
+    "withdrawal": "Network gas / 链费",
+    "apple": true,
+    "google": true,
+    "reward": "1.5",
+    "eligibility": "General purchases · 一般合格消费",
+    "limit": "≥ $10 initial funding · 最低初充"
+  },
+  {
+    "id": "infini-pro",
+    "name": "Infini Pro",
+    "edition": "Personal · Standard",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://www.infini.money/en/pricing?type=personal",
+      "https://help.infini.money/en/articles/17340045-select-create-and-manage-cards",
+      "https://www.infini.money/en/personal/cards"
+    ],
+    "note": [
+      "Personal pricing lists 0% cross-border, but the help table conflicts. Confirm which applies before ranking. AI rewards and category limits require in-app confirmation.",
+      "个人定价页列明跨境费 0%，与帮助表冲突。请先确认适用规则再排名。AI 奖励和类别额度需在应用核验。"
+    ],
+    "kyc": "Level 1",
+    "settlement": "USD",
+    "virtual": "0",
+    "monthly": "0",
+    "purchase": "0",
+    "fx": "1",
+    "conflict": true,
+    "foreign": "0% / 1% ?",
+    "deposit": "0% · stablecoins / 稳定币",
+    "assets": "USDT, USDC",
+    "withdrawal": "Network gas / 链费",
+    "apple": false,
+    "google": false,
+    "reward": "1.5",
+    "eligibility": "General purchases · 一般合格消费",
+    "limit": "≥ $10 initial funding · 最低初充"
+  },
+  {
+    "id": "wirex",
+    "name": "Wirex One",
+    "edition": "EEA",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://www.wirexapp.com/legal/one/terms/index.html?hide_support=true",
+      "https://help.wirexapp.com/article/wirex-fees-1379"
+    ],
+    "note": [
+      "The general Wirex fee table may differ from Wirex One. Exchange charges depend on the in-app provider quote.",
+      "通用 Wirex 费表可能与 Wirex One 不同，换汇费取决于应用内服务商报价。"
+    ],
+    "region": "EEA",
+    "issuer": "Wirex · programme / 项目方",
+    "conversion": "Variable · 浮动"
+  },
+  {
+    "id": "startale",
+    "name": "Startale Card",
+    "edition": "International",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://app.startale.com/terms/card-international"
+    ],
+    "note": [
+      "International terms list two ceilings. Confirm both before using a cost estimate. US terms are separate.",
+      "国际条款分别列出两项费用上限，实际执行费率待确认。美国条款另计。"
+    ],
+    "network": "Visa",
+    "settlement": "USD",
+    "foreign": "≤ 1.5%",
+    "fxRange": [
+      "0",
+      "1.5"
+    ],
+    "effective": "2026-10-01"
+  },
+  {
+    "id": "solid",
+    "name": "Solid Card",
+    "edition": "Core",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://www.solid.xyz/"
+    ],
+    "note": [
+      "The Core page advertises rewards, but the issuer FX schedule and exclusions are not confirmed.",
+      "Core 页面列出奖励，发行商外汇费及排除条件未确认。"
+    ],
+    "network": "Visa",
+    "assets": "USDC",
+    "reward": "3",
+    "cap": "$50/month",
+    "annual": "0"
+  },
+  {
+    "id": "plasma",
+    "name": "Plasma One",
+    "edition": "Standard",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-13",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://www.plasma.org/legal/fees",
+      "https://www.plasma.org/compare",
+      "https://www.plasma.org/personal",
+      "https://www.plasma.org/standard"
+    ],
+    "note": [
+      "The Dec 12 fee schedule includes Visa in 2% total. A separate marketing page shows 1%. Verify in the app. XPL rewards excluded.",
+      "12 月 12 日费表列出含 Visa 的 2% 总费率。宣传页写 1%，请以应用报价复核。XPL 奖励未折现。"
+    ],
+    "issuer": "Rain",
+    "network": "Visa",
+    "settlement": "USD",
+    "virtual": "0",
+    "annual": "0",
+    "apple": true,
+    "google": true,
+    "assets": "USDT, USDC",
+    "deposit": "USDT 0% · USDC 0% ≤ $30,000",
+    "purchase": "0",
+    "fx": "2",
+    "reward": "1",
+    "eligibility": "Up to 1% XPL · 最高 1% XPL"
+  }
+]

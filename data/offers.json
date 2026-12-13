@@ -1,0 +1,66 @@
+[
+  {
+    "card": "cashi",
+    "kind": "credit",
+    "value": "5 USD",
+    "title": [
+      "First card activation",
+      "首卡激活"
+    ],
+    "terms": [
+      "Pay $5 from your cash balance. The first card returns $5 as non-transferable Spending Credit for purchases. No extra cash payout.",
+      "现金余额先付 5 美元，首卡返 5 美元消费抵扣金，仅可刷卡使用，不能转账。"
+    ],
+    "region": null,
+    "expires": null,
+    "source": "https://help.cashi.com/en/articles/17578851-how-the-5-card-activation-fee-works"
+  },
+  {
+    "card": "cashi",
+    "kind": "credit",
+    "value": "5%",
+    "title": [
+      "Blizzard purchases",
+      "暴雪消费"
+    ],
+    "terms": [
+      "Eligible charges up to $250, limited to $20 back per calendar month. Replaces regular cashback. Verify the merchant and offer in Cashi.",
+      "符合条件的单笔消费不超过 250 美元，每个自然月最多返 20 美元，与常规返现不叠加，需在 Cashi 确认商户与活动资格。"
+    ],
+    "region": null,
+    "expires": "2026-12-31",
+    "source": "https://help.cashi.com/en/articles/18243274-5-cashback-at-blizzard"
+  },
+  {
+    "card": "ethena",
+    "kind": "token",
+    "value": "30 USD ≈ AVAX",
+    "title": [
+      "Referral · referrer only",
+      "邀请人奖励"
+    ],
+    "terms": [
+      "The inviter can earn an AVAX equivalent when a new referred user passes verification and meets the qualifying activity. Excluded from all rankings.",
+      "受邀新用户通过身份核验并完成指定行为后，邀请人可能获得等值 AVAX，不计入排名。"
+    ],
+    "region": null,
+    "expires": null,
+    "source": "https://pay.ethena.fi/pricing"
+  },
+  {
+    "card": "cashi",
+    "kind": "credit",
+    "value": "5 USD",
+    "title": [
+      "Referral · referrer only",
+      "邀请人奖励"
+    ],
+    "terms": [
+      "A referred friend must make $50 in qualifying card purchases. Separate conditions apply. Never counted as a new card saving.",
+      "受邀好友需完成 50 美元合格消费，另有适用要求。邀请人奖励不计入新卡收益。"
+    ],
+    "region": null,
+    "expires": null,
+    "source": "https://help.cashi.com/en/articles/15641715-how-the-cashi-referral-program-works"
+  }
+]
