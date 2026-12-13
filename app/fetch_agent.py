@@ -12,7 +12,7 @@ from uagents_core.contrib.protocols.chat import ChatMessage,ChatAcknowledgement,
 from uagents_core.identity import Identity
 from .advisor import advise,sensitive
 from .provider import warm_model
-from .rates import ROOT
+from .rates import ROOT, latest
 
 load_dotenv(ROOT/'.env')
 _seen={}
@@ -92,5 +92,6 @@ if __name__=='__main__':
     if a.local_test: print(specialist(a.local_test))
     elif a.profile:print(profile())
     else:
+        latest()
         warm_model()
         create_agent().run()

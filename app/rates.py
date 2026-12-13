@@ -5,7 +5,7 @@ from functools import lru_cache
 from pathlib import Path
 import json
 import os
-from threading import Lock
+from threading import Lock, Thread
 from time import monotonic
 
 import httpx
@@ -28,22 +28,31 @@ def parse(raw, kind, target=None):
         raise ValueError("Invalid rate")
     return dict(date=day.isoformat(), source=FEED+day.isoformat()+QUERY, mode=kind, rates={"USD":D(1),**quotes})
 
+def _refresh_daily():
+    global _prev, _refresh
+    try:
+        r=httpx.get(FEED+'latest'+QUERY, timeout=4)
+        r.raise_for_status()
+        fresh=parse(r.content, 'daily')
+    except (httpx.HTTPError, KeyError, TypeError, ValueError, ArithmeticError):
+        fresh=None
+    with _lock:
+        if fresh and fresh["date"] >= _prev["date"]:
+            _prev=fresh
+            _refresh=monotonic()+3600
+        else:
+            _prev={**_prev,"mode":"cached" if _prev["mode"]!="snapshot" else "snapshot"}
+            _refresh=monotonic()+120
+
 def latest():
+    """Return the last validated quote immediately. Refresh outside the request."""
     global _prev, _refresh
     with _lock:
         if _prev is None:
             _prev = parse((ROOT/'data/rates.json').read_text(), 'snapshot')
         if monotonic() >= _refresh and os.getenv('CARDLENS_OFFLINE') != '1':
-            try:
-                r = httpx.get(FEED+'latest'+QUERY, timeout=3)
-                r.raise_for_status()
-                fresh = parse(r.content,'daily')
-                if fresh["date"] >= _prev["date"]:
-                    _prev=fresh
-                _refresh=monotonic()+3600
-            except (httpx.HTTPError, KeyError, TypeError, ValueError, ArithmeticError):
-                _prev={**_prev,"mode":"cached" if _prev["mode"]!="snapshot" else "snapshot"}
-                _refresh=monotonic()+120
+            _refresh=monotonic()+60
+            Thread(target=_refresh_daily,daemon=True,name="cardlens-fx").start()
         return {**_prev,"stale": (datetime.now(timezone.utc).date()-date.fromisoformat(_prev['date'])).days>5}
 
 @lru_cache(maxsize=128)

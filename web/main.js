@@ -1,4 +1,4 @@
-import {ico,plastic} from './icons.js?v=20261213-2'
+import {ico,plastic} from './icons.js?v=20261213-3'
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const view=$('#view'), modal=$('#sheet')
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
@@ -87,13 +87,20 @@ function readForm(){
  q=o
 }
 
-function cardTitle(key){
+function fxLabel(r){
+ const settlement=cards[r.id].settlement
+ if(!settlement)return unknown()
+ if(settlement===q.currency)return t('Same currency','同币种')+' · '+settlement
+ const rate=r.flags.includes('override')?q.quote_fx:cards[r.id].fx
+ return q.currency+' → '+settlement+' · '+t('FX ','外汇 ')+pct(rate)
+}
+function cardTitle(key,r){
  const c=cards[key]
- return `<div class="cardTitle">${plastic(key)}<div><b>${c.name}</b><small>${c.edition}${key==='kast'&&q.tier!=='standard'?' → '+q.tier:''}</small></div></div>`
+ return `<div class="cardTitle">${plastic(key)}<div><b>${c.name}</b><small>${c.edition}${key==='kast'&&q.tier!=='standard'?' → '+q.tier:''}</small>${r?`<small class="fxBasis">${fxLabel(r)}</small>`:''}</div></div>`
 }
 function resultTable(rows,compact=false){
  const ranked=rows.filter(r=>r.rank)
- return `<div class="panel table"><div class="tr head"><span>${t('Card & plan','卡片与等级')}</span><span>${t('FX cost','外汇成本')}</span><span>${t('Rewards','返还')}</span><span>${t('Net rate','综合费率')}</span><span>${t('Net cost','净成本')} · ${q.source}</span><span></span></div>${ranked.map(r=>`<button data-act="row-${r.id}" class="tr row ${r.rank===1?'topPick':''}"><span class="id"><span class="rank">${r.rank}</span>${cardTitle(r.id)}${r.rank===1?`<span class="badge">${t('Lowest','最低')}</span>`:''}</span><span>${money(r.parts.fx)}</span><span>${q.rewards?money(r.cashback):'—'}</span><span class="${Number(r.pct)<=0?'good':''}">${pct(r.pct)}</span><span class="net">${money(r.net)}</span>${ico('arrow',17)}</button>`).join('')||`<p class="empty">${t('No complete quote. Check missing terms below or adjust your assumptions.','没有可完整估算的卡片。请查看下方缺失条款，或调整选项。')}</p>`}</div>`
+ return `<div class="panel table"><div class="tr head"><span>${t('Card & plan','卡片与等级')}</span><span>${t('FX cost','外汇成本')}</span><span>${t('Rewards','返还')}</span><span>${t('Net rate','综合费率')}</span><span>${t('Net cost','净成本')} · ${q.source}</span><span></span></div>${ranked.map(r=>`<button data-act="row-${r.id}" class="tr row ${r.rank===1?'topPick':''}"><span class="id"><span class="rank">${r.rank}</span>${cardTitle(r.id,r)}${r.rank===1?`<span class="badge">${t('Lowest','最低')}</span>`:''}</span><span>${money(r.parts.fx)}</span><span>${q.rewards?money(r.cashback):'—'}</span><span class="${Number(r.pct)<=0?'good':''}">${pct(r.pct)}</span><span class="net">${money(r.net)}</span>${ico('arrow',17)}</button>`).join('')||`<p class="empty">${t('No complete quote. Check missing terms below or adjust your assumptions.','没有可完整估算的卡片。请查看下方缺失条款，或调整选项。')}</p>`}</div>`
 }
 function drawResults(){
  if(!$('#results')||!quote)return
@@ -113,6 +120,7 @@ function drawResults(){
  const first=quote.rows[0]
  $('#results').innerHTML=`<div class="sectionTitle"><h2>${t('Cost comparison','费用比较')} <em>${ranked.length} / ${quote.rows.length}</em></h2><div>${button(t('Share','分享'),'share','quiet','link')}<select aria-label="Sort" id="sort">${opts(sorters,sort)}</select></div></div>
  <div class="caption">${t('Reference','市场参考')} · ${q.amount} ${q.currency} = ${money(first.parts.base)} ${q.source} · ${q.funding==='balance'?t('Balances already funded','已备齐结算余额'):q.funding} · ${q.rewards?t('Qualifying purchases only','仅计合格消费'):t('Before rewards','未扣返还')} · ${href(quote.fx.source,quote.fx.date)}</div>
+ <p class="basis">${t('Lowest means the smallest net cost for this purchase. Ties share a rank. ATM withdrawals are excluded.','按本次消费的净成本排名，最低可并列。未计入 ATM 取现。')}</p>
  ${resultTable(ranked)}
  ${unranked.length?`<h3>${t('Needs confirmation','需要确认')} <em>${unranked.length}</em></h3><p class="hint">${t('Unknown terms are excluded from ranking. Select a card to see its sources.','条款不明的卡片已排除排名，点击查看来源。')}</p><div class="panel list">${unranked.map(r=>`<button class="uncertain" data-act="row-${r.id}">${cardTitle(r.id)}<span>${r.fxBand?'FX '+money(r.fxBand[0])+' – '+money(r.fxBand[1])+' · ':''}${lang(reasons[r.missing[0]])}</span>${ico('arrow',17)}</button>`).join('')}</div>`:''}
  <p class="hint">${t('Ranks use unrounded figures. Card settlement can differ from the daily reference rate. Check your regional edition.','排名使用未舍入数值。实际结算可能与每日参考价不同，请核实适用版本。')} ${nav('method')}</p>`
@@ -143,13 +151,22 @@ function breakdown(k){
  const denom=extra.reduce((v,[_,n])=>v+Number(n),0)+Number(r.cashback||0)+Number(r.welcome||0)
  const fmtLine=(label,v,cl='')=>`<div class="${cl}"><dt>${label}</dt><dd>${v}</dd></div>`
  const credit=(v)=>v==null?unknown():Number(v)?'− '+money(v):money(0)
+ const excluded=t('Excluded','未计入')
+ const part=(f,v)=>{
+  if(['deposit','conversion','gas'].includes(f)&&q.funding==='balance')return t('Already funded','已有余额')
+  if(f==='opening'&&!q.new)return t('Card already held','已持卡')
+  if(f==='fx'&&c.settlement===q.currency)return t('Same currency','同币种')
+  if(f==='small'&&k!=='kast')return '—'
+  return money(v)
+ }
  sheet(t('Cost breakdown','费用明细'),`${cardTitle(k)}<div class="bigNet"><small>${t('Net cost','净成本')} · ${q.source}</small><strong>${money(r.net)}</strong><span>${pct(r.pct)}</span></div>
+ <p class="basis">${fxLabel(r)} · ${t('Purchase only, no ATM fees.','仅计算刷卡消费，不含 ATM 费用。')} ${r.rank===1?t('Lowest net cost after selected fees and credits.','扣除已选抵扣并计入费用后净成本最低。'):''}</p>
  ${r.missing.concat(r.flags).map(x=>`<p class="notice">${lang(reasons[x])}</p>`).join('')}
  ${denom?`<div class="bar">${extra.concat([['reward',Number(r.cashback)+Number(r.welcome)]]).map(([n,v],i)=>`<span style="width:${Number(v)/denom*100}%;background:${n==='reward'?'#19ad79':['#3762b5','#dc9349','#758cbb','#9e7caf'][i%4]}"></span>`).join('')}</div><small>${t('Fee components in order · credits in green','各项费用按下列顺序排列 · 绿色为抵扣')}</small>`:''}
- <dl>${Object.entries(r.parts).map(([f,v])=>fmtLine(lang(parts[f]),money(v))).join('')}
+ <dl>${Object.entries(r.parts).map(([f,v])=>fmtLine(lang(parts[f]),part(f,v))).join('')}
  ${fmtLine(t('Total required','总资金消耗'),money(r.gross),'total')}
  ${fmtLine(t('Reward value','返还估值'),q.rewards?credit(r.cashback):t('Excluded','未计入'),'good')}
- ${fmtLine(t('Welcome credit','首卡抵扣'),credit(r.welcome),'good')}
+ ${fmtLine(t('Welcome credit','首卡抵扣'),q.new&&q.welcome?credit(r.welcome):excluded,'good')}
  ${fmtLine(t('Ongoing cost','长期净成本'),money(r.ongoing),'total')}
  ${fmtLine(t('Loss vs reference','相对参考价损耗'),money(r.loss))}
  ${fmtLine(t('Effective rate','等效汇率'),r.rate==null?unknown():r.rate+' '+q.source+'/'+q.currency)}</dl>
@@ -212,7 +229,7 @@ function info(){
  [['Scope','使用边界'],['No card applications, payment routing, token quotes or trading are offered. Verify your eligibility and terms where you live. Card designs are illustrative. CardLens has no issuer affiliation.','不受理开卡、支付、代币报价或交易。请按所在地规定核对使用资格和条款。卡面仅供示意，本站与发行方没有隶属关系。']]]
  return heading(lang(paths[page]))+`<article class="panel prose">${paras.map(([h,p])=>`<h2>${lang(h)}</h2><p>${lang(p)}</p>`).join('')}${method?href(data.fx.source,'Frankfurter · '+data.fx.date):button(t('Send feedback','提交反馈'),'feedback','primary')}</article>`
 }
-function render(){
+function render(firstQuote=null){
  seq++
  if(modal.open)modal.close()
  const [p,k]=location.hash.slice(1).split('/')
@@ -220,7 +237,8 @@ function render(){
  frame()
  if(page==='home'||page==='calculator'){
   view.innerHTML=(page==='home'?hero():heading(lang(paths.calculator),t('Set your own funding costs, reward eligibility and spending history.','自定充值成本、返还资格与月消费记录。')))+builder(page==='calculator')
-  funding();compute()
+  funding()
+  if(firstQuote&&firstQuote.query){quote=firstQuote;drawResults()}else compute()
  }else if(page==='compare'){
   view.innerHTML=heading(lang(paths.compare),t('Choose editions to compare their published terms.','选择版本并排查看已公布条款。'))+`<div class="controls"><input type="search" value="${esc(search)}" id="search" aria-label="Search" placeholder="${t('Search cards or issuers','搜索卡片或发行商')}"><select id="filter" aria-label="Settlement">${opts({'':t('All settlement currencies','全部结算币种'),USD:'USD',EUR:'EUR',GBP:'GBP'},filter)}</select>${button(t('View comparison','查看横向对比'),'scroll','primary','down')}</div><div class="panel list" id="directory"></div><div id="side"></div>`
   compare()
@@ -303,13 +321,17 @@ document.addEventListener('submit',async e=>{
 window.addEventListener('hashchange',()=>{window.scrollTo(0,0);render()})
 async function boot(){
  try{
-  data=await api('catalog');cards=data.cards
+  const seed=$('#seed')
+  let bootstrap
+  try{bootstrap=JSON.parse(seed.textContent)}catch{}
+  seed?.remove()
+  data=bootstrap?.catalog||await api('catalog');cards=data.cards
   const u=new URLSearchParams(location.search)
   for(const k of ['source','currency'])if(data.currencies.includes(u.get(k)))q[k]=u.get(k)
   if(Object.hasOwn(scenes,u.get('scene')))q.scene=u.get('scene')
   if(/^\d{1,8}(\.\d{1,8})?$/.test(u.get('amount'))&&Number(u.get('amount'))>0)q.amount=u.get('amount')
   q.cards=[...new Set((u.get('cards')||'').split(',').filter(k=>Object.hasOwn(cards,k)))]
-  render()
+  render(location.search?null:bootstrap?.quote)
  }catch(err){view.textContent=err.message}
 }
 boot()

@@ -14,6 +14,18 @@ def test_link_checker(path):
     response=client.head(path)
     assert response.status_code==200 and not response.content
 
+def test_initial_quote(monkeypatch):
+    import json
+    import re
+    from app.catalog import CARDS
+    monkeypatch.setitem(CARDS['jupiter'],'name','test </script><script>unsafe</script>')
+    page=client.get('/').text
+    assert '<script>unsafe' not in page
+    seed=json.loads(re.search(r'id="seed">(.*?)</script>',page).group(1))
+    assert seed['quote']['fx']==seed['catalog']['fx']
+    same=client.post('/api/compare',json=seed['quote']['query']).json()
+    assert seed['quote']==same
+
 @pytest.fixture(autouse=True)
 def db(monkeypatch,tmp_path):
     buckets.clear()

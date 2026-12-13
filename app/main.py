@@ -1,10 +1,11 @@
 """Single-origin, read-only fee catalog and moderated submissions."""
 from collections import OrderedDict,deque
 from contextlib import asynccontextmanager
-import time,os,re,threading
+import time,os,re,threading,json
 import httpx
 from fastapi import FastAPI,Request,HTTPException
-from fastapi.responses import FileResponse,JSONResponse
+from fastapi.responses import HTMLResponse,JSONResponse
+from fastapi.encoders import jsonable_encoder
 from fastapi.exceptions import RequestValidationError
 from fastapi.staticfiles import StaticFiles
 from pydantic import Field
@@ -19,6 +20,7 @@ from .community import Feedback,Observation,write,observe,approved
 load_dotenv(ROOT/'.env')
 @asynccontextmanager
 async def lifespan(app):
+    latest()
     warm_model()
     yield
 
@@ -110,5 +112,11 @@ def report(q:Observation):
 
 @app.head('/')
 @app.get('/')
-def root():return FileResponse(ROOT/'web/index.html')
+def root():
+    # Inline public data so a fresh visit needs no sequential API round trips.
+    info=catalog()
+    quote=compare_cards(Spend(amount="12000",currency="JPY",scene="japan"),info['fx'])
+    payload=json.dumps(jsonable_encoder({"catalog":info,"quote":quote}),ensure_ascii=False,separators=(',',':'))
+    template=(ROOT/'web/index.html').read_text(encoding='utf8')
+    return HTMLResponse(template.replace('<!--catalog-seed-->',payload.replace('<','\\u003c')))
 app.mount('/assets',StaticFiles(directory=ROOT/'web'),name='assets')

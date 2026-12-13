@@ -11,11 +11,16 @@ with sync_playwright() as driver:
     browser=driver.chromium.launch(headless=True,executable_path=str(exe) if exe.is_file() else None)
     for width,height in [(1440,1020),(390,844),(320,760),(820,1040)]:
         errors=[]
+        api_calls=[]
         page=browser.new_page(viewport={'width':width,'height':height},locale='en-US')
         page.set_default_timeout(16000)
         page.on('pageerror',lambda e:errors.append(str(e)))
+        page.on('request',lambda r:api_calls.append(urlparse(r.url).path))
         page.goto(url,wait_until="domcontentloaded")
         page.wait_for_selector('.row')
+        assert '/api/catalog' not in api_calls and '/api/compare' not in api_calls,api_calls
+        expect(page.locator('#results .basis')).to_contain_text('ATM')
+        expect(page.locator('[data-act=row-bybit] .fxBasis')).to_contain_text('0.5%')
         page.screenshot(path=target/f'home-{width}.png')
         def fits():
             overflow=page.evaluate('document.documentElement.scrollWidth - window.innerWidth')
@@ -24,6 +29,8 @@ with sync_playwright() as driver:
         fits()
         page.locator('[data-act=row-bybit]').click()
         expect(page.locator('dialog')).to_contain_text('Effective rate')
+        expect(page.locator('dialog')).to_contain_text('Already funded')
+        expect(page.locator('dialog')).to_contain_text('Card already held')
         page.screenshot(path=target/f'fees-{width}.png')
         page.locator('[data-act=close]').click()
         page.locator('[data-act=scene-ai]').click()
