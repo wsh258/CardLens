@@ -14,6 +14,8 @@ The public host is [cardlens.wshdym.ccwu.cc](https://cardlens.wshdym.ccwu.cc/). 
 
 ## Operations and limits
 
+For this deployment, the Nginx location for `/demo.mp4` serves just the reviewed file `docs/cardlens-web.mp4`. Include that file in a release, or omit the location for an independent deployment. Reproduction of the optional walkthrough uses Playwright Chromium and PyAV 19.1.0 on the QA machine.
+
 - Web writes require JSON, a body of at most 8 KiB and first-party browser access. The web advisor permits 10 requests per source IP per minute. Report and feedback endpoints allow four each. Model contention uses the rule path. Service units limit CPU and memory. The application has no published admin endpoint.
 - For human moderation, run `python -m scripts.moderate` under the service account with the same database setting. Inspect the item privately and use `--approve ID` or `--reject ID` for reports. Discard anything sensitive. Report timestamps are reduced to UTC days before storage. Never export the private queue as sample data.
 - The origin suppresses request access logs for this site. Network providers may process connection metadata. Real qualifying ACP text handlers can send a project-specific keyed digest and channel to the event. No raw sender, purchase or chat content is included in the event payload. Tests disable telemetry.

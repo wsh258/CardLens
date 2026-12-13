@@ -4,7 +4,8 @@
 
 Know the real cost of every swipe.
 
-**One line**  
+**One line**
+
 CardLens ranks the cards you already hold for a specific purchase, with a dated FX reference and an explanation of each fee.
 
 [Try the product](https://cardlens.wshdym.ccwu.cc/) · [Ask the advisor](https://cardlens.wshdym.ccwu.cc/#advisor) · [Repository](https://github.com/wsh258/CardLens) · [Official peer review](https://app.merryshipmas.com/ms/feedback/test/cardlens-ec0f76) · [Architecture](../README.md#how-an-answer-is-built) · [Screenshots](screenshots/)
@@ -32,7 +33,9 @@ The event account has a saved draft. The ordinary submission checklist and chall
 
 ## Recording script for the Fetch challenge
 
-[Web walkthrough, 48.92 seconds, H.264 with English captions](cardlens-web.mp4)
+[Web walkthrough, 48.92 seconds, H.264 with English captions](https://cardlens.wshdym.ccwu.cc/demo.mp4)
+
+The optional short-video field in the event dashboard accepts YouTube, Loom, Vimeo or X. The self-hosted walkthrough is linked in this repository. No external social post or third-party video upload has been made.
 
 **Target length 3 minutes 30 seconds.** Record the live ASI:One interaction. The separate web walkthrough is a supporting clip. Replace any missing on-screen evidence with a real demonstration before submitting. Never show access keys or private feedback.
 

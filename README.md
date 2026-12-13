@@ -6,7 +6,7 @@
 
 **Know the real cost of every swipe.**
 
-[Watch the 49-second web walkthrough (MP4)](https://raw.githubusercontent.com/wsh258/CardLens/main/docs/cardlens-web.mp4)
+[Watch the 49-second web walkthrough (MP4)](https://cardlens.wshdym.ccwu.cc/demo.mp4)
 
 [Try CardLens](https://cardlens.wshdym.ccwu.cc/) · [Ask the advisor](https://cardlens.wshdym.ccwu.cc/#advisor) · [Compare three cards in Japan](https://cardlens.wshdym.ccwu.cc/?amount=12000&currency=JPY&source=USD&scene=japan&cards=jupiter%2Cbybit%2Cplasma) · [查看中文参赛说明](docs/HACKATHON.md)
 
