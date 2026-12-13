@@ -1,0 +1,24 @@
+# Release history
+
+## v1 · 13 December 2026
+
+[Live comparison](https://cardlens.wshdym.ccwu.cc/) · [Official tester link](https://app.merryshipmas.com/ms/feedback/test/cardlens-ec0f76) · [Change set](https://github.com/wsh258/CardLens/commit/f6d80f4)
+
+A qualifying peer reported a long initial loading screen and uncertainty about why some charges looked free. The reviewer needed to distinguish FX assumptions from costs outside the purchase. The following changes shipped with the note linked in Merry Shipmas.
+
+| Before | After | Verification |
+|---|---|---|
+| The browser loaded the catalog and then requested a quote. It could also wait on the FX provider. | The initial document includes a calculated quote and catalog. Daily references refresh in the background with the date visible. | The browser test rejects startup requests to either API for the default route. An API test reconstructs the embedded quote and checks every field. |
+| Users saw the FX amount without its settlement context. | Each ranked row identifies the relevant currency and applied rate or same-currency status. The heading explains net cost, tied ranks and the ATM exclusion. | The Bybit EU example displays its 0.5% markup at all four tested widths. |
+| The breakdown displayed some excluded fees as zeros. | The breakdown distinguishes funds already available, a card already held and rewards excluded from this estimate. | Assertions cover the labels at 320, 390, 820 and 1440 pixels. |
+
+The public site was moved behind Cloudflare. The comparison and agent workloads run on the same remote ARM machine. The model now warms up independently of the web server.
+
+The event credited one incoming review and one linked change at this checkpoint. One uncorroborated observation referred to a card outside the catalog and was excluded from the evidence. A peer note is not evidence of a qualifying outside user. No invented usage or synthetic community reports were published.
+
+## Initial build · 13 December 2026
+
+- [Decimal fees, catalog and reference FX](https://github.com/wsh258/CardLens/commit/0f9ee8f)
+- [Advisor and moderation](https://github.com/wsh258/CardLens/commit/f4e94b7)
+- [Fetch Chat Protocol handler](https://github.com/wsh258/CardLens/commit/d648395)
+- [Bilingual interface and browser regressions](https://github.com/wsh258/CardLens/commit/cf472e7)

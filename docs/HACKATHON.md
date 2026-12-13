@@ -35,6 +35,12 @@
 ## 接入与福利
 
 - [Fetch.ai Hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack) 提供 ASI:One Pro 和 Agentverse Premium 一个月代码 MERRYSHIPMAS 与 MERRYSHIPMASAV。活动状态不证明代码已兑换。注册稳定地址，预留 8–24 小时索引，发布 manifest，接收后立即 ChatAcknowledgement，15 秒保护，评审目标小于 20 秒。提交 agent1q 地址、Agentverse profile、https://asi1.ai/ai/&lt;handle&gt; 与一行测试句。服务端仅对真实会话按 [starter](https://github.com/nerdconf/shipmas-starter/tree/main/fetch-agent) 做 HMAC-SHA256 去标识。见 [ACP](https://docs.agentverse.ai/documentation/getting-started/enable-chat-protocol)。
-- [Luxor 活动页](https://luxor.ai/events/merry-shipmas)在活动及预算有效时为新工作区自动给 250 美元，无需卡和代码。用尽后按标准费率。不得自动续费。
+- [Luxor 活动页](https://luxor.ai/events/merry-shipmas)和赛事规则称活动期新工作区有 250 美元额度，无需卡和代码。但实际打开的[注册流程](https://app.luxor.ai/auth/registration?event=merry-shipmas)显示 150 美元注册额度和另加 100 美元的绑卡条件。以活动工作区实际余额及条款为准，未认定到账，未绑卡。额度耗尽后可能按标准费率计费。
 - [Nebius Builder](https://dev.nebius.com/builders) 另有申请。活动页标 75 美元，厂商列 Token Factory 25、AI Cloud 25、Tavily 25 等不同用途，须邮箱验证并逐项领取。赛道本身无每人赠额。OpenAI 100 美元仅限旧金山线下签到。
 - [官方聊天](https://www.merryshipmas.com/chat)和 hey@nerdconf.com 可用于资格确认。没有代发消息、申领或绑定支付方式。
+
+## 12 月 13 日交付核验
+
+在线赛已报名。个人项目 CardLens 选择 Fetch.ai、Shelled AI 和 Luxor Agent Cloud。Cloudflare 代理的[网站](https://cardlens.wshdym.ccwu.cc/)通过赛事链接验证，首版针对首屏等待、零费用含义和排名依据做了修改。赛事显示 v1 已发布，1 条收到的互评已关联，另有 1 条待收，需本人体验并评价另外两个作品。[互评任务](https://app.merryshipmas.com/ms/feedback/test/cardlens-ec0f76)已保存，平台不会自动向其他人发出私信。提交清单显示 5/7，已保存英文草稿。版本发布、赛道证明和最终交件分开计算。
+
+Fetch 后端已发布 manifest，[Almanac](https://agentverse.ai/v1/almanac/agents/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j) 记录为 active，使用独立 HTTPS 端点。仍需核验个人资料、直接打开的 ASI:One 入口、3 次真实体验与对应修改、至少 1 位真实外部用户，以及在 ASI:One 内的 3–5 分钟演示。普通报名表的可选 60 秒视频单独准备。Shelled 和 Luxor 暂无可提交的真实平台使用凭据，交件前须补齐或重新评估。公开网页基于自托管 Qwen，不能据此申报 Nebius 消耗。参见[英文交件材料](SUBMISSION.md)和[运营说明](DEPLOYMENT.md)。

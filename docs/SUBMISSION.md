@@ -1,0 +1,61 @@
+# Merry Shipmas 2026 · CardLens
+
+**CardLens — AI-Powered Crypto Card Comparison**
+
+Know the real cost of every swipe.
+
+**One line**  
+CardLens ranks the cards you already hold for a specific purchase, with a dated FX reference and an explanation of each fee.
+
+[Try the product](https://cardlens.wshdym.ccwu.cc/) · [Ask the advisor](https://cardlens.wshdym.ccwu.cc/#advisor) · [Repository](https://github.com/wsh258/CardLens) · [Official peer review](https://app.merryshipmas.com/ms/feedback/test/cardlens-ec0f76) · [Architecture](../README.md#how-an-answer-is-built) · [Screenshots](screenshots/)
+
+## Project story
+
+A traveler in Tokyo has three cards, a price in yen and balances in different currencies. Comparing advertised percentages misses details that matter at checkout. A reward may depend on the merchant, a conversion quote may already include a markup, or a card may settle in euros while another edition settles in dollars.
+
+CardLens combines reviewed issuer terms, deterministic cost calculations, an opt-in stream for anonymized spending reports and an AI advisor. A user can ask a question in English or Chinese and inspect the same calculation in the browser. Each result links back to a dated reference and the issuer. The calculator separates one-time incentives from repeat savings. When a fee cannot be established, the user sees what information is missing.
+
+The first version serves travelers, subscription buyers and people comparing cards they already hold. Its seven presets cover travel, daily purchases, subscriptions, shopping and games. The site neither moves money nor makes claims about approval or merchant acceptance.
+
+## Evidence and disclosures
+
+| Item | Evidence as of 13 December | Remaining check |
+|---|---|---|
+| Website | Public HTTPS accepted by the event. [Release notes](CHANGELOG.md) and [test report](VALIDATION.md). | Check once more before judging. |
+| Fetch.ai main challenge | uAgents 0.26.1, ACP acknowledgement, signed HTTPS transport, registered manifest and [active Almanac address](https://agentverse.ai/v1/almanac/agents/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j). | Bind the profile to the builder, add the project guide, verify indexing and the direct ASI:One link. Check three genuine ASI:One attempts, feedback and a change. Record live utility in under 20 seconds and at least one qualifying outside user ping. |
+| Shelled AI | Selected for building a stateful comparison feature. | Actual use, a share link or qualifying code change and three private notes. Keep the sponsor notes in the event form. |
+| Luxor Agent Cloud | A bounded [sandbox adapter](../scripts/source_audit.py) packages the same extraction logic used on the server. | Confirm free workspace balance. Execute in a real sandbox, review actual results and include product-facing evidence. The server run and offline tests do not count. |
+| Peer progress | One qualifying review received. Version 1 shipped with its fix linked. Tester task saved. | Two eligible outbound reviews and one more incoming review at this checkpoint. |
+| Prior work, AI and rights | New project created during the event. AI assistance covered research, code, copy and test authoring. Qwen runs on the origin during use. The official [Fetch starter](https://github.com/nerdconf/shipmas-starter/tree/main/fetch-agent) informed the protocol integration. MIT applies to original project code. | Owner to review all claims, third-party terms and declarations before final submission. |
+
+The event account has a saved draft. The ordinary submission checklist and challenge-specific proof have separate requirements. No prize or partner eligibility is assumed.
+
+## Recording script for the Fetch challenge
+
+[Web walkthrough, 48.92 seconds, H.264 with English captions](cardlens-web.mp4)
+
+**Target length 3 minutes 30 seconds.** Record the live ASI:One interaction. The separate web walkthrough is a supporting clip. Replace any missing on-screen evidence with a real demonstration before submitting. Never show access keys or private feedback.
+
+| Time | Screen action | English narration |
+|---|---|---|
+| 0:00–0:25 | Show the actual 12,000 JPY example in the app. | “Imagine you are paying a restaurant bill in Tokyo. The price is twelve thousand yen. You have three cards, each with a different fee schedule. You want to know how much each one will actually take from your balance.” |
+| 0:25–0:55 | Open the verified CardLens profile in ASI:One. Keep the agent identity visible. | “I can ask CardLens directly in English or Chinese. I’ll name the edition where it matters, because different issuers can have different prices. Compare twelve thousand yen on Jupiter Rain, Bybit EU and Plasma One.” |
+| 0:55–1:30 | Show the live answer, reference date, rates and ranking. Open one source. | “Here is the reference date and the net cost in dollars. This example assumes each balance is funded and rewards are off. The model helps interpret the question. CardLens then looks up the published terms and calculates everything using decimal arithmetic. The source links let me check those assumptions.” |
+| 1:30–2:00 | In the web advisor, repeat the question. Open the calculation and a card breakdown. | “I can reproduce the same request on the website. This row tells me the settlement currency and the FX percentage. Here I can see the reference value and each added fee. Charges that were paid earlier are marked separately. ATM transactions are outside this comparison.” |
+| 2:00–2:30 | Select the AI subscription preset, then toggle eligible rewards. | “Now I’ll change the purchase to a twenty-dollar subscription. A card can move up or down when the currency changes. If I include rewards, CardLens checks the available rules. Missing eligibility information moves a card out of the ranking until I can verify it.” |
+| 2:30–3:00 | In ASI:One, ask “Is KAST Premium worth it at 500 USD per month?” Then request a comparison with no amount. | “For a membership, the relevant question is whether the extra reward pays for the annual commitment. This tool considers the plan fee and reward caps. If I omit the amount, I should be asked for the missing input before I get a ranking.” |
+| 3:00–3:30 | Show the released fix, moderated observation form and repository. | “Our first reviewer questioned why several fees looked free. The first result now arrives with the page, and each row explains how FX applies. The site also accepts anonymized observations for review. The published terms and community data stay separate. You can try the calculator and inspect the code at these links.” |
+
+## Before final submission
+
+- [x] Online registration, solo project, track selection, public repository and working HTTPS link.
+- [x] V1 published and linked to an incoming qualifying peer note. Official tester task saved.
+- [x] Saved the address-based Agentverse profile URL and a description of the feedback change to the draft.
+- [ ] Confirm two reviews given and two received on the organizer's board.
+- [ ] Verify the identity, demonstrations and usage evidence for each retained challenge. Reassess incomplete add-ons before the cutoff. A sponsor code or local simulation cannot stand in for a completed integration.
+- [ ] Record ASI:One and verify the public video, repository, test prompt and agent handle from a signed-out browser where appropriate.
+- [ ] Confirm geographic eligibility, personal declarations, account terms, proof fields and the version selected for judging. Obtain final approval and retain the actual receipt. Deadline is **20 December 2026, 07:59 UTC**.
+
+## Next steps after the event
+
+Prioritize fresh issuer schedules with versioned diffs, then obtain region-specific examples and use approved observations to quantify gaps between the reference and a settled charge. Measure the rate of incomplete answers before expanding the card list.
