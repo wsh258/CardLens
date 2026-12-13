@@ -3,6 +3,7 @@
 Run on the QA server with Playwright Chromium and av installed. This is a web
 walkthrough. It does not contact ASI:One, send event telemetry, or submit reports.
 """
+from fractions import Fraction
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 
@@ -95,11 +96,12 @@ def encode(source):
         str(OUT/"cardlens-web.mp4"),"w", options={"movflags":"+faststart"}
     ) as output:
         track=output.add_stream("libx264",rate=25)
-        track.width,track.height=1280,800
-        track.pix_fmt="yuv420p"
-        track.options={"crf":"20","preset":"veryfast","threads":"2"}
+        track.cctx.width,track.cctx.height=1280,800
+        track.cctx.pix_fmt="yuv420p"
+        track.cctx.options={"crf":"20","preset":"veryfast","threads":"2"}
         for index, frame in enumerate(original.decode(video=0)):
-            frame.pts=None
+            frame.pts=index
+            frame.time_base=Fraction(1,25)
             for packet in track.encode(frame):
                 output.mux(packet)
         for packet in track.encode():
