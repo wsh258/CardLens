@@ -1,0 +1,21 @@
+[Unit]
+Description=CardLens fee source change report
+After=network-online.target
+
+[Service]
+Type=oneshot
+User=cardlens
+Group=cardlens
+WorkingDirectory=/opt/cardlens
+Environment=PYTHONDONTWRITEBYTECODE=1
+ExecStart=/opt/cardlens/venv/bin/python -m scripts.source_audit --out /var/lib/cardlens/audit.json
+NoNewPrivileges=true
+ProtectSystem=strict
+ProtectHome=true
+PrivateTmp=true
+PrivateDevices=true
+ReadWritePaths=/var/lib/cardlens
+UMask=0077
+MemoryMax=320M
+CPUQuota=45%
+TimeoutStartSec=110
