@@ -16,3 +16,19 @@ def test_extract():
 
 def test_no_budget():
     with pytest.raises(SystemExit):audit.sandbox_scan()
+
+def test_sandbox_payload_offline(monkeypatch):
+    """Test the packaged scan code against an empty list without starting a sandbox."""
+    import luxor_ai
+    from types import SimpleNamespace
+    from contextlib import nullcontext
+    from subprocess import run
+    import sys
+    def fake_exec(*args,**options):
+        assert options['input'].endswith("print(json.dumps(scan(URLS)))")
+        return run([sys.executable,'-'],text=True,input=options['input'],capture_output=True,check=True)
+    monkeypatch.setattr(audit,'URLS',[])
+    monkeypatch.setattr(luxor_ai.Sandbox,'create',lambda **kw:nullcontext(SimpleNamespace(exec=fake_exec)))
+    monkeypatch.setenv('LUXOR_ALLOW_RUN','1')
+    monkeypatch.setenv('LUXOR_API_KEY','synthetic')
+    assert audit.sandbox_scan()=={}
