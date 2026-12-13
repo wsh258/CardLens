@@ -27,7 +27,7 @@ async def lifespan(app):
 app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifespan)
 buckets=OrderedDict()
 lock=threading.Lock()
-limits={'/api/advise':10,'/api/reports':4,'/api/feedback':4}
+limits={'/api/advise':10,'/api/reports':4,'/api/feedback':4,'/api/acp/submit':40}
 
 def allowed(key,n):
     with lock:
@@ -86,6 +86,21 @@ def details(key:str):
 
 @app.get('/api/rates')
 def rates():return latest()
+
+@app.head('/api/acp/submit')
+@app.post('/api/acp/submit')
+async def acp_message(request:Request):
+    address=os.getenv('AGENT_ADDRESS')
+    if not address:raise HTTPException(404)
+    if request.method=='HEAD':
+        port=int(os.getenv('AGENT_PORT','8101'))
+        try:
+            async with httpx.AsyncClient(timeout=2,trust_env=False) as client:
+                probe=await client.head(f'http://127.0.0.1:{port}/submit',headers={'x-uagents-address':address})
+                return JSONResponse({},status_code=probe.status_code,headers={k:v for k,v in probe.headers.items() if k.startswith('x-uagents-')})
+        except httpx.HTTPError:raise HTTPException(503)
+    from .acp import relay
+    return await relay(await request.body(),address)
 
 @app.post('/api/compare')
 def compare(body:Spend):return compare_cards(body)

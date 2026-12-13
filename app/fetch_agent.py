@@ -67,12 +67,13 @@ async def receive(ctx,sender,msg,*,real=False,worker=specialist,deadline=15):
 
 def create_agent():
     profile()
-    # uAgents 0.26.1 starts its mailbox poller as a background task. Its
-    # loop needs a long-lived server too. Keep Inspector local, behind SSH.
+    # Only the signed submit path is available through the web application.
     uagents.asgi.HOST = '127.0.0.1'
+    endpoint=os.getenv('AGENT_ENDPOINT') or None
+    if endpoint and not endpoint.startswith('https://'):raise ValueError('Use an HTTPS agent endpoint')
     agent=Agent(name='CardLens',port=int(os.getenv('AGENT_PORT','8101')),seed=os.environ['AGENT_SEED'],
-        mailbox=True,registration_policy=AlmanacApiRegistrationPolicy(),
-        enable_agent_inspector=True,
+        endpoint=endpoint,mailbox=not endpoint,registration_policy=AlmanacApiRegistrationPolicy(),
+        enable_agent_inspector=not endpoint,
         readme_path=str(ROOT/'docs/AGENT.md'),description='Compare a purchase across crypto cards with daily fiat FX, exact fee arithmetic and issuer links.',report_events=False,store_message_history=False)
     protocol=Protocol(spec=chat_protocol_spec)
     @protocol.on_message(ChatMessage)
