@@ -1,5 +1,6 @@
 """Single-origin, read-only fee catalog and moderated submissions."""
 from collections import OrderedDict,deque
+from contextlib import asynccontextmanager
 import time,os,re,threading
 import httpx
 from fastapi import FastAPI,Request,HTTPException
@@ -10,12 +11,18 @@ from pydantic import Field
 from dotenv import load_dotenv
 from .rates import ROOT,latest,CCY
 from .advisor import advise
+from .provider import warm_model
 from .engine import Strict,Spend,compare_cards,offers_today
 from .catalog import CARDS,FIELDS
 from .community import Feedback,Observation,write,observe,approved
 
 load_dotenv(ROOT/'.env')
-app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None)
+@asynccontextmanager
+async def lifespan(app):
+    warm_model()
+    yield
+
+app=FastAPI(docs_url=None,redoc_url=None,openapi_url=None,lifespan=lifespan)
 buckets=OrderedDict()
 lock=threading.Lock()
 limits={'/api/advise':10,'/api/reports':4,'/api/feedback':4}

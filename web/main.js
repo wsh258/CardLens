@@ -1,4 +1,4 @@
-import {ico,plastic} from './icons.js'
+import {ico,plastic} from './icons.js?v=20261213-2'
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const view=$('#view'), modal=$('#sheet')
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))

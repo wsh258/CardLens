@@ -11,6 +11,7 @@ from uagents.registration import AlmanacApiRegistrationPolicy
 from uagents_core.contrib.protocols.chat import ChatMessage,ChatAcknowledgement,TextContent,chat_protocol_spec
 from uagents_core.identity import Identity
 from .advisor import advise,sensitive
+from .provider import warm_model
 from .rates import ROOT
 
 load_dotenv(ROOT/'.env')
@@ -90,4 +91,6 @@ if __name__=='__main__':
     a=p.parse_args()
     if a.local_test: print(specialist(a.local_test))
     elif a.profile:print(profile())
-    else:create_agent().run()
+    else:
+        warm_model()
+        create_agent().run()

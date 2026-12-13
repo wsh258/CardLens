@@ -1,6 +1,6 @@
 """Constrained model output. The LLM never supplies a price, fee or product."""
 from functools import lru_cache
-from threading import Lock
+from threading import Lock, Thread
 import os, time, json, sqlite3
 from datetime import datetime,timezone
 from pathlib import Path
@@ -26,7 +26,14 @@ def reserve():
         db.execute('INSERT OR IGNORE INTO llm VALUES (?,0)',(day,))
         return db.execute('UPDATE llm SET n=n+1 WHERE day=? AND n<?',(day,limit)).rowcount==1
 
-def classify(text):
+def warm_model():
+    """Prime the local model and prompt cache without contacting any provider."""
+    path=os.environ.get('LOCAL_GGUF',str(ROOT/'.local/qwen.gguf'))
+    if os.getenv('LLM_ENABLED')!='1' or not Path(path).is_file():return
+    Thread(target=classify,args=('Compare a purchase',),kwargs={'local_only':True},
+        daemon=True,name="cardlens-gguf-warmup").start()
+
+def classify(text,*,local_only=False):
     if os.environ.get('LLM_ENABLED')!='1' or not _lock.acquire(blocking=False):return None
     try:
         now=time.perf_counter()
@@ -36,7 +43,7 @@ def classify(text):
             result=local(path).create_chat_completion(messages=messages,response_format={'type':'json_object','schema':SCHEMA},temperature=0,max_tokens=40)
             model=os.getenv("LOCAL_MODEL_ID","Qwen2.5-0.5B-Instruct Q4_K_M")
             provider='local'
-        elif os.getenv('NEBIUS_API_KEY') and os.getenv('NEBIUS_MODEL_ID') and reserve():
+        elif not local_only and os.getenv('NEBIUS_API_KEY') and os.getenv('NEBIUS_MODEL_ID') and reserve():
             model=os.environ['NEBIUS_MODEL_ID']
             url=os.environ.get('NEBIUS_BASE_URL','https://api.tokenfactory.nebius.com/v1').rstrip('/')
             if url!='https://api.tokenfactory.nebius.com/v1':return None
