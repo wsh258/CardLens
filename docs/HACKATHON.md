@@ -1,0 +1,40 @@
+# Merry Shipmas 2026 参赛核查
+
+核查日为 2026-12-13，时间按 UTC+8。依据[主页](https://www.merryshipmas.com/)、[规则](https://www.merryshipmas.com/rules)、[条款](https://www.merryshipmas.com/terms)、[报名页](https://luma.com/26pn0mh3)、[登录后的 Playbook](https://app.merryshipmas.com/ms/challenges) 和[资源页](https://app.merryshipmas.com/ms/challenges/resources)。冲突时具体挑战简章优先，其次为规则和条款。
+
+## 日程和资格
+
+12 月 12 日 11:00 开始，**12 月 20 日 15:59 截止提交**。人气投票从 20 日 16:00 到 24 日 07:59。评审在 21 至 23 日，24 日 20:00 锁分，25 日当地时间 09:00 开放结果。最终交件须本人确认，保留主办方邮件回执。Luma 线上报名、创建参赛项目、发布版本、最终提交分别核验。
+
+线上免费，18 岁以上且在当地已成年，每人一个账号，单人或两人，每人至多 3 个项目，每个项目单独提供无需密码的公开链接、完成互评。主办方未把中国大陆列为单独禁区。所在地法律、能否合法付款、制裁及个人资格仍适用。主办方及其家庭、相应评委、赞助商雇员或承包商的获奖另有限制。获现金奖后 14 天内按官方邮件要求提供真实姓名、国家、税表和本人或团队收款账户，可能扣税。无法核验或无法合法付款可能递补。未取得针对个人的资格或收款承诺。
+
+[银发〔2026〕42 号](https://www.csrc.gov.cn/csrc/c100028/c7614318/content.shtml)对境内虚拟货币相关业务、交易信息中介、定价及互联网推广等有限制。参赛资格不等于产品经营许可。项目仅做消费成本核对，使用法币参考汇率，不执行兑换、支付、申请、拉新或导流，不向受限地区推广。公开运营前须按实际地区核查适用范围。各厂商账户另受当地可用性、身份、出口限制和自身条款约束，能打开网页不代表能注册或领奖。当前仅看到活动后台 ASI:One 已激活，未核实所有服务对大陆居民的可用性。
+
+## 评分与有效提交
+
+- 从起点到上线版本和迭代占 40 分，也是同分决胜项。可用性、真实外部用户、体验与记忆点各 20 分。
+- 通过官方 tester 链接实际体验两位非队友的不同项目，每个至少 45 秒，分别提交具体反馈。收到两条有效互评，再发布一次与收到的反馈直接关联的改动并说明。外部用户不阻塞提交，参赛者、互评者和投票者不算外部用户。
+- 申报原有工作、AI、工具、许可和本周产出。提交授权主办方展示、评审、推广及存档。禁止伪造使用记录、购买票、自动投票或给本人及队友项目投票。
+- 一个主赛道和最多两个附加赛道可以组合，截止前可换。未查到各赛道真实竞争人数或承诺一项目可同时取得所有奖金。
+
+## 赛道与奖励（美元）
+
+|项目|奖项|关键要求与取舍|
+|---|---|---|
+|Fetch.ai|现金 1,000 / 500|首选。卡费比较适合单次工具调用，能在对话里完成。需公开 GitHub、Agentverse、ACP、ASI:One 直达、实例提示和真实工具。|
+|Linq|现金 1,500 / 500|iMessage 号码、START 链接、HTTPS 200、health、脱敏五轮镜像、brain、真实消息 HMAC 统计和 u.js。活动沙盒到 2027-01-01 PT。未验证可用号码。|
+|Open build|象征性 5 美元咖啡，无汇款|若 Agent 未能被发现则切换。要求无需登录的可用 HTTPS、u.js 或有效接入、版本与发布证据。|
+|Shelled AI|现金 700|用 [Shelled](https://app.shelled.ai/) 实际生成有状态功能，提交分享链接、仓库提交或截图之一。三项私人反馈仅填在后台，不公开。|
+|Luxor|现金 400|向用户提供真实 Linux Sandbox 计算或页面分析，公开仓库或在线链接证明。优先用于官方费率页变更检查。|
+|Nebius|1,000 / 500 Token Factory 额度|备选。开放权重模型运行于核心流程，公开仓库、真实消耗、型号、延迟、速度。需自行取得可用额度。|
+|People's Choice / Judge's Prize|各现金 500|有效提交可参与。人气票通过 ASI:One，每账号三票。评委自由选择一项。|
+|其他|线下 5 × 200，社群 400 / 300 / 100|须对应线下签到或社群排名。另有 1,500 美元价值导师服务和首单徽章。|
+
+规则总值 10,400 美元，其中现金 7,400 美元，Nebius 额度和导师服务各 1,500 美元。报名无保底现金。
+
+## 接入与福利
+
+- [Fetch.ai Hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack) 提供 ASI:One Pro 和 Agentverse Premium 一个月代码 MERRYSHIPMAS 与 MERRYSHIPMASAV。活动状态不证明代码已兑换。注册稳定地址，预留 8–24 小时索引，发布 manifest，接收后立即 ChatAcknowledgement，15 秒保护，评审目标小于 20 秒。提交 agent1q 地址、Agentverse profile、https://asi1.ai/ai/&lt;handle&gt; 与一行测试句。服务端仅对真实会话按 [starter](https://github.com/nerdconf/shipmas-starter/tree/main/fetch-agent) 做 HMAC-SHA256 去标识。见 [ACP](https://docs.agentverse.ai/documentation/getting-started/enable-chat-protocol)。
+- [Luxor 活动页](https://luxor.ai/events/merry-shipmas)在活动及预算有效时为新工作区自动给 250 美元，无需卡和代码。用尽后按标准费率。不得自动续费。
+- [Nebius Builder](https://dev.nebius.com/builders) 另有申请。活动页标 75 美元，厂商列 Token Factory 25、AI Cloud 25、Tavily 25 等不同用途，须邮箱验证并逐项领取。赛道本身无每人赠额。OpenAI 100 美元仅限旧金山线下签到。
+- [官方聊天](https://www.merryshipmas.com/chat)和 hey@nerdconf.com 可用于资格确认。没有代发消息、申领或绑定支付方式。
