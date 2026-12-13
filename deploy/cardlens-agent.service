@@ -1,0 +1,36 @@
+[Unit]
+Description=CardLens Fetch ACP mailbox
+After=network-online.target
+
+[Service]
+Type=simple
+User=cardlens
+Group=cardlens
+WorkingDirectory=/var/lib/cardlens
+Environment=PYTHONPATH=/opt/cardlens
+Environment=PYTHONDONTWRITEBYTECODE=1
+Environment=PYTHONUNBUFFERED=1
+Environment=LLM_ENABLED=1
+Environment=LOCAL_GGUF=/opt/cardlens/qwen.gguf
+Environment=CARDLENS_DB=/var/lib/cardlens/community.sqlite
+EnvironmentFile=/etc/cardlens-agent.env
+Environment=MS_TELEMETRY=1
+ExecStart=/opt/cardlens/venv/bin/python -m app.fetch_agent
+Restart=on-failure
+RestartSec=20
+MemoryMax=1450M
+CPUQuota=120%
+NoNewPrivileges=true
+UMask=0077
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/var/lib/cardlens
+RestrictSUIDSGID=true
+PrivateDevices=true
+ProtectKernelTunables=true
+ProtectControlGroups=true
+LimitNOFILE=2048
+
+[Install]
+WantedBy=multi-user.target

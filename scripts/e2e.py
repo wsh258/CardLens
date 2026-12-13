@@ -1,0 +1,73 @@
+"""Headless Chromium regression tests for our own app. No writes to live reports."""
+from pathlib import Path
+from playwright.sync_api import sync_playwright,expect
+from urllib.parse import urlparse
+import os
+url=os.getenv('BASE_URL','http://127.0.0.1:18761').rstrip('/')
+target=Path(os.getenv('SCREENSHOTS','.local/shots'))
+target.mkdir(exist_ok=True,parents=True)
+with sync_playwright() as driver:
+    exe=Path(r'C:\Program Files\Google\Chrome\Application\chrome.exe')
+    browser=driver.chromium.launch(headless=True,executable_path=str(exe) if exe.is_file() else None)
+    for width,height in [(1440,1020),(390,844),(320,760),(820,1040)]:
+        errors=[]
+        page=browser.new_page(viewport={'width':width,'height':height},locale='en-US')
+        page.set_default_timeout(16000)
+        page.on('pageerror',lambda e:errors.append(str(e)))
+        page.goto(url,wait_until="domcontentloaded")
+        page.wait_for_selector('.row')
+        page.screenshot(path=target/f'home-{width}.png')
+        def fits():
+            overflow=page.evaluate('document.documentElement.scrollWidth - window.innerWidth')
+            assert overflow<=1,(page.url,width,overflow)
+            assert not errors,errors
+        fits()
+        page.locator('[data-act=row-bybit]').click()
+        expect(page.locator('dialog')).to_contain_text('Effective rate')
+        page.screenshot(path=target/f'fees-{width}.png')
+        page.locator('[data-act=close]').click()
+        page.locator('[data-act=scene-ai]').click()
+        expect(page.locator('#amount')).to_have_value('20')
+        page.wait_for_selector('.row')
+        page.locator('[name=rewards]').check()
+        expect(page.locator('.row').first).to_contain_text('Ethena')
+        page.locator('[data-act=pick]').click()
+        page.locator('#picker [value=jupiter]').check()
+        page.locator('#picker [value=bybit]').check()
+        page.locator('[data-act=apply]').click()
+        expect(page.locator('.uncertain')).to_have_count(2)
+        page.locator('[name=rewards]').uncheck()
+        expect(page.locator('.row')).to_have_count(2)
+        page.locator('[data-act=share]').click()
+        assert 'jupiter' in page.locator('#share').input_value()
+        page.locator('[data-act=close]').click()
+        for path,selector in [('compare','#directory'),('card/kast','dl'),('calculator','.builder'),('rewards','.reward'),('reports','#reports'),('method','.prose'),('about','.prose'),('advisor','#ask')]:
+            page.goto(url+'/#'+path)
+            page.wait_for_selector(selector)
+            if path=='compare':
+                page.locator('#search').fill('Cashi')
+                expect(page.locator('.dirItem')).to_have_count(1)
+                page.locator('#search').fill('')
+                page.locator('[data-card=kast]').check()
+                expect(page.locator('#side thead th')).to_have_count(5)
+            if path=='reports':
+                page.locator('[data-act=report]').click()
+                expect(page.locator('dialog')).to_contain_text('Local purchase time')
+                page.locator('[data-act=close]').click()
+            fits()
+        if width in (1440,390):
+            page.locator('[data-question]').first.click()
+            expect(page.locator('.response')).to_contain_text('Bybit')
+            page.screenshot(path=target/f'advisor-{width}.png',full_page=True)
+            page.locator('[data-act=useAnswer]').click()
+            page.wait_for_selector('[data-act=row-bybit]')
+        page.locator('[data-act=lang]').click()
+        page.locator('[data-act=theme]').click()
+        page.goto(url+'/#home')
+        expect(page.locator('h1')).to_contain_text('刷哪张')
+        page.wait_for_selector('.row')
+        fits()
+        page.screenshot(path=target/f'zh-dark-{width}.png')
+        print(urlparse(url).netloc,width,'OK',flush=True)
+        page.close()
+    browser.close()
