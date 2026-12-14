@@ -29,3 +29,4 @@ jobs:
       - run: python -m scripts.init_db
       - run: node --input-type=module --check < web/main.js
       - run: node --input-type=module --check < web/icons.js
+      - run: node --experimental-default-type=module --test tests/savings.test.mjs
