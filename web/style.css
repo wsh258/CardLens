@@ -306,3 +306,16 @@ dl .total{font-weight:680}
  .top{gap:3px}
  .hero .art{transform:scale(.22);right:2px}
 }
+.savingsBox{display:grid;grid-template-columns:minmax(200px,35%) minmax(0,1fr);gap:10px 24px;padding:14px 18px;background:var(--tint);border:1px solid var(--line);border-radius:15px;margin:0 0 12px;align-items:center}
+.savingsBox label{gap:4px}
+.savingsBox select{width:100%;min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;background-color:var(--panel)}
+.savingsBox output{display:grid;align-content:center;overflow-wrap:anywhere;font-size:14px;color:var(--muted)}
+.savingsBox strong{font-size:22px;letter-spacing:-.02em;color:var(--green);font-variant-numeric:tabular-nums}
+@media(max-width:680px){.savingsBox{grid-template-columns:minmax(0,1fr);padding:12px 14px}.savingsBox output{font-size:13px}.savingsBox strong{font-size:19px}}
+.sourceRows{margin:6px 0 12px;font-size:13px}
+.sourceRows>div{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:4px 12px;padding:10px 0;border-bottom:1px solid var(--line)}
+.sourceRows span{font-size:12px;color:var(--muted)}
+.sourceRows .changed{color:var(--warn);font-weight:600}
+.scanTime{margin:4px 0}
+.monitor{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
+.monitor small{margin-bottom:10px}

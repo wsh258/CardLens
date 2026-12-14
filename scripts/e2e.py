@@ -49,6 +49,27 @@ with sync_playwright() as driver:
             assert not errors, errors
 
         fits()
+        current = page.locator("#currentCard")
+        difference = page.locator("#switchSaving")
+        current.select_option("bybit")
+        expect(difference).to_contain_text("Save")
+        first_amount = difference.locator("strong").inner_text()
+        assert first_amount != "Save $0.00"
+        page.locator("#sort").select_option("fx")
+        expect(current).to_have_value("bybit")
+        expect(difference).to_contain_text(first_amount)
+        page.locator(".savingsBox").screenshot(path=target / f"savings-{width}.png")
+        current.select_option("kast")
+        expect(difference).to_contain_text("cannot be ranked")
+        current.select_option(
+            page.locator(".row.topPick").first.get_attribute("data-act")[4:]
+        )
+        expect(difference).to_contain_text(
+            "least" if page.locator(".row.topPick").count() == 1 else "ties"
+        )
+        current.select_option("")
+        page.locator("#sort").select_option("net")
+        fits()
         page.locator("[data-act=row-bybit]").click()
         expect(page.locator("dialog")).to_contain_text("Effective rate")
         expect(page.locator("dialog")).to_contain_text("Already funded")
@@ -114,6 +135,10 @@ with sync_playwright() as driver:
                 page.locator("[data-card=kast]").check()
                 expect(page.locator("#side thead th")).to_have_count(5)
             if path == "card/kast":
+                if os.getenv("EXPECT_SCAN") == "1":
+                    expect(page.locator(".sourceRows .external").first).to_be_visible()
+                    expect(page.locator(".scanTime")).to_contain_text("UTC")
+                    expect(page.locator(".scanTime")).to_contain_text("CardLens server")
                 expect(page.locator(".cardProfile img")).to_have_attribute(
                     "alt", "KAST Standard"
                 )

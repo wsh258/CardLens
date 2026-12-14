@@ -348,6 +348,8 @@ def compare_cards(q, fx=None):
     rank = None
     for i, row in enumerate(rows):
         val = row.pop("_order")
+        # Compare the same unrounded amounts in the browser, even for close ties.
+        row["exactNet"] = format(val or Z, "f") if val is not None else None
         if val is not None:
             if val != last:
                 rank = i + 1

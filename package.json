@@ -1,0 +1,8 @@
+{
+  "name": "cardlens",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/savings.test.mjs"
+  }
+}

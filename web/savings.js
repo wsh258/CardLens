@@ -1,6 +1,7 @@
 function parseDecimal(value) {
-  if (typeof value !== "string" || !/^\d+(?:\.\d+)?$/.test(value)) {
-    throw new TypeError("net must be a non-negative decimal string");
+  // A first-card credit together with rewards can exceed the purchase cost.
+  if (typeof value !== "string" || !/^-?\d+(?:\.\d+)?$/.test(value)) {
+    throw new TypeError("net must be a decimal string");
   }
   const [whole, fraction = ""] = value.split(".");
   return { units: BigInt(whole + fraction), scale: fraction.length };

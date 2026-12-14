@@ -1,4 +1,5 @@
-import {ico} from './icons.js?v=20261214-1'
+import {ico} from './icons.js?v=20261214-2'
+import {compareCost} from './savings.js?v=20261214-2'
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const view=$('#view'), modal=$('#sheet')
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
@@ -148,6 +149,33 @@ function unrankedReason(r){
  if(r.missing[0]==='fx'&&c.fxApprox)return t('Network FX ','卡组织换汇费 ')+field(c,'fx')+t(' · quote varies',' · 随结算变动')
  return lang(reasons[r.missing[0]])
 }
+let currentCard=''
+function savingsMarkup(){
+ if(quote.rows.length<2||!quote.best.length)return ''
+ if(!quote.rows.some(row=>row.id===currentCard))currentCard=''
+ const choices={'':t('Select your card','选择当前用卡')}
+ for(const row of quote.rows)choices[row.id]=name(row.id)
+ return `<div class="savingsBox">
+ <label for="currentCard">${t('Your current card','目前使用的卡')}<select id="currentCard">${opts(choices,currentCard)}</select></label>
+ <output id="switchSaving" for="currentCard" aria-live="polite"></output></div>`
+}
+function refreshSavings(){
+ const out=$('#switchSaving')
+ if(!out)return
+ if(!currentCard){out.textContent=t('See how much you could save on this purchase.','选一张卡，看看这笔消费换卡能省多少。');return}
+ const rows=quote.rows.map(r=>({id:r.id,net:r.rank?(r.exactNet??r.net):null}))
+ const result=compareCost(rows,currentCard)
+ if(!result){
+  out.textContent=t('This card cannot be ranked yet. Check the missing terms below.','这张卡暂时无法精确排名，请查看下方缺少的条件。')
+  return
+ }
+ if(result.bestId===currentCard){
+  out.textContent=quote.best.length>1?t('Your card ties for the lowest cost.','这张卡并列最低，换卡不会更省。'):t('Your card already costs the least.','这张卡已经最省。')
+  return
+ }
+ const diff=Number(result.saving)<1e-8?'&lt; '+money('0.00000001'):esc(money(result.saving))
+ out.innerHTML=`<strong>${t('Save ','可省 ')}${diff}</strong><span>${t('with ','改用 ')}${esc(name(result.bestId))}</span>`
+}
 function drawResults(){
  if(!$('#results')||!quote)return
  const unranked=quote.rows.filter(r=>!r.rank)
@@ -167,9 +195,12 @@ function drawResults(){
  $('#results').innerHTML=`<div class="sectionTitle"><h2>${t('Cost comparison','费用比较')} <em>${ranked.length} / ${quote.rows.length}</em></h2><div>${button(t('Share','分享'),'share','quiet','link')}<select aria-label="Sort" id="sort">${opts(sorters,sort)}</select></div></div>
  <div class="caption">${t('Reference','市场参考')} · ${q.amount} ${q.currency} = ${money(first.parts.base)} ${q.source} · ${q.funding==='balance'?t('Balances already funded','使用已有余额'):q.funding} · ${q.rewards?t('Qualifying purchases only','仅计合格消费'):t('Before rewards','未扣返还')} · ${href(quote.fx.source,quote.fx.date)}</div>
  <p class="basis">${t('Lowest means the smallest net cost for this purchase. Ties share a rank. ATM withdrawals are excluded.','按本次消费的净成本排名，最低可并列。未计入 ATM 取现。')}</p>
+ ${savingsMarkup()}
  ${resultTable(ranked)}
  ${unranked.length?`<h3>${t('Outside this ranking','未参与本次排名')} <em>${unranked.length}</em></h3><p class="hint">${t('Open a card to see the applicable conditions and fee sources.','点击卡片查看适用条件和费率依据。')}</p><div class="panel list">${unranked.map(r=>`<button class="uncertain" data-act="row-${r.id}">${cardTitle(r.id)}<span>${unrankedReason(r)}</span>${ico('arrow',17)}</button>`).join('')}</div>`:''}
  <p class="hint">${t('Ranks use unrounded figures. Card settlement can differ from the daily reference rate. Check your regional edition.','排名使用未舍入数值。实际结算可能与每日参考价不同，请核实适用版本。')} ${nav('method')}</p>`
+ refreshSavings()
+ if($('#currentCard'))$('#currentCard').onchange=e=>{currentCard=e.target.value;refreshSavings()}
  $('#sort').onchange=e=>{sort=e.target.value;drawResults()}
 }
 async function compute(){
@@ -185,6 +216,31 @@ function sheet(title,content){
  if(!modal.open)modal.showModal()
  modal.scrollTop=0
 }
+function scanTime(s){
+ const runner=s.runner==='luxor'?'Luxor Sandbox':t('CardLens server','CardLens 服务器')
+ return `${runner} · ${esc(s.at)}${s.stale?t(' · delayed',' · 更新延迟'):''}`
+}
+function sourceRows(k){
+ const c=cards[k],s=data.sourceCheck,states=s?.cards[k]
+ if(!states)return linkList(c.sources)
+ const labels={
+  observed:t('Figures found','已提取数值'),changed:t('Figures changed · review needed','页面数值有变化，待复核'),
+  manual:t('Manual check needed','需人工查看'),unavailable:t('Scan unavailable','本次未能读取'),pending:t('Not scanned yet','待扫描')
+ }
+ return `<div class="sourceRows">${c.sources.map((url,i)=>`<div>${href(url,sourceTitle(url))}<span class="${states[i]==='changed'?'changed':''}">${labels[states[i]]}</span></div>`).join('')}</div>
+ <small class="scanTime">${t('Page scan','页面监测')} · ${scanTime(s)}</small>
+ <small>${t('Scans look for amounts and percentages. Reviewed terms stay in use until checked again.','自动监测只检查网页中的金额和百分比。比价继续采用最近核实的条款。')}</small>`
+}
+function scanSummary(){
+ const s=data.sourceCheck
+ if(!s)return ''
+ const c=s.counts
+ return `<section class="monitor"><h2>${t('Issuer page monitoring','官网页面监测')}</h2>
+ <small>${scanTime(s)}</small>
+ <p>${t('Found amounts or rates on '+(c.observed+c.changed)+' of '+Object.values(c).reduce((a,b)=>a+b,0)+' pages.','共监测 '+Object.values(c).reduce((a,b)=>a+b,0)+' 个页面，其中 '+(c.observed+c.changed)+' 个提取到金额或百分比。')}
+ ${t('Changes detected','数值变化')} ${c.changed} · ${t('Manual checks','需人工查看')} ${c.manual} · ${t('Unavailable','未能读取')} ${c.unavailable}${c.pending?' · '+t('Pending','待扫描')+' '+c.pending:''}</p>
+ <p>${t('A page edit may affect a different card or offer. Check the review date and issuer links on the relevant card before relying on a quote.','页面上的改动可能只影响其他卡片或活动。请在对应卡片详情中核对条款复核日期和官方链接。')}</p></section>`
+}
 function detailBody(k){
  const c=cards[k]
  const published=f=>c[f]!=null||(f==='fx'&&(c.fxRange||c.fxApprox||k==='wirex'))||(f==='virtual'&&(c.activation||c.virtualRange))
@@ -192,7 +248,7 @@ function detailBody(k){
  return `<div class="summary"><div class="cardProfile"><div>${artwork(k,'detail')}<small>${href(c.art.page,t('Image · ','卡图来源 · ')+c.art.credit)}</small></div>
  <div><h1>${esc(c.name)}</h1><small>${esc(c.edition)}</small><p>${lang(c.note)}</p></div></div>
  <small>${t('Card design can vary by market and issue date.','卡面可能随发行地区和批次变化。')}</small></div>
- <h3>${t('Official sources','官方来源')}</h3>${linkList(c.sources)}<p class="hint">${t('Reviewed','核查于')} ${c.checked} · ${c.confidence==='schedule'?t('Published schedule','公开费表'):t('Conditional pricing','按交易条件计费')} · ${t('Check application eligibility with the issuer.','申请资格以发行方审核为准。')}</p>
+ <h3>${t('Official sources','官方来源')}</h3>${sourceRows(k)}<p class="hint">${t('Terms reviewed','条款复核日期')} ${c.checked} · ${c.confidence==='schedule'?t('Published schedule','公开费表'):t('Conditional pricing','按交易条件计费')} · ${t('Check application eligibility with the issuer.','申请资格以发行方审核为准。')}</p>
  <dl>${known.map(f=>`<div><dt>${lang(fieldNames[f])}</dt><dd>${field(c,f)}</dd></div>`).join('')}</dl>
  ${other.length?`<details class="gaps"><summary>${t('Fields without verified values','未收录的项目')} (${other.length})</summary><p>${other.map(f=>lang(fieldNames[f])).join(' · ')}</p></details>`:''}`
 }
@@ -279,8 +335,8 @@ function info(){
  ]:[
  [['Know the real cost of every swipe.','每一笔消费，都能算清成本。'],['CardLens helps people who already hold several crypto cards check the cost of subscriptions, travel and online purchases. Built for Merry Shipmas 2026.','CardLens 面向已持有多张加密支付卡的用户，帮助核对订阅、旅行和网购成本。为 Merry Shipmas 2026 开发。']],
  [['How we use data','数据用途'],['The website does not require an account. It sends amounts to its own calculator and fetches currency tables without your purchase details. Feedback is private. Approved reports are public. Do not submit secrets or identifiers. Official sources are linked in each card profile.','网站免登录，金额发送至本站计算器。汇率查询不携带消费明细。反馈仅供开发者查看，审核通过的实测公开展示。不要提交密钥或身份信息。卡片详情附有官方来源。']],
- [['Scope','使用边界'],['No card applications, payment routing, token quotes or trading are offered. Verify your eligibility and terms where you live. Card designs are illustrative. CardLens has no issuer affiliation.','不受理开卡、支付、代币报价或交易。请按所在地规定核对使用资格和条款。卡面仅供示意，本站与发行方没有隶属关系。']]]
- return heading(lang(paths[page]))+`<article class="panel prose">${paras.map(([h,p])=>`<h2>${lang(h)}</h2><p>${lang(p)}</p>`).join('')}${method?href(data.fx.source,'Frankfurter · '+data.fx.date):button(t('Send feedback','提交反馈'),'feedback','primary')}</article>`
+ [['Scope','使用边界'],['No card applications, payment routing, token quotes or trading are offered. Verify your eligibility and terms where you live. Card artwork is attributed on each profile. CardLens has no issuer affiliation.','不受理开卡、支付、代币报价或交易。请按所在地规定核对使用资格和条款。卡图出处见卡片详情，本站与发行方没有隶属关系。']]]
+ return heading(lang(paths[page]))+`<article class="panel prose">${paras.map(([h,p])=>`<h2>${lang(h)}</h2><p>${lang(p)}</p>`).join('')}${method?href(data.fx.source,'Frankfurter · '+data.fx.date)+scanSummary():button(t('Send feedback','提交反馈'),'feedback','primary')}</article>`
 }
 function render(firstQuote=null){
  seq++
@@ -322,7 +378,7 @@ document.addEventListener('click',async e=>{
  if(key==='theme'){dark=!dark;localStorage.setItem('cl-theme',dark?'dark':'light');frame();return}
  if(key==='lang'){readForm();zh=!zh;localStorage.setItem('cl-language',zh?'zh':'en');render()}
  if(key==='menu')$('nav').classList.toggle('open')
- if(key==='reset'){q={...initial};sort='net';render()}
+ if(key==='reset'){currentCard='';q={...initial};sort='net';render()}
  if(key==='close')modal.close()
  if(key==='more')$('#advanced').hidden=!$('#advanced').hidden
  if(key==='pick')pick()

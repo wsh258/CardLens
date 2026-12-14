@@ -16,6 +16,7 @@ from .advisor import advise
 from .provider import warm_model
 from .engine import Strict, Spend, compare_cards, offers_today
 from .catalog import CARDS, FIELDS
+from .evidence import latest_check
 from .community import Feedback, Observation, write, observe, approved
 
 load_dotenv(ROOT / ".env")
@@ -117,6 +118,7 @@ def catalog():
     return {
         "cards": CARDS,
         "fields": FIELDS,
+        "sourceCheck": latest_check(),
         "currencies": CCY,
         "offers": offers_today(),
         "fx": latest(),
