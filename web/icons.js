@@ -21,9 +21,3 @@ const paths={
  swap:'M3 8h17l-4-4M21 16H4l4 4',
 }
 export function ico(k,n=18){return '<svg class="icon" width="'+n+'" height="'+n+'" viewBox="0 0 24 24" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" stroke-linecap="round" fill="none" aria-hidden="true"><path d="'+paths[k]+'"/></svg>'}
-const paint={jupiter:['#175144','#8edab3'],krak:['#5333ac','#c0a6ff'],bybit:['#1f232c','#ffb044'],cashi:['#065f4a','#7ce391'],pulsar:['#103ba9','#87bbff'],kast:['#1f3545','#d0e7ef'],ethena:['#243247','#87aadb'],infini:['#f8794d','#fbdef0'],solid:['#14374c','#75d3e4'],plasma:['#416492','#b0e6fc'],wirex:['#212a2c','#87fceb'],startale:['#642c86','#ddaaf3']}
-export function plastic(id,large=false){
- const [bg,ink]=paint[id.split('-')[0]]||paint.kast
- const lines=Array.from({length:19},(_,i)=>'<ellipse cx="181" cy="103" rx="'+(43+i*4.5)+'" ry="'+(16+i*3.6)+'" transform="rotate('+(-48+i*.8)+' 181 103)"/>').join('')
- return '<svg class="plastic" viewBox="0 0 220 136" aria-hidden="true"><rect width="220" height="136" fill="'+bg+'"/><g fill="none" stroke="'+ink+'" opacity=".85" stroke-width="'+(large?.9:1.9)+'">'+lines+'</g><rect x="19" y="51" width="31" height="23" rx="5" fill="#efe1af"/><path d="M29 51v23m11 0V51M19 62h10m11 0h10" fill="none" stroke="#806d38"/><circle fill="white" opacity=".85" cx="183" cy="112" r="10"/><circle fill="'+ink+'" cx="195" cy="112" r="10"/><g fill="#fff">'+(large?'<text x="18" y="29" font-family="Arial,sans-serif" font-size="15" font-weight="bold">CardLens</text><text x="19" y="112" font-size="12" letter-spacing="2">••••  ••••</text>':'<path d="M18 18h49v8H18z"/>')+'</g></svg>'
-}

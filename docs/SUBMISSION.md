@@ -33,7 +33,7 @@ The event account has a saved draft. The ordinary submission checklist and chall
 
 ## Recording script for the Fetch challenge
 
-[Web walkthrough, 48.92 seconds, H.264 with English captions](https://cardlens.wshdym.ccwu.cc/demo.mp4)
+[Web walkthrough, 48.04 seconds, H.264 with English captions](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261214-1)
 
 The optional short-video field in the event dashboard accepts YouTube, Loom, Vimeo or X. The self-hosted walkthrough is linked in this repository. No external social post or third-party video upload has been made.
 
@@ -45,7 +45,7 @@ The optional short-video field in the event dashboard accepts YouTube, Loom, Vim
 | 0:25–0:55 | Open the verified CardLens profile in ASI:One. Keep the agent identity visible. | “I can ask CardLens directly in English or Chinese. I’ll name the edition where it matters, because different issuers can have different prices. Compare twelve thousand yen on Jupiter Rain, Bybit EU and Plasma One.” |
 | 0:55–1:30 | Show the live answer, reference date, rates and ranking. Open one source. | “Here is the reference date and the net cost in dollars. This example assumes each balance is funded and rewards are off. The model helps interpret the question. CardLens then looks up the published terms and calculates everything using decimal arithmetic. The source links let me check those assumptions.” |
 | 1:30–2:00 | In the web advisor, repeat the question. Open the calculation and a card breakdown. | “I can reproduce the same request on the website. This row tells me the settlement currency and the FX percentage. Here I can see the reference value and each added fee. Charges that were paid earlier are marked separately. ATM transactions are outside this comparison.” |
-| 2:00–2:30 | Select the AI subscription preset, then toggle eligible rewards. | “Now I’ll change the purchase to a twenty-dollar subscription. A card can move up or down when the currency changes. If I include rewards, CardLens checks the available rules. Missing eligibility information moves a card out of the ranking until I can verify it.” |
+| 2:00–2:30 | Reset to all cards, select AI subscriptions and enable direct monthly billing and rewards. | “Here is the first monthly payment for a twenty-dollar ChatGPT subscription, billed directly. With the full AI allowance available, the Standard plan on Infini Lite returns six dollars. That brings the estimated net cost to fourteen dollars. Infini Pro does not support this payment.” |
 | 2:30–3:00 | In ASI:One, ask “Is KAST Premium worth it at 500 USD per month?” Then request a comparison with no amount. | “For a membership, the relevant question is whether the extra reward pays for the annual commitment. This tool considers the plan fee and reward caps. If I omit the amount, I should be asked for the missing input before I get a ranking.” |
 | 3:00–3:30 | Show the released fix, moderated observation form and repository. | “Our first reviewer questioned why several fees looked free. The first result now arrives with the page, and each row explains how FX applies. The site also accepts anonymized observations for review. The published terms and community data stay separate. You can try the calculator and inspect the code at these links.” |
 

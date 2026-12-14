@@ -41,12 +41,17 @@ class Spend(Strict):
     conversion_pct: Pct | None = None
     # Explicit terms for an individual card only, never shared across a shortlist.
     quote_fx: Pct | None = None
-    infini_confirm: bool = False
+    # Accepted for previous clients only. Personal pricing is automatic.
+    infini_confirm: bool = Field(default=False, exclude=True, deprecated=True)
+    ai_direct: bool = False
+    ai_used: D = Field(default=Z, ge=0, le=10, decimal_places=8, allow_inf_nan=False)
     monthly: Money = Field(default=D("500"), gt=0)
     previous: Money = Z
     tier: Literal["standard", "premium", "private"] = "standard"
     rewards: bool = False
     new: bool = False
+    plasma_activation: Literal["unknown", "balance", "fee"] = "unknown"
+    kast_issuance: Literal["unknown", "0", "2"] = "unknown"
     welcome: bool = False
     mcc: str = Field(default="", pattern=r"^([0-9]{4})?$")
 
@@ -61,6 +66,8 @@ class Spend(Strict):
     def valid(self):
         if self.scene not in SCENES or any(k not in CARDS for k in self.cards):
             raise ValueError("Unknown scene or edition")
+        if self.ai_direct and self.scene != "ai":
+            raise ValueError("Direct subscription billing requires the AI scenario")
         if self.quote_fx is not None and len(self.cards) != 1:
             raise ValueError("Apply one FX quote to one card only")
         if self.funding == "quoted" and (
@@ -72,7 +79,7 @@ class Spend(Strict):
         return self
 
 
-def get_card_rewards(key, scene, amount, prior, tier):
+def get_card_rewards(key, scene, amount, prior, tier, *, ai_direct=False, ai_used=Z):
     """Reward value at credit. The caller must opt in to merchant eligibility."""
 
     def eligible(cap):
@@ -81,6 +88,24 @@ def get_card_rewards(key, scene, amount, prior, tier):
     if key == "kast":
         cap, pct, _ = KAST[tier]
         return eligible(cap) * D(pct) / 100
+    if key in ("jupiter", "jupiter-dcs"):
+        # Base tier. The $100 monthly reward cap is shared across the Global ID.
+        return eligible(5000) * D(".02")
+    if key == "bybit":
+        return amount * D(".01")
+    if key == "plasma":
+        return eligible(500) * D(".01") + (amount - eligible(500)) * D(".001")
+    if key == "solid":
+        # The monthly band and the later per-purchase ceiling are independent.
+        day = datetime.now(timezone.utc).date()
+        basis = min(amount, D(500)) if day >= date(2026, 12, 26) else amount
+        return basis * D(".01") + min(basis, eligible(500)) * D(".02")
+    if key in ("infini", "infini-pro"):
+        if scene != "ai":
+            return amount * D(".015")
+        if ai_direct and key == "infini":
+            return min(amount * D(".30"), D(10) - ai_used)
+        return None
     if key == "ethena":
         return (
             (eligible(2500) * D(".04") + (eligible(4000) - eligible(2500)) * D(".01"))
@@ -88,6 +113,8 @@ def get_card_rewards(key, scene, amount, prior, tier):
             else Z
         )
     if key == "cashi":
+        if scene == "ai" and ai_direct:
+            return amount * D(".03")
         if scene == "shop":
             return eligible(500) * D(".02")
         if scene == "travel":
@@ -117,6 +144,8 @@ def fee_for_funding(q, card, settled):
     if key.startswith("jupiter") and q.chain == "Solana":
         if settled < 3:
             return None, None, q.gas, "minimum"
+        if key == "jupiter-dcs" and q.funding == "USDT":
+            return Z, None, q.gas, "dcsSwap"
         # Values are in pre-acquired USD equivalent. No token market pricing.
         return Z, Z, q.gas, None
     if key == "kast" and not (
@@ -143,12 +172,12 @@ def calculate_spending_cost(q, card, fx):
     def literal(v):
         return D(v) if v is not None else None
 
+    if key == "infini-pro" and q.ai_direct:
+        missing.append("unsupportedAI")
     if not card["settlement"] or card["purchase"] is None:
-        missing.append("schedule")
-    if card.get("conflict") and not q.infini_confirm:
-        missing.append("conflict")
-    if card.get("conflict") and q.infini_confirm:
-        flags.append("confirmed")
+        missing.append(
+            {"wirex": "account", "startale": "ceilings"}.get(key, "schedule")
+        )
     if fx.get("stale") and (cross or q.source != q.currency):
         missing.append("stale")
     if (
@@ -165,9 +194,15 @@ def calculate_spending_cost(q, card, fx):
     if cross and q.quote_fx is not None:
         percent = q.quote_fx
         flags.append("override")
-    if cross and percent is None:
+    if cross and percent is None and card["settlement"]:
         unknown("fx")
     fx_fee = base * percent / 100 if percent is not None else None
+    if (
+        key == "solid"
+        and q.quote_fx is None
+        and basis * (percent or Z) / 100 < D(".01")
+    ):
+        fx_fee = Z
     purchase = (
         base * D(card["purchase"]) / 100 if card["purchase"] is not None else None
     )
@@ -178,7 +213,7 @@ def calculate_spending_cost(q, card, fx):
         if q.tier != "standard":
             flags.append("allocated")
     elif card["annual"] is None and card["monthly"] is None:
-        member = unknown("membership")
+        member = None if key in ("wirex", "startale") else unknown("membership")
     # Yearly and monthly prices are alternative schedules for the modeled editions.
     elif card["annual"] or card["monthly"]:
         monthly = (
@@ -191,6 +226,10 @@ def calculate_spending_cost(q, card, fx):
     credit = Z
     if q.new:
         activation = card.get("activation", card["virtual"])
+        if key == "plasma":
+            activation = {"balance": "0", "fee": "10"}.get(q.plasma_activation)
+        if key == "kast" and q.tier == "standard" and q.kast_issuance != "unknown":
+            activation = q.kast_issuance
         if activation is None:
             opening = unknown("opening")
         else:
@@ -216,12 +255,37 @@ def calculate_spending_cost(q, card, fx):
         if excluded:
             flags.append("mcc")
         else:
-            earned = get_card_rewards(key, q.scene, basis, q.previous, q.tier)
+            earned = get_card_rewards(
+                key,
+                q.scene,
+                basis,
+                q.previous,
+                q.tier,
+                ai_direct=q.ai_direct,
+                ai_used=q.ai_used,
+            )
             if earned is None:
-                reward = unknown("reward")
+                if "unsupportedAI" in missing:
+                    reward = None
+                elif q.scene == "ai" and key in ("infini", "infini-pro", "cashi"):
+                    reward = unknown("billing")
+                else:
+                    reward = unknown("reward")
             else:
                 reward = usd(earned)
-                if key in ("cashi", "ethena") and earned:
+                if (
+                    key
+                    in (
+                        "cashi",
+                        "ethena",
+                        "solid",
+                        "jupiter",
+                        "jupiter-dcs",
+                        "bybit",
+                        "plasma",
+                    )
+                    and earned
+                ):
                     flags.append("noncash")
     total = None
     deposit = swap = gas = None

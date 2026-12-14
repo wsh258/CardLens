@@ -29,6 +29,16 @@ with sync_playwright() as driver:
         )
         expect(page.locator("#results .basis")).to_contain_text("ATM")
         expect(page.locator("[data-act=row-bybit] .fxBasis")).to_contain_text("0.5%")
+        expect(page.locator(".row[data-act=row-infini] .fxBasis")).to_contain_text("3%")
+        expect(page.locator(".row[data-act=row-infini-pro] .fxBasis")).to_contain_text(
+            "1%"
+        )
+        expect(page.locator(".row[data-act=row-solid] .fxBasis")).to_contain_text(
+            "1.5%"
+        )
+        page.evaluate(
+            "Promise.all([...document.images].filter(i => i.loading !== 'lazy').map(i => i.decode()))"
+        )
         page.screenshot(path=target / f"home-{width}.png")
 
         def fits():
@@ -45,16 +55,32 @@ with sync_playwright() as driver:
         expect(page.locator("dialog")).to_contain_text("Card already held")
         page.screenshot(path=target / f"fees-{width}.png")
         page.locator("[data-act=close]").click()
+        page.locator("[data-act=more]").click()
+        page.locator("[name=new]").check()
+        expect(page.locator(".uncertain[data-act=row-plasma]")).to_contain_text("$10")
+        page.locator("[name=plasma_activation]").select_option("balance")
+        expect(page.locator(".row[data-act=row-plasma]")).to_have_count(1)
+        page.locator("[data-act=reset]").click()
         page.locator("[data-act=scene-ai]").click()
         expect(page.locator("#amount")).to_have_value("20")
         page.wait_for_selector(".row")
         page.locator("[name=rewards]").check()
         expect(page.locator(".row").first).to_contain_text("Ethena")
+        page.locator("[name=ai_direct]").check()
+        expect(page.locator(".row").first).to_contain_text("Infini Lite")
+        expect(page.locator(".uncertain[data-act=row-infini-pro]")).to_contain_text(
+            "unsupported"
+        )
+        page.locator("[name=ai_used]").fill("10")
+        page.locator("[name=ai_used]").blur()
+        expect(page.locator(".row").first).to_contain_text("Ethena")
+        page.locator("[name=ai_direct]").uncheck()
         page.locator("[data-act=pick]").click()
         page.locator("#picker [value=jupiter]").check()
         page.locator("#picker [value=bybit]").check()
         page.locator("[data-act=apply]").click()
-        expect(page.locator(".uncertain")).to_have_count(2)
+        expect(page.locator(".uncertain")).to_have_count(0)
+        expect(page.locator(".row")).to_have_count(2)
         page.locator("[name=rewards]").uncheck()
         expect(page.locator(".row")).to_have_count(2)
         page.locator("[data-act=share]").click()
@@ -73,11 +99,28 @@ with sync_playwright() as driver:
             page.goto(url + "/#" + path)
             page.wait_for_selector(selector)
             if path == "compare":
+                images = page.locator("#directory .cardArt img")
+                expect(images).to_have_count(16)
+                assert images.evaluate_all(
+                    """async imgs => {
+                        await Promise.all(imgs.map(i => {i.loading='eager';return i.decode()}))
+                        return imgs.every(i => i.naturalWidth > 100 && i.naturalHeight > 50)
+                    }"""
+                )
+                page.screenshot(path=target / f"directory-{width}.png", full_page=True)
                 page.locator("#search").fill("Cashi")
                 expect(page.locator(".dirItem")).to_have_count(1)
                 page.locator("#search").fill("")
                 page.locator("[data-card=kast]").check()
                 expect(page.locator("#side thead th")).to_have_count(5)
+            if path == "card/kast":
+                expect(page.locator(".cardProfile img")).to_have_attribute(
+                    "alt", "KAST Standard"
+                )
+                expect(page.locator(".cardProfile a")).to_have_attribute(
+                    "href", "https://www.kast.xyz/en/cards"
+                )
+                page.screenshot(path=target / f"card-{width}.png")
             if path == "reports":
                 page.locator("[data-act=report]").click()
                 expect(page.locator("dialog")).to_contain_text("Local purchase time")

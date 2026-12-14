@@ -6,7 +6,7 @@
 
 **Know the real cost of every swipe.**
 
-[Watch the 49-second web walkthrough (MP4)](https://cardlens.wshdym.ccwu.cc/demo.mp4)
+[Watch the web walkthrough (MP4)](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261214-1)
 
 [Try CardLens](https://cardlens.wshdym.ccwu.cc/) · [Ask the advisor](https://cardlens.wshdym.ccwu.cc/#advisor) · [Compare three cards in Japan](https://cardlens.wshdym.ccwu.cc/?amount=12000&currency=JPY&source=USD&scene=japan&cards=jupiter%2Cbybit%2Cplasma) · [查看中文参赛说明](docs/HACKATHON.md)
 
@@ -18,14 +18,14 @@ You have three cards and a ¥12,000 purchase. Which costs less? Pick the cards y
 
 Ask **“Compare 12000 JPY on Jupiter Rain, Bybit EU and Plasma One.”** Then open the calculation. The initial comparison assumes an existing balance, an existing card and no rewards. For the [11 December 2026 reference](https://api.frankfurter.dev/v1/2026-12-11?base=USD&symbols=JPY), 12,000 ÷ 161.2 gives a USD reference cost of 74.4417 before rounding. The Bybit EU example adds 0.5% for FX and displays $74.81. This is a dated illustration. Actual settlement and current results can differ.
 
-- Compare 16 editions in USD, CNY, JPY, GBP, EUR, HKD, SGD, PHP and MXN. Filter by settlement currency and compare a shortlist side by side.
+- Browse [16 card editions](https://cardlens.wshdym.ccwu.cc/#compare) with credited card images and compare purchases in USD, CNY, JPY, GBP, EUR, HKD, SGD, PHP and MXN. Filter by settlement currency and compare a shortlist side by side.
 - Model quoted funding costs, supported deposit routes, small payments, membership allocation, previous monthly spending and eligible cashback. Toggle opening costs and welcome credits separately.
-- Check the [fee data and gaps](docs/DATA.md). Missing inputs can remove an edition from the ranking. Stale references and disputed schedules are flagged. A documented rate does not establish that applications are open in your region.
+- Check the [fee data and gaps](docs/DATA.md). Missing inputs can remove an edition from the ranking. Current edition-specific schedules determine rankings. Variable prices and limits are shown separately. A documented rate does not establish that applications are open in your region.
 - Submit an anonymized charge to the [community queue](https://cardlens.wshdym.ccwu.cc/#reports) or send feedback from the footer. A human reviews observations before publication. The calculator never uses community reports as issuer rates.
 
-| Mobile breakdown | Chinese and dark mode |
-|---|---|
-| <img src="docs/screenshots/fees.png" width="300" alt="Explanation of charges paid earlier and FX cost"> | <img src="docs/screenshots/zh.png" width="300" alt="Chinese mobile comparison in dark mode"> |
+| Card and sources | Mobile breakdown | Chinese and dark mode |
+|---|---|---|
+| <img src="docs/screenshots/card.png" width="300" alt="KAST card image, prices and official sources"> | <img src="docs/screenshots/fees.png" width="300" alt="Explanation of charges paid earlier and FX cost"> | <img src="docs/screenshots/zh.png" width="300" alt="Chinese mobile comparison in dark mode"> |
 
 ## How an answer is built
 
@@ -96,6 +96,6 @@ curl -fsS https://cardlens.wshdym.ccwu.cc/api/compare \
 
 ## Scope and privacy
 
-Use hypothetical amounts or anonymous observations. Never enter a card number, CVV, private key, recovery phrase or personal identifier. The service cannot issue cards, trade currencies, process a payment, determine eligibility or predict merchant acceptance. Issuer terms and local rules govern actual use. The MIT license covers project code. Issuer terms, brands and the model retain their own rights.
+Use hypothetical amounts or anonymous observations. Never enter a card number, CVV, private key, recovery phrase or personal identifier. The service cannot issue cards, trade currencies, process a payment, determine eligibility or predict merchant acceptance. Issuer terms and local rules govern actual use. The MIT license covers project code. [Card images](web/cards/credits.json), issuer materials, trademarks and model weights retain their respective rights and are outside the code license.
 
 [Release history](docs/CHANGELOG.md) · [Submission and video script](docs/SUBMISSION.md) · [Testing and outreach](docs/OUTREACH.md) · [Progress](PROGRESS.md) · [Outstanding work](TODO.md)

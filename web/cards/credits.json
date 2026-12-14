@@ -1,0 +1,106 @@
+{
+  "jupiter": {
+    "file": "jupiter.webp",
+    "label": "Jupiter Visa",
+    "credit": "G2M",
+    "page": "https://g2m.life/cards/jupiter",
+    "original": "https://g2m.life/card-images/jupiter-16f17db8.webp",
+    "sha256": "a3dd9159e1448576d76cc0a91f50eae48f3db7745abe08f0e96eb321bba5ee00"
+  },
+  "krak": {
+    "file": "krak.webp",
+    "label": "Krak Debit",
+    "credit": "Krak",
+    "page": "https://krak.app/gb/card/debit",
+    "original": "https://assets-cms.kraken.com/images/51n36hrp/facade/2328d8dbeec77a20de71b5170bad286bf4f73552-1579x1000.png?w=400&fit=min&fm=webp",
+    "sha256": "1c755ed4baf5efecce8643bb87131d68dd2e376aa220da84837c13649a109bfb"
+  },
+  "pulsar": {
+    "file": "pulsar.webp",
+    "label": "Pulsar Free",
+    "credit": "SpendNode",
+    "page": "https://www.spendnode.io/crypto-cards/compare/",
+    "original": "https://www.spendnode.io/vendors/pulsar-money/pulsar-free-card.webp",
+    "sha256": "0c3760d33e66ba8d9bb92ce0732b278074a869c870aaf4c44d092c5f28e490cb"
+  },
+  "bybit": {
+    "file": "bybit.webp",
+    "label": "Bybit Mastercard",
+    "credit": "CardXray",
+    "page": "https://cardxray.com/compare/",
+    "original": "https://cardxray.com/cards/art/bybit-card.webp",
+    "sha256": "eb01b524b2acbbc63ac1cd6c24e0833bee181a22409aacd93f80cfcc8b9c927c"
+  },
+  "ethena": {
+    "file": "ethena.webp",
+    "label": "Ethena Pay Standard",
+    "credit": "CardXray",
+    "page": "https://cardxray.com/compare/",
+    "original": "https://cardxray.com/cards/art/ethena-pay.webp",
+    "sha256": "e42a24561fa1f77318c309ed5106f3b09f6b08dec57cd101e842a0cff35cdf27"
+  },
+  "wirex": {
+    "file": "wirex.webp",
+    "label": "Wirex One",
+    "credit": "CardXray",
+    "page": "https://cardxray.com/compare/",
+    "original": "https://cardxray.com/cards/art/wirex.webp",
+    "sha256": "0c42193431538baf56f15c8e2fc16a461ea89bf5abc75cdf1e2068fdc37bd27b"
+  },
+  "kast": {
+    "file": "kast.webp",
+    "label": "KAST Standard",
+    "credit": "KAST",
+    "page": "https://www.kast.xyz/en/cards",
+    "original": "https://www.kast.xyz/_next/static/media/kast-standard-card.38ptm0hr2cn39.webp#w=3840",
+    "sha256": "fabfff99bcbd2bb1c2d72944e2133718118881869caafd172234afbb5490c692"
+  },
+  "infini": {
+    "file": "infini.png",
+    "label": "Infini Lite",
+    "credit": "Infini",
+    "page": "https://www.infini.money/en/personal",
+    "original": "https://www.infini.money/_next/static/media/card-black.82c20076.png",
+    "sha256": "f049605be03e4b547c7eaaf20c5c8c30393b879ab431b7f5f3912757d540d141"
+  },
+  "infini-pro": {
+    "file": "infini-pro.svg",
+    "label": "Infini Pro",
+    "credit": "Infini",
+    "page": "https://www.infini.money/en/personal",
+    "original": "https://www.infini.money/_next/static/media/card-pro-full.6fb3bc7c.svg",
+    "sha256": "3ed9032dedecfb35047252657faacf92ed67f6e42c6858fe5efe30bf7aa862a6"
+  },
+  "startale": {
+    "file": "startale.webp",
+    "label": "Startale Visa",
+    "credit": "Startale",
+    "page": "https://startale.com/en/app",
+    "original": "https://startale.com/image/app/card-spin-poster.webp",
+    "sha256": "55902ed851aaac0346f85ec9c0cb4532755966476a89bd88308d0c4f3246e94c"
+  },
+  "solid": {
+    "file": "solid.webp",
+    "label": "Solid Core",
+    "credit": "Solid",
+    "page": "https://www.solid.xyz/",
+    "original": "https://cdn.prod.website-files.com/68380f669498be506ce62c45/6b0ddfca797e9bcc38a9fc4f_home-v2-core.webp",
+    "sha256": "9d08f179b23f81ada64c2a0411a7e8f992b347b0c67f8b43bf3ae9eecc74704a"
+  },
+  "plasma": {
+    "file": "plasma.png",
+    "label": "Plasma One Standard",
+    "credit": "Plasma",
+    "page": "https://www.plasma.org/compare",
+    "original": "https://www.plasma.org/images/compare/standard-card.png",
+    "sha256": "811aa608fc5925e2c951d33553166f8dc1042f98a4cc28be50288ae529f887e3"
+  },
+  "cashi": {
+    "file": "cashi.webp",
+    "label": "Cashi Visa",
+    "credit": "Cashi",
+    "page": "https://cashi.com/",
+    "original": "https://cashi.com/_astro/CashiCard.CbH4TVvs_2bdFxV.webp",
+    "sha256": "7e83cc1d9ab84f0cdc139342bd8d886916386e5cda11c9c9db642eace850c911"
+  }
+}

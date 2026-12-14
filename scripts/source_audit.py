@@ -10,7 +10,9 @@ from urllib.parse import urlparse
 from app.catalog import CARDS
 from scripts import fee_extract
 
-URLS = sorted({card["sources"][0] for card in CARDS.values()})
+# Monitor the exact dated schedules, including separate reward and activation pages.
+# The card art credit URLs are deliberately outside this list.
+URLS = sorted({url for card in CARDS.values() for url in card["sources"]})
 HOSTS = {urlparse(url).hostname for url in URLS}
 
 

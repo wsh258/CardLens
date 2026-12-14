@@ -49,7 +49,12 @@ def search_cards(text):
             else ["krak", "krak-uk"]
         )
     if "infini" in t:
-        keys += ["infini-pro"] if re.search(r"infini\s*pro", t) else ["infini"]
+        lite = "lite" in t
+        pro = bool(re.search(r"\bpro\b|infini\s*pro", t))
+        if lite or not pro:
+            keys.append("infini")
+        if pro or not lite:
+            keys.append("infini-pro")
     for k in [
         "ethena",
         "cashi",
@@ -139,6 +144,16 @@ def label(k):
     return c["name"] + " · " + c["edition"]
 
 
+def fx_description(card, zh):
+    if card["fx"] is not None:
+        return card["fx"] + "%"
+    if card.get("fxRange"):
+        return "–".join(card["fxRange"]) + "%"
+    if card.get("fxApprox"):
+        return "≈" + card["fxApprox"] + "%"
+    return "按账户报价" if zh else "account quote"
+
+
 def get_verified_sources(keys):
     return list(dict.fromkeys(url for k in keys for url in CARDS[k]["sources"][:2]))[:6]
 
@@ -188,8 +203,8 @@ def advise(text, lang=None, fx=None):
         if any(k.startswith("jupiter") for k in ids):
             lines.append(
                 tr(
-                    "Jupiter accepts direct Solana USDC/USDT from $3 with no processing fee. Other networks add at least $0.30 plus gas.",
-                    "Jupiter 的 Solana 直接 USDC/USDT 充值最低 3 美元，处理费为零。其他网络至少 0.30 美元另加链费。",
+                    "Jupiter accepts Solana USDC/USDT from $3 with no processing fee. DCS converts USDT at a variable rate. Other networks add at least $0.30 plus gas.",
+                    "Jupiter 的 Solana 直充最低 3 美元，USDC 和 USDT 免处理费。DCS 版的 USDT 另按浮动汇率折算。其他网络至少 0.30 美元另加链费。",
                 )
             )
         if "kast" in ids:
@@ -255,10 +270,7 @@ def advise(text, lang=None, fx=None):
         for k in ids:
             c = CARDS[k]
             desc.append(
-                label(k)
-                + " · FX "
-                + (c["fx"] + "%" if c["fx"] is not None else "Unknown")
-                + (" ⚠ " + c["note"][int(zh)] if c.get("conflict") else "")
+                label(k) + " · FX " + fx_description(c, zh) + " · " + c["note"][int(zh)]
             )
         return answer(
             "\n".join(
@@ -279,6 +291,15 @@ def advise(text, lang=None, fx=None):
         cards=keys,
         scene=args["scene"],
         rewards=args["rewards"],
+        ai_direct=bool(
+            args["scene"] == "ai"
+            and re.search(r"chatgpt|claude", text, re.I)
+            and re.search(r"官网|直付|direct", text, re.I)
+            and re.search(r"月付|月订阅|月费|monthly", text, re.I)
+            and not re.search(
+                r"app store|第三方|非官网|年付|annual|indirect", text, re.I
+            )
+        ),
     )
     tools.extend(
         [
@@ -309,12 +330,30 @@ def advise(text, lang=None, fx=None):
             )
         )
     if unavailable:
+
+        def reason(row):
+            c = CARDS[row["id"]]
+            if "unsupportedAI" in row["missing"]:
+                return tr("ChatGPT and Claude unsupported", "不支持 ChatGPT 和 Claude")
+            if "billing" in row["missing"]:
+                return tr("subscription billing method needed", "需明确订阅扣款方式")
+            if "ceilings" in row["missing"]:
+                return tr(
+                    "FX and cross-border fees each up to 1.5%",
+                    "换汇费和跨境费各最高 1.5%",
+                )
+            if "account" in row["missing"] or "fx" in row["missing"]:
+                return "FX " + fx_description(c, zh)
+            if "limit" in row["missing"]:
+                return tr("over spend limit", "超出限额")
+            if "stale" in row["missing"] or "age" in row["missing"]:
+                return tr("stale data", "数据已过期")
+            return tr("reward eligibility needed", "需确认返现资格")
+
         lines.append(
-            tr(
-                "Unranked due to missing or conditional terms: ",
-                "条款有缺失或附加条件，未参与排名的有 ",
-            )
-            + ", ".join(label(r["id"]) for r in unavailable)
+            tr("Outside the ranking", "未参与排名")
+            + " · "
+            + ", ".join(f"{label(r['id'])} ({reason(r)})" for r in unavailable)
         )
     if not query.rewards:
         lines.append(
@@ -326,10 +365,8 @@ def advise(text, lang=None, fx=None):
     else:
         lines.append(
             tr(
-                "Assumes eligible purchases and unused caps. AVAX and spending credits are valued at face value.",
-                "假设消费合格且未用返现额度。AVAX 与消费抵扣按入账价值计。",
+                "Assumes eligible purchases and unused caps. Credits and tokens are valued at award.",
+                "假设消费合格且返现额度尚未使用。抵扣金与代币按入账价值计。",
             )
         )
-    if any(r["id"].startswith("infini") for r in unavailable):
-        lines.append(CARDS["infini"]["note"][int(zh)])
     return answer("\n".join(lines), keys or [r["id"] for r in usable[:5]], result)

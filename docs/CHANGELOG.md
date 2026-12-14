@@ -1,5 +1,12 @@
 # Release history
 
+## 14 December 2026 · Card artwork and updated schedules
+
+- Added 13 attributed card fronts for the 16 editions. Each product page links to its image source. The site serves the images from its own origin.
+- Updated the [pricing rules](DATA.md). Infini Lite, Infini Pro and Solid Core now join eligible purchases automatically. KAST and Ethena display the published range or approximation until the customer supplies an exact FX quote.
+- Added direct monthly ChatGPT and Claude billing, monthly reward limits, regional issuance choices and a dated change to Solid Core cashback. The advisor and calculator use the same terms.
+- Extended the scheduled fee monitor to include all listed issuer sources, with separate tests for issuer conditions and image integrity.
+
 ## v1 · 13 December 2026
 
 [Live comparison](https://cardlens.wshdym.ccwu.cc/) · [Official tester link](https://app.merryshipmas.com/ms/feedback/test/cardlens-ec0f76) · [Change set](https://github.com/wsh258/CardLens/commit/f6d80f4)

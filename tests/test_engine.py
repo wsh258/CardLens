@@ -39,6 +39,11 @@ def cost(key, amount="100", cc="USD", **kwargs):
         ("bybit", "2000", "MXN", {}, "100.5"),
         ("bybit", "90", "EUR", {}, "100"),
         ("plasma", "700", "CNY", {}, "102"),
+        ("plasma", "100", "USD", {"rewards": True, "previous": 450}, "99.45"),
+        ("plasma", "100", "USD", {"new": True, "plasma_activation": "balance"}, "100"),
+        ("plasma", "100", "USD", {"new": True, "plasma_activation": "fee"}, "110"),
+        ("kast", "100", "USD", {"new": True, "kast_issuance": "2"}, "102"),
+        ("kast", "100", "USD", {"new": True, "kast_issuance": "0"}, "100"),
         ("plasma", "700", "CNY", {"quote_fx": "1.2"}, "101.2"),
         ("kast", "175", "CNY", {"quote_fx": 1}, "25.25"),
         ("kast", "168", "CNY", {"quote_fx": 1}, "24.34"),
@@ -71,8 +76,46 @@ def cost(key, amount="100", cc="USD", **kwargs):
         ),
         ("cashi", "2001", "USD", {"scene": "travel", "rewards": True}, "2001"),
         ("cashi", "100", "USD", {"scene": "travel", "rewards": True}, "99"),
-        ("infini", "700", "CNY", {"infini_confirm": True}, "103"),
-        ("infini-pro", "700", "CNY", {"infini_confirm": True}, "101"),
+        ("infini", "700", "CNY", {}, "103"),
+        ("infini-pro", "700", "CNY", {}, "101"),
+        ("infini", "50", "USD", {"new": True, "rewards": True}, "49.25"),
+        ("infini-pro", "100", "USD", {"rewards": True}, "98.5"),
+        (
+            "infini",
+            "20",
+            "USD",
+            {"scene": "ai", "ai_direct": True, "rewards": True},
+            "14",
+        ),
+        (
+            "infini",
+            "20",
+            "USD",
+            {"scene": "ai", "ai_direct": True, "rewards": True, "ai_used": 9},
+            "19",
+        ),
+        (
+            "infini",
+            "100",
+            "USD",
+            {"scene": "ai", "ai_direct": True, "rewards": True},
+            "90",
+        ),
+        (
+            "cashi",
+            "20",
+            "USD",
+            {"scene": "ai", "ai_direct": True, "rewards": True},
+            "19.4",
+        ),
+        ("bybit", "100", "USD", {"rewards": True}, "99.5"),
+        ("jupiter", "100", "USD", {"rewards": True, "previous": 4950}, "99"),
+        ("jupiter-dcs", "100", "USD", {"rewards": True, "previous": 5000}, "100"),
+        ("jupiter-dcs", "100", "USD", {"funding": "USDC", "gas": "0.03"}, "100.03"),
+        ("solid", "700", "CNY", {"new": True}, "101.5"),
+        ("solid", "100", "USD", {"rewards": True, "previous": 450}, "98"),
+        ("solid", "1000", "USD", {"rewards": True}, "980"),
+        ("solid", "3.5", "CNY", {}, "0.5"),
         ("jupiter", "3", "USD", {"funding": "USDC", "gas": "0.02"}, "3.02"),
         ("kast", "100", "USD", {"funding": "USDT", "chain": "Tron", "gas": 1}, "101"),
         (
@@ -96,11 +139,15 @@ def test_exact(key, amount, cc, args, net):
     [
         ("kast", {"cc": "JPY"}, "fx"),
         ("ethena", {"cc": "CNY"}, "fx"),
-        ("infini", {}, "conflict"),
+        ("infini", {"scene": "ai", "rewards": True}, "billing"),
+        ("infini-pro", {"scene": "ai", "ai_direct": True}, "unsupportedAI"),
+        ("jupiter-dcs", {"funding": "USDT", "gas": "0.05"}, "dcsSwap"),
         ("jupiter", {"new": True}, "opening"),
-        ("wirex", {}, "schedule"),
-        ("startale", {}, "schedule"),
-        ("cashi", {"rewards": True, "scene": "ai"}, "reward"),
+        ("plasma", {"new": True}, "opening"),
+        ("kast", {"new": True}, "opening"),
+        ("wirex", {}, "account"),
+        ("startale", {}, "ceilings"),
+        ("cashi", {"rewards": True, "scene": "ai"}, "billing"),
         ("jupiter", {"funding": "USDC"}, "gas"),
         ("jupiter", {"funding": "USDC", "gas": 0, "chain": "Ethereum"}, "route"),
         ("jupiter", {"amount": 2, "funding": "USDT", "gas": 0}, "minimum"),
@@ -128,6 +175,8 @@ def test_missing(key, args, code):
         {"quote_fx": 1},
         {"funding": "quoted"},
         {"gas": -1},
+        {"ai_direct": True, "scene": "daily"},
+        {"ai_used": 11},
         {"amount": "Infinity"},
     ],
 )
@@ -165,3 +214,48 @@ def test_stale_and_bad_data():
     ]
     with pytest.raises((KeyError, ValueError)):
         parse('{"date":"2026-01-01","base":"USD","rates":{}}', "test")
+
+
+def test_latest_infini_terms_are_automatic():
+    for key in ("infini", "infini-pro"):
+        automatic = cost(key, "700", "CNY")
+        assert automatic == cost(key, "700", "CNY", infini_confirm=True)
+        assert not automatic["missing"] and not automatic["flags"]
+        assert CARDS[key]["foreign"] == "0"
+        assert "conflict" not in CARDS[key]
+
+
+def test_solid_effective_date(monkeypatch):
+    from datetime import datetime, timezone
+    from app import engine
+
+    class SwitchDay(datetime):
+        @classmethod
+        def now(cls, tz=None):
+            return cls(2026, 12, 26, tzinfo=timezone.utc).astimezone(tz)
+
+    monkeypatch.setattr(engine, "datetime", SwitchDay)
+    assert cost("solid", "800", rewards=True)["cashback"] == "15"
+    assert cost("solid", "800", rewards=True, previous=450)["cashback"] == "6"
+    assert cost("solid", "800", rewards=True, previous=500)["cashback"] == "5"
+
+
+def test_card_artwork_provenance():
+    import hashlib
+    import json
+    from pathlib import Path
+
+    root = Path(__file__).resolve().parents[1] / "web" / "cards"
+    credits = json.loads((root / "credits.json").read_text(encoding="utf8"))
+    assert {x["art"]["file"] for x in CARDS.values()} == {
+        x["file"] for x in credits.values()
+    }
+    assert CARDS["infini"]["art"]["file"] != CARDS["infini-pro"]["art"]["file"]
+    for entry in credits.values():
+        asset = root / entry["file"]
+        assert asset.parent == root and asset.suffix in {".webp", ".png", ".svg"}
+        assert hashlib.sha256(asset.read_bytes()).hexdigest() == entry["sha256"]
+        assert entry["page"].startswith("https://") and entry["original"].startswith(
+            "https://"
+        )
+        assert entry["label"] and entry["credit"]

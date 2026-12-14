@@ -15,6 +15,21 @@ from app.fetch_agent import event_payload, receive
 from app.rates import latest
 
 
+def test_advisor_reports_edition_specific_terms():
+    text = advise("Infini Lite 和 Infini Pro 的换汇费？")["message"]
+    assert "FX 3%" in text and "FX 1%" in text and "冲突" not in text
+    assert "0.5–1.75%" in advise("KAST 外汇费")["message"]
+    assert "≈1%" in advise("Ethena 外汇费")["message"]
+
+
+def test_ai_direct_eligibility():
+    result = advise("Infini 和 Cashi 的 ChatGPT 官网月费 20 美元，含返现")["estimate"]
+    assert result["query"]["ai_direct"]
+    rows = {r["id"]: r for r in result["rows"]}
+    assert rows["infini"]["net"] == "14" and rows["cashi"]["net"] == "19.4"
+    assert rows["infini-pro"]["missing"] == ["unsupportedAI"]
+
+
 @pytest.mark.parametrize(
     "text,currency,amount,scene",
     [

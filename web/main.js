@@ -1,18 +1,18 @@
-import {ico,plastic} from './icons.js?v=20261213-3'
+import {ico} from './icons.js?v=20261214-1'
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const view=$('#view'), modal=$('#sheet')
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
 const href=(url,title)=>`<a class="external" href="${esc(url)}" target="_blank" rel="noopener noreferrer">${esc(title)} ${ico('up',14)}</a>`
 let zh=localStorage.getItem('cl-language')==='zh', dark=localStorage.getItem('cl-theme')==='dark'
-const t=(a,b)=>zh?b:a, lang=pair=>pair[+zh], unknown=()=>t('Unknown','未知 Unknown')
+const t=(a,b)=>zh?b:a, lang=pair=>pair[+zh], unknown=()=>t('Not verified','尚未核实')
 let data,cards,quote,seq=0,answer,question='',busy=false,sort='net',filter='',search='',page,compareList=['jupiter','bybit','plasma']
-const initial={amount:'12000',currency:'JPY',source:'USD',scene:'japan',cards:[],funding:'balance',monthly:'500',previous:'0',rewards:false,welcome:false,new:false,tier:'standard',chain:'Solana',infini_confirm:false,mcc:''}
+const initial={amount:'12000',currency:'JPY',source:'USD',scene:'japan',cards:[],funding:'balance',monthly:'500',previous:'0',rewards:false,welcome:false,new:false,tier:'standard',chain:'Solana',ai_direct:false,ai_used:'0',plasma_activation:'unknown',kast_issuance:'unknown',mcc:''}
 let q={...initial}
 const paths={home:['Home','首页'],compare:['Compare cards','卡片对比'],calculator:['Calculator','计算器'],rewards:['Rewards','福利'],reports:['Community','实测社区'],method:['Methodology','计算方法'],about:['About','关于'],advisor:['AI advisor','AI 顾问']}
 const scenes={japan:['Japan','日本消费','JPY','12000','plane'],ai:['AI subscriptions','AI 订阅','USD','20','spark'],daily:['Daily spend','人民币日常','CNY','500','card'],uk:['UK','英国消费','GBP','80','globe'],travel:['Europe','欧洲旅行','EUR','250','plane'],shop:['Shopping','跨境电商','HKD','800','bag'],games:['Gaming','游戏消费','USD','60','game'],other:['Other','其他','USD','100','card']}
 const fieldNames={
- issuer:['Issuer','发行方'],region:['Availability','申请地区'],kyc:['Identity checks','身份核验'],virtual:['Virtual card','虚拟开卡费'],physical:['Physical card','实体开卡费'],delivery:['Shipping','邮费'],monthly:['Monthly fee','月费'],annual:['Annual fee','年费'],lock:['Tier / lockup','等级及锁仓'],network:['Network','卡组织'],settlement:['Settlement','结算币种'],assets:['Funding assets','支持资产'],chains:['Deposit networks','充值网络'],deposit:['Deposit fee','充值费'],withdrawal:['Withdrawal fee','提现费'],gas:['Network cost','链费'],conversion:['Conversion','资产兑换'],purchase:['Purchase fee','消费费'],foreign:['Cross-border fee','跨境费'],fx:['FX fee','外汇费'],small:['Small payment','小额费'],reward:['Top reward rate','最高返还率'],cap:['Reward limits','返还上限'],eligibility:['Conditions','返还条件'],exclusions:['Exclusions','排除项'],welcome:['Welcome offer','新用户福利'],referral:['Referral','邀请奖励'],limit:['Limits','限额'],apple:['Apple Pay','Apple Pay'],google:['Google Pay','Google Pay'],paypal:['PayPal','PayPal'],effective:['Effective date','生效日']}
-const reasons={fx:['Exact FX quote needed','缺实际外汇报价'],conflict:['Conflicting issuer terms','官方条款冲突'],schedule:['Incomplete fee schedule','费表不完整'],membership:['Membership cost unknown','会员费未知'],opening:['Opening cost varies','开卡费待核'],reward:['Rewards unverified','返还条件待核'],route:['Unverified funding route','充值路线待核'],gas:['Enter network cost','请填写链费'],minimum:['Below minimum deposit','低于最低充值额'],limit:['Check spending limit','请核对消费限额'],age:['Schedule needs review','费表待更新'],stale:['Outdated FX data','汇率已过期'],override:['Using your all-in FX quote','采用手填的含费报价'],noncash:['Reward valued at face value','非现金奖励按面值估算'],custom:['Using your funding quote','使用手填充值报价'],confirmed:['Using Infini personal pricing','按 Infini 个人定价页计算'],mcc:['Excluded merchant category','不计返现的商户类别'],allocated:['Annual fee allocated by spend','已按月消费分摊年费'],credit:['One-time spending credit','一次性消费抵扣'],noWelcome:['No confirmed welcome credit applied','未计入未经确认的开卡优惠']}
+ issuer:['Issuer','发行方'],region:['Availability','申请地区'],kyc:['Identity checks','身份核验'],virtual:['Virtual card','虚拟开卡费'],physical:['Physical card','实体开卡费'],delivery:['Shipping','邮费'],monthly:['Monthly fee','月费'],annual:['Annual fee','年费'],lock:['Tier / lockup','等级及锁仓'],network:['Network','卡组织'],settlement:['Settlement','结算币种'],assets:['Funding assets','支持资产'],chains:['Deposit networks','充值网络'],deposit:['Deposit fee','充值费'],withdrawal:['Withdrawal fee','提现费'],gas:['Network cost','链费'],conversion:['Conversion','资产兑换'],purchase:['Purchase fee','消费费'],foreign:['Cross-border fee','跨境费'],fx:['FX fee','外汇费'],small:['Small payment','小额费'],refund:['Refund fee','退款费'],reversal:['Reversal fee','撤销费'],reward:['Reward rate','消费返还率'],cap:['Reward limits','返还上限'],eligibility:['Conditions','返还条件'],exclusions:['Exclusions','排除项'],welcome:['Welcome offer','新用户福利'],referral:['Referral','邀请奖励'],limit:['Limits','限额'],apple:['Apple Pay','Apple Pay'],google:['Google Pay','Google Pay'],paypal:['PayPal','PayPal'],effective:['Effective date','生效日']}
+const reasons={fx:['Exact FX quote needed','缺实际外汇报价'],ceilings:['FX and cross-border fees up to 1.5% each','换汇费与跨境费各最高 1.5%'],account:['Depends on account and merchant country','按扣款账户及商户所在地计费'],dcsSwap:['DCS converts USDT at a variable rate','DCS 的 USDT 入账按浮动汇率兑换'],unsupportedAI:['ChatGPT and Claude unsupported','不支持 ChatGPT 和 Claude'],billing:['Choose a qualifying AI billing method','需指定合格的 AI 订阅扣款方式'],schedule:['Incomplete fee schedule','费表不完整'],membership:['Membership cost unknown','会员费未知'],opening:['First-card price required','缺首卡价格'],reward:['No applicable reward rate for this purchase','本次消费缺少适用的返还率'],route:['Unverified funding route','充值路线待核'],gas:['Enter network cost','请填写链费'],minimum:['Below minimum deposit','低于最低充值额'],limit:['Exceeds the spending limit','超出消费限额'],age:['Schedule needs review','费表待更新'],stale:['Outdated FX data','汇率已过期'],override:['Using your all-in FX quote','采用手填的含费报价'],noncash:['Credits and tokens valued at award','抵扣金和代币按入账价值估算'],custom:['Using your funding quote','使用手填充值报价'],mcc:['Excluded merchant category','不计返现的商户类别'],allocated:['Annual fee allocated by spend','已按月消费分摊年费'],credit:['One-time spending credit','一次性消费抵扣'],noWelcome:['No confirmed welcome credit applied','未计入未经确认的开卡优惠']}
 const parts={base:['Reference value','基准金额'],fx:['Foreign exchange','外汇成本'],purchase:['Purchase fee','消费费'],small:['Small payment','小额费'],deposit:['Top-up','充值费'],conversion:['Asset conversion','资产兑换'],gas:['Network','链费'],membership:['Membership share','会员分摊'],opening:['Card activation','开卡成本']}
 const opts=(entries,val)=>Object.entries(entries).map(([k,label])=>`<option value="${esc(k)}" ${k===val?'selected':''}>${esc(label)}</option>`).join('')
 const currencies=v=>opts(Object.fromEntries(data.currencies.map(x=>[x,x])),v)
@@ -22,7 +22,28 @@ const button=(label,action,style='line',svg='')=>`<button type="button" class="$
 const nav=k=>`<a href="#${k}" class="${page===k?'active':''}">${lang(paths[k])}</a>`
 const name=k=>cards[k].name+' · '+cards[k].edition
 const brand=()=>`<a href="#home" class="brand"><img alt="" src="/assets/lens.svg" width="34" height="34">CardLens</a>`
-const linkList=urls=>`<div class="links">${urls.map((url,i)=>href(url,(i+1)+' · '+new URL(url).host.replace(/^www\./,''))).join('')}</div>`
+const sourceNames=[
+ [/fees-and-limits|fees-and-spending|14524303|98500627|76000088413|card-fees-limits|legal\/fees/i,'Fees & limits','费率与限额'],
+ [/rewards-and-referrals/i,'Rewards & referrals','返现与邀请'],
+ [/cashback-update/i,'Reward changes','返现调整公告'],
+ [/card-rewards|how-cashback|15653216/i,'Reward terms','返现规则'],
+ [/15506168/i,'Standard activation & rewards','Standard 激活与返现'],
+ [/17578851/i,'Activation','激活规则'],
+ [/11784729/i,'Supported assets','支持的资产'],
+ [/personal\/cards/i,'Card comparison','各卡种费表'],
+ [/pricing/i,'Pricing','定价表'],
+ [/card-international/i,'International terms','国际版条款'],
+ [/\/terms/i,'Terms','使用条款'],
+ [/jupiter-card|17340045|what-is-the-solid|76000089559/i,'Card guide','用卡说明'],
+ [/how-to-apply/i,'Eligibility','申请条件'],
+ [/faq/i,'FAQ','常见问题']
+]
+function sourceTitle(url){
+ const host=new URL(url).host.replace(/^www\./,'')
+ const label=sourceNames.find(([pattern])=>pattern.test(url))
+ return label?t(label[1],label[2])+' · '+host:host
+}
+const linkList=urls=>`<div class="links">${urls.map(url=>href(url,sourceTitle(url))).join('')}</div>`
 const status=()=>`<div class="source"><i class="dot ${data.fx.mode==='daily'&&!data.fx.stale?'':'warn'}"></i>${t('FX reference','参考汇率')} · ${data.fx.date} ${data.fx.mode==='daily'?'':t('· cached','· 缓存')} ${data.fx.stale?t('· stale','· 已过期'):''}</div>`
 function frame(){
  document.documentElement.lang=zh?'zh-CN':'en'
@@ -39,17 +60,29 @@ async function api(path,payload){
 }
 function field(c,k){
  const v=c[k]
+ if(k==='fx'&&c.id==='startale')return t('Up to 1.5%','最高 1.5%')
+ if(k==='fx'&&c.id==='wirex')return t('Account quote','按账户报价')
  if(k==='fx'&&c.fxRange)return c.fxRange.join('–')+'%'
  if(k==='fx'&&c.fxApprox)return '≈ '+c.fxApprox+'%'
  if(k==='virtual'&&c.virtualRange)return c.virtualRange
  if(k==='virtual'&&c.activation)return money(c.activation,'USD')+t(' activation',' 激活')
+ if(k==='foreign'&&v==='0')return '0%'
+ if(k==='small'&&v==='0')return t('None','免收')
+ if(k==='reward'&&c.id==='infini')return '1.5% · AI 30%'
  if(v==null)return `<span class="unknown">${unknown()}</span>`
  if(typeof v==='boolean')return v?t('Yes','支持'):t('No','不支持')
  if(['fx','purchase','reward'].includes(k))return pct(v)
  if(['virtual','physical','delivery','annual','monthly'].includes(k))return money(v,c.settlement||'USD')
  return esc(v)
 }
-function hero(){return `<section class="hero"><div>${status()}<h1>${t('Which card costs less?','刷哪张卡更省钱？')}</h1><p>${t('Know the real cost of every swipe. Compare fees, FX and rewards in one place.','算清每笔消费的真实成本，同时比较手续费、汇率和返还。')}</p></div><div class="art" aria-hidden="true"><div>${plastic('pulsar',true)}</div><div>${plastic('jupiter',true)}</div></div></section>`}
+function artwork(key,placement='list'){
+ const art=cards[key].art
+ const large=placement!=='list'
+ const alt=placement==='detail'?esc(art.label):''
+ const load=large?'eager':'lazy'
+ return `<span class="cardArt" data-art="${esc(key)}"><img alt="${alt}" width="342" height="216" src="/assets/cards/${esc(art.file)}" decoding="async" loading="${load}"${placement==='hero'?' fetchpriority="high"':''}></span>`
+}
+function hero(){return `<section class="hero"><div>${status()}<h1>${t('Which card costs less?','刷哪张卡更省钱？')}</h1><p>${t('Know the real cost of every swipe. Compare fees, FX and rewards in one place.','比较手续费、汇率和返现，算清每笔消费。')}</p></div><div class="art" aria-hidden="true"><div>${artwork('krak','hero')}</div><div>${artwork('jupiter','hero')}</div></div></section>`}
 const heading=(title,sub='')=>`<section class="heading"><h1>${title}</h1><p>${sub}</p></section>`
 function num(k,label,attr=''){
  return `<label>${label}<input type="number" inputmode="decimal" step="any" min="0" max="100000000" name="${k}" value="${esc(q[k])}" ${attr}></label>`
@@ -62,14 +95,20 @@ function builder(full=false){
  <label>${t('Funding method','资金来源')}<select name="funding">${opts({balance:t('Existing balance','已充值的结算余额'),USDC:'USDC',USDT:'USDT',quoted:t('Custom quote','自定义充值报价')},q.funding)}</select></label>
  <button class="primary" type="submit">${t('Compare costs','比较成本')} ${ico('arrow',20)}</button></div>
  <div id="fund"></div><div class="toggles">${check('rewards',t('Include eligible rewards','计算合格返还'))}${button((q.cards.length?String(q.cards.length):t('All','全部'))+t(' cards','张卡'),'pick','quiet','card')}<button type="button" data-act="more" class="quiet">${ico('filter')} ${t('More options','更多选项')} ${ico('down',14)}</button>${button(t('Reset','重置'),'reset','quiet reset')}</div>
+ ${q.scene==='ai'?`<div class="billing">${check('ai_direct',t('First monthly ChatGPT or Claude charge, billed directly','ChatGPT 或 Claude 官网直付，本月该服务首笔月费'))}
+ <label id="ai-credit" ${q.ai_direct&&q.rewards?'':'hidden'}>${t('Infini AI cashback already earned this month · USD','本月已获 Infini AI 返现 · 美元')}<input name="ai_used" type="number" value="${esc(q.ai_used)}" step="any" min="0" max="10" inputmode="decimal"></label></div>`:''}
  <section id="advanced" ${full?'':'hidden'}><div class="grid3">
  ${num('monthly',t('Expected monthly spend · USD','预计月消费 · 美元'),'required')}
  ${num('previous',t('Already spent this month · USD','本月已消费 · 美元'),'required')}
  <label>${t('KAST plan · paid annually','KAST 等级 · 年付')}<select name="tier">${opts({standard:'Standard',premium:'Premium · $1,000',private:'Private · $10,000'},q.tier)}</select></label>
  <label>${t('Merchant category · optional','商户 MCC · 选填')}<input name="mcc" value="${esc(q.mcc)}" placeholder="MCC" pattern="[0-9]{4}" maxlength="4"></label>
- ${q.cards.length===1?num('quote_fx',t('Your all-in FX fee (%)','实际含费外汇报价 (%)'),'max="100" placeholder="%"'):''}
- </div><div class="toggles">${check('new',t('First virtual card cost','计入首张虚拟卡成本'))}${check('welcome',t('Apply first-card credit','计入首卡抵扣'))}${check('infini_confirm',t('Use Infini personal pricing despite conflicting terms','已核实适用 Infini 个人定价页'))}</div>
- <p class="hint">${t('Monthly inputs are in USD per card. Select one card to override FX with an all-in quote. First-card credit requires activation. Reward mode assumes qualifying purchases and excludes unverified rewards.','月消费以单卡美元等值计算。只选一张卡可输入实际含费外汇报价。首卡抵扣需同时计入开卡成本。返还模式假设交易合格并排除条款未核实项。')}</p></section>
+ ${q.cards.length===1?num('quote_fx',t('FX rate markup (%)','换汇费率 (%)，不含小额费'),'max="100" placeholder="%"'):''}
+ </div><div class="toggles">${check('new',t('First virtual card cost','计入首张虚拟卡成本'))}${check('welcome',t('Apply first-card credit','计入首卡抵扣'))}</div>
+ <div class="grid3 issuance" ${q.new?'':'hidden'}>
+ ${!q.cards.length||q.cards.includes('plasma')?`<label>${t('Plasma · $10 activation','Plasma · 激活时的 10 美元')}<select name="plasma_activation">${opts({unknown:t('Choose app terms','按应用显示选择'),balance:t('Stays in balance · $0 fee','留作余额 · 费用 $0'),fee:t('Charged as a fee · $10','扣作费用 · $10')},q.plasma_activation)}</select></label>`:''}
+ ${!q.cards.length||q.cards.includes('kast')?`<label id="kast-issuance" ${q.tier==='standard'?'':'hidden'}>${t('KAST Standard · issuance','KAST Standard · 开卡费')}<select name="kast_issuance">${opts({unknown:t('Choose regional fee','选择适用地区的价格'),'0':'$0','2':'$2'},q.kast_issuance)}</select></label>`:''}
+ </div>
+ <p class="hint">${t('Enter prior eligible spending in USD for the applicable cap. Jupiter shares one cap across cards. Select one card to override FX with an all-in quote. First-card credit requires activation. Reward mode assumes qualifying purchases and excludes unverified rewards.','本月已消费填写相应额度下的合格消费等值美元。Jupiter 多张卡共用同一额度。只选一张卡可输入实际含费外汇报价。首卡抵扣需同时计入开卡成本。返还模式假设交易合格并排除条款未核实项。')}</p></section>
  <p id="issue" class="error" role="alert"></p></form><section id="results" aria-live="polite"></section>`
 }
 function funding(){
@@ -83,24 +122,31 @@ function readForm(){
  if(!$('#calc'))return
  const f=new FormData($('#calc')), o={...initial,cards:q.cards,scene:q.scene}
  for(const [k,v] of f){if(v!=='')o[k]=v}
- for(const k of ['rewards','new','welcome','infini_confirm'])o[k]=f.has(k)
+ for(const k of ['rewards','new','welcome','ai_direct'])o[k]=f.has(k)
  q=o
 }
 
 function fxLabel(r){
  const settlement=cards[r.id].settlement
- if(!settlement)return unknown()
+ if(!settlement)return t('Account-specific pricing','按账户计费')
  if(settlement===q.currency)return t('Same currency','同币种')+' · '+settlement
- const rate=r.flags.includes('override')?q.quote_fx:cards[r.id].fx
- return q.currency+' → '+settlement+' · '+t('FX ','外汇 ')+pct(rate)
+ const rate=r.flags.includes('override')?pct(q.quote_fx):field(cards[r.id],'fx')
+ return q.currency+' → '+settlement+' · '+t('FX ','换汇 ')+rate
 }
 function cardTitle(key,r){
  const c=cards[key]
- return `<div class="cardTitle">${plastic(key)}<div><b>${c.name}</b><small>${c.edition}${key==='kast'&&q.tier!=='standard'?' → '+q.tier:''}</small>${r?`<small class="fxBasis">${fxLabel(r)}</small>`:''}</div></div>`
+ return `<div class="cardTitle">${artwork(key)}<div><b>${c.name}</b><small>${c.edition}${key==='kast'&&q.tier!=='standard'?' → '+q.tier:''}</small>${r?`<small class="fxBasis">${fxLabel(r)}</small>`:''}</div></div>`
 }
 function resultTable(rows,compact=false){
  const ranked=rows.filter(r=>r.rank)
- return `<div class="panel table"><div class="tr head"><span>${t('Card & plan','卡片与等级')}</span><span>${t('FX cost','外汇成本')}</span><span>${t('Rewards','返还')}</span><span>${t('Net rate','综合费率')}</span><span>${t('Net cost','净成本')} · ${q.source}</span><span></span></div>${ranked.map(r=>`<button data-act="row-${r.id}" class="tr row ${r.rank===1?'topPick':''}"><span class="id"><span class="rank">${r.rank}</span>${cardTitle(r.id,r)}${r.rank===1?`<span class="badge">${t('Lowest','最低')}</span>`:''}</span><span>${money(r.parts.fx)}</span><span>${q.rewards?money(r.cashback):'—'}</span><span class="${Number(r.pct)<=0?'good':''}">${pct(r.pct)}</span><span class="net">${money(r.net)}</span>${ico('arrow',17)}</button>`).join('')||`<p class="empty">${t('No complete quote. Check missing terms below or adjust your assumptions.','没有可完整估算的卡片。请查看下方缺失条款，或调整选项。')}</p>`}</div>`
+ return `<div class="panel table"><div class="tr head"><span>${t('Card & plan','卡片与等级')}</span><span>${t('FX cost','外汇成本')}</span><span>${t('Rewards','返还')}</span><span>${t('Net rate','综合费率')}</span><span>${t('Net cost','净成本')} · ${q.source}</span><span></span></div>${ranked.map(r=>`<button data-act="row-${r.id}" class="tr row ${r.rank===1?'topPick':''}"><span class="id"><span class="rank">${r.rank}</span>${cardTitle(r.id,r)}${r.rank===1?`<span class="badge">${t('Lowest','最低')}</span>`:''}</span><span>${money(r.parts.fx)}</span><span>${q.rewards?money(r.cashback):'—'}</span><span class="${Number(r.pct)<=0?'good':''}">${pct(r.pct)}</span><span class="net">${money(r.net)}</span>${ico('arrow',17)}</button>`).join('')||`<p class="empty">${t('No card can be ranked for this purchase. See the reasons below.','本次消费暂无可精确排名的卡片，原因见下方。')}</p>`}</div>`
+}
+function unrankedReason(r){
+ const c=cards[r.id]
+ if(r.missing[0]==='opening'&&c.virtualRange&&!(r.id==='kast'&&q.tier!=='standard'))return c.virtualRange+t(' · select regional fee',' · 请选择地区费用')
+ if(r.missing[0]==='fx'&&r.fxBand)return `${field(c,'fx')} · ${t('fees','费用')} ${money(r.fxBand[0])} – ${money(r.fxBand[1])}`
+ if(r.missing[0]==='fx'&&c.fxApprox)return t('Network FX ','卡组织换汇费 ')+field(c,'fx')+t(' · quote varies',' · 随结算变动')
+ return lang(reasons[r.missing[0]])
 }
 function drawResults(){
  if(!$('#results')||!quote)return
@@ -119,10 +165,10 @@ function drawResults(){
  ranked.sort((a,b)=>sort==='kyc'?value(a).localeCompare(value(b)):value(a)-value(b))
  const first=quote.rows[0]
  $('#results').innerHTML=`<div class="sectionTitle"><h2>${t('Cost comparison','费用比较')} <em>${ranked.length} / ${quote.rows.length}</em></h2><div>${button(t('Share','分享'),'share','quiet','link')}<select aria-label="Sort" id="sort">${opts(sorters,sort)}</select></div></div>
- <div class="caption">${t('Reference','市场参考')} · ${q.amount} ${q.currency} = ${money(first.parts.base)} ${q.source} · ${q.funding==='balance'?t('Balances already funded','已备齐结算余额'):q.funding} · ${q.rewards?t('Qualifying purchases only','仅计合格消费'):t('Before rewards','未扣返还')} · ${href(quote.fx.source,quote.fx.date)}</div>
+ <div class="caption">${t('Reference','市场参考')} · ${q.amount} ${q.currency} = ${money(first.parts.base)} ${q.source} · ${q.funding==='balance'?t('Balances already funded','使用已有余额'):q.funding} · ${q.rewards?t('Qualifying purchases only','仅计合格消费'):t('Before rewards','未扣返还')} · ${href(quote.fx.source,quote.fx.date)}</div>
  <p class="basis">${t('Lowest means the smallest net cost for this purchase. Ties share a rank. ATM withdrawals are excluded.','按本次消费的净成本排名，最低可并列。未计入 ATM 取现。')}</p>
  ${resultTable(ranked)}
- ${unranked.length?`<h3>${t('Needs confirmation','需要确认')} <em>${unranked.length}</em></h3><p class="hint">${t('Unknown terms are excluded from ranking. Select a card to see its sources.','条款不明的卡片已排除排名，点击查看来源。')}</p><div class="panel list">${unranked.map(r=>`<button class="uncertain" data-act="row-${r.id}">${cardTitle(r.id)}<span>${r.fxBand?'FX '+money(r.fxBand[0])+' – '+money(r.fxBand[1])+' · ':''}${lang(reasons[r.missing[0]])}</span>${ico('arrow',17)}</button>`).join('')}</div>`:''}
+ ${unranked.length?`<h3>${t('Outside this ranking','未参与本次排名')} <em>${unranked.length}</em></h3><p class="hint">${t('Open a card to see the applicable conditions and fee sources.','点击卡片查看适用条件和费率依据。')}</p><div class="panel list">${unranked.map(r=>`<button class="uncertain" data-act="row-${r.id}">${cardTitle(r.id)}<span>${unrankedReason(r)}</span>${ico('arrow',17)}</button>`).join('')}</div>`:''}
  <p class="hint">${t('Ranks use unrounded figures. Card settlement can differ from the daily reference rate. Check your regional edition.','排名使用未舍入数值。实际结算可能与每日参考价不同，请核实适用版本。')} ${nav('method')}</p>`
  $('#sort').onchange=e=>{sort=e.target.value;drawResults()}
 }
@@ -141,9 +187,14 @@ function sheet(title,content){
 }
 function detailBody(k){
  const c=cards[k]
- return `<div class="summary">${cardTitle(k)}<p>${lang(c.note)}</p></div>
- <h3>${t('Official sources','官方来源')}</h3>${linkList(c.sources)}<p class="hint">${t('Reviewed','核查于')} ${c.checked} · ${c.confidence==='schedule'?t('Published schedule','公开费表'):t('Partially verified','仅部分核实')} · ${t('Applications','可否申请')} ${unknown()}</p>
- <dl>${data.fields.map(f=>`<div><dt>${lang(fieldNames[f])}</dt><dd>${field(c,f)}</dd></div>`).join('')}</dl>`
+ const published=f=>c[f]!=null||(f==='fx'&&(c.fxRange||c.fxApprox||k==='wirex'))||(f==='virtual'&&(c.activation||c.virtualRange))
+ const known=data.fields.filter(published),other=data.fields.filter(f=>!published(f))
+ return `<div class="summary"><div class="cardProfile"><div>${artwork(k,'detail')}<small>${href(c.art.page,t('Image · ','卡图来源 · ')+c.art.credit)}</small></div>
+ <div><h1>${esc(c.name)}</h1><small>${esc(c.edition)}</small><p>${lang(c.note)}</p></div></div>
+ <small>${t('Card design can vary by market and issue date.','卡面可能随发行地区和批次变化。')}</small></div>
+ <h3>${t('Official sources','官方来源')}</h3>${linkList(c.sources)}<p class="hint">${t('Reviewed','核查于')} ${c.checked} · ${c.confidence==='schedule'?t('Published schedule','公开费表'):t('Conditional pricing','按交易条件计费')} · ${t('Check application eligibility with the issuer.','申请资格以发行方审核为准。')}</p>
+ <dl>${known.map(f=>`<div><dt>${lang(fieldNames[f])}</dt><dd>${field(c,f)}</dd></div>`).join('')}</dl>
+ ${other.length?`<details class="gaps"><summary>${t('Fields without verified values','未收录的项目')} (${other.length})</summary><p>${other.map(f=>lang(fieldNames[f])).join(' · ')}</p></details>`:''}`
 }
 function breakdown(k){
  const r=quote.rows.find(x=>x.id===k),c=cards[k]
@@ -154,14 +205,16 @@ function breakdown(k){
  const excluded=t('Excluded','未计入')
  const part=(f,v)=>{
   if(['deposit','conversion','gas'].includes(f)&&q.funding==='balance')return t('Already funded','已有余额')
+  if(f==='opening'&&q.new&&v==null&&c.virtualRange&&!(k==='kast'&&q.tier!=='standard'))return c.virtualRange
   if(f==='opening'&&!q.new)return t('Card already held','已持卡')
+  if(f==='fx'&&v==null)return field(c,'fx')
   if(f==='fx'&&c.settlement===q.currency)return t('Same currency','同币种')
   if(f==='small'&&k!=='kast')return '—'
   return money(v)
  }
  sheet(t('Cost breakdown','费用明细'),`${cardTitle(k)}<div class="bigNet"><small>${t('Net cost','净成本')} · ${q.source}</small><strong>${money(r.net)}</strong><span>${pct(r.pct)}</span></div>
  <p class="basis">${fxLabel(r)} · ${t('Purchase only, no ATM fees.','仅计算刷卡消费，不含 ATM 费用。')} ${r.rank===1?t('Lowest net cost after selected fees and credits.','扣除已选抵扣并计入费用后净成本最低。'):''}</p>
- ${r.missing.concat(r.flags).map(x=>`<p class="notice">${lang(reasons[x])}</p>`).join('')}
+ ${r.missing.concat(r.flags).map(x=>`<p class="notice">${x==='fx'&&c.fxApprox?t('Network FX varies. Enter the actual quote for exact ranking.','卡组织换汇费随结算变动，输入实际报价即可精确排序。'):lang(reasons[x])}</p>`).join('')}
  ${denom?`<div class="bar">${extra.concat([['reward',Number(r.cashback)+Number(r.welcome)]]).map(([n,v],i)=>`<span style="width:${Number(v)/denom*100}%;background:${n==='reward'?'#19ad79':['#3762b5','#dc9349','#758cbb','#9e7caf'][i%4]}"></span>`).join('')}</div><small>${t('Fee components in order · credits in green','各项费用按下列顺序排列 · 绿色为抵扣')}</small>`:''}
  <dl>${Object.entries(r.parts).map(([f,v])=>fmtLine(lang(parts[f]),part(f,v))).join('')}
  ${fmtLine(t('Total required','总资金消耗'),money(r.gross),'total')}
@@ -221,8 +274,8 @@ function info(){
  [['Reference amount','参考金额'],['We convert the purchase using the latest available Frankfurter daily reference. USD is the common base. The display currency is a unit of account. The card network may use a different settlement rate.','以 Frankfurter 最近可用日参考价换算消费金额，统一以美元为中间单位。显示币种只用于计价，卡组织实际结算价可能不同。']],
  [['Funding & FX','资金与外汇'],['Existing balance assumes the card already holds its settlement currency. For a custom quote, FX replaces the published FX charge. Conversion applies to the amount including spend fees, then the top-up percentage applies, then the network fee is added once. Use a fee already included in a quote only once.','已有余额假设持有卡片结算币种。手填外汇费替代官方外汇费。先对含刷卡费用的金额计入兑换费，再计算充值比例费，最后加入一次链费。报价已含费用时请勿重复填入。']],
  [['Net cost & ranking','净成本与排名'],['Net cost = reference + FX + purchase and funding costs + allocated membership + activation − eligible rewards − usable first-card credit. Effective rate = net cost ÷ purchase amount. Net rate = (net cost ÷ reference − 1) × 100%. Rates use Decimal arithmetic before display rounding.','净成本 = 基准金额 + 外汇费 + 消费与资金费用 + 会员分摊 + 开卡成本 − 合格返还 − 可用首卡抵扣。等效汇率 = 净成本 ÷ 消费金额。综合费率 = (净成本 ÷ 基准金额 − 1) × 100%。先用 Decimal 计算与排名，展示时才舍入。']],
- [['Rewards & membership','返还及会员费'],['Rewards are off by default. Enabling them assumes qualifying retail purchases and uses the reported earlier monthly spend for applicable caps. AVAX and spending credit are valued at face value. The KAST annual fee is divided by 12 and allocated by the share of expected monthly spend, capped at one month.','默认不计返还。开启时假设为合格零售消费，按本月已消费额度分段计算。AVAX 和消费抵扣按入账面值估计。KAST 年费除以 12 再乘本笔占预计月消费的比例，最多分摊一个月。']],
- [['Unknown terms','未知条款'],['A range, missing required fee or unresolved conflict keeps a card out of the exact ranking. Daily FX older than five days is excluded when conversion is needed. Schedules require review after 45 days. Community reports use the historical UTC date and never replace issuer terms.','区间、关键费率缺失或未解决的冲突会让卡片退出精确排名。需要换汇时不采用超过五天的参考价。费表每 45 天需复核。实测按 UTC 日历史汇率计算，不能代替官方条款。']]
+ [['Rewards & membership','返还及会员费'],['Rewards are off by default. Enabling them assumes qualifying retail purchases and uses the reported earlier monthly spend for applicable caps. Jupiter uses the shared base cap. Infini Standard and Cashi use special subscription rates only for eligible direct billing. Credits and tokens use their value at award. The KAST annual fee is divided by 12 and allocated by the share of expected monthly spend, capped at one month.','默认不计返还。开启时假设为合格零售消费，按本月已消费额度分段计算。Jupiter 按账户共用基础返现额度。Infini Standard 与 Cashi 的订阅优惠仅按符合条件的直付月费计算。代币和抵扣金按入账价值估计。KAST 年费除以 12 再乘本笔占预计月消费的比例，最多分摊一个月。']],
+ [['Which terms apply','条款依据'],['We use the latest effective schedule for the edition, issuer and balance currency. A fixed fee takes priority over a promotional headline. We show ranges and estimates separately from exact rankings. Daily FX older than five days is excluded when conversion is needed. Schedules require review after 45 days. Community reports use the historical UTC date and never replace issuer terms.','按卡片版本、发行方和余额币种匹配最新已生效的官方费表，优先采用正式条款。区间费率和近似费率单独显示，缺少必要金额时不参与精确排名。需要换汇时不采用超过五天的参考价。费表每 45 天需复核。实测按 UTC 日历史汇率计算，不能代替官方条款。']]
  ]:[
  [['Know the real cost of every swipe.','每一笔消费，都能算清成本。'],['CardLens helps people who already hold several crypto cards check the cost of subscriptions, travel and online purchases. Built for Merry Shipmas 2026.','CardLens 面向已持有多张加密支付卡的用户，帮助核对订阅、旅行和网购成本。为 Merry Shipmas 2026 开发。']],
  [['How we use data','数据用途'],['The website does not require an account. It sends amounts to its own calculator and fetches currency tables without your purchase details. Feedback is private. Approved reports are public. Do not submit secrets or identifiers. Official sources are linked in each card profile.','网站免登录，金额发送至本站计算器。汇率查询不携带消费明细。反馈仅供开发者查看，审核通过的实测公开展示。不要提交密钥或身份信息。卡片详情附有官方来源。']],
@@ -286,7 +339,8 @@ document.addEventListener('click',async e=>{
  }
  if(key==='feedback')sheet(t('Send feedback','提交反馈'),`<form id="feedback" class="stack">${textArea(true)}<small>${t('Private note to the developer.','仅开发者可见。')}</small><button class="primary">${t('Send','发送')}</button></form>`)
  if(key.startsWith('scene-')){
-   readForm();q.scene=key.slice(6);[q.currency,q.amount]=scenes[q.scene].slice(2,4);delete q.quote_fx;render()
+   readForm();q.scene=key.slice(6);if(q.scene!=='ai'){q.ai_direct=false;q.ai_used='0'}
+   [q.currency,q.amount]=scenes[q.scene].slice(2,4);delete q.quote_fx;render()
  }
  if(key.startsWith('row-'))breakdown(key.slice(4))
  if(key.startsWith('single-')){q.cards=[key.slice(7)];delete q.quote_fx;goCalc()}
@@ -294,6 +348,9 @@ document.addEventListener('click',async e=>{
 document.addEventListener('change',e=>{
  const el=e.target
  if(el.name==='funding')funding()
+ if(el.name==='new')$('.issuance').hidden=!el.checked
+ if(el.name==='tier'&&$('#kast-issuance'))$('#kast-issuance').hidden=el.value!=='standard'
+ if($('#ai-credit'))$('#ai-credit').hidden=!($('[name=ai_direct]').checked&&$('[name=rewards]').checked)
  if(el.id==='filter'){filter=el.value;compare()}
  if(el.dataset.card){compareList=el.checked?[...compareList,el.dataset.card]:compareList.filter(k=>k!==el.dataset.card);compare()}
  if(el.closest('#calc')&&el.name!=='funding'&&$('#calc').checkValidity()){readForm();compute()}

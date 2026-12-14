@@ -3,6 +3,7 @@
 Run on the QA server with Playwright Chromium and av installed. This is a web
 walkthrough. It does not contact ASI:One, send event telemetry, or submit reports.
 """
+
 from fractions import Fraction
 from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
@@ -23,10 +24,11 @@ def capture():
         page.set_default_timeout(25000)
         page.goto(BASE)
         page.wait_for_selector(".row")
-        video=page.video
+        video = page.video
 
         def caption(text):
-            page.evaluate("""text=>{
+            page.evaluate(
+                """text=>{
                 let c=document.getElementById('demo-caption')
                 if(!c){
                     c=document.createElement('div')
@@ -35,13 +37,17 @@ def capture():
                     c.style.cssText='position:fixed;left:50%;transform:translateX(-50%);bottom:18px;z-index:9999;white-space:nowrap;pointer-events:none;font:500 21px/1.5 Arial,sans-serif;color:white;background:#10352fee;padding:12px 24px;border-radius:12px;box-shadow:0 3px 15px #0002'
                 }
                 c.textContent=text
-            }""",text)
+            }""",
+                text,
+            )
 
         def show(selector):
-            page.locator(selector).first.evaluate("""el=>el.scrollIntoView({block:'center',behavior:'smooth'})""")
+            page.locator(selector).first.evaluate(
+                """el=>el.scrollIntoView({block:'center',behavior:'smooth'})"""
+            )
 
         def hold(seconds):
-            page.wait_for_timeout(int(1000*seconds))
+            page.wait_for_timeout(int(1000 * seconds))
 
         caption("A purchase in Japan costs 12,000 yen. Which card would you use?")
         hold(3.8)
@@ -52,14 +58,16 @@ def capture():
         caption("The web advisor reads the request. Code calculates every fee.")
         hold(1.2)
         page.locator("#ask button.primary").click()
-        expect(page.locator(".response")).to_contain_text("Bybit",timeout=22000)
+        expect(page.locator(".response")).to_contain_text("Bybit", timeout=22000)
         show(".response")
-        caption("The result includes a dated rate, each net cost and links to the sources.")
+        caption(
+            "The result includes a dated rate, each net cost and links to the sources."
+        )
         hold(6)
         page.locator("[data-act=useAnswer]").click()
         page.wait_for_selector("[data-act=row-bybit]")
         show("#results")
-        caption("These three cards use different settlement currencies and FX fees.")
+        caption("Compare the settlement currency and FX fee for each card.")
         hold(5)
         page.locator("[data-act=row-bybit]").click()
         expect(page.locator("dialog")).to_contain_text("Already funded")
@@ -67,16 +75,22 @@ def capture():
         show("dialog .links")
         hold(3)
         page.locator("[data-act=close]").click()
+        page.locator("[data-act=reset]").click()
         page.locator("[data-act=scene-ai]").click()
         expect(page.locator("#amount")).to_have_value("20")
         page.wait_for_selector(".row")
         show("#results")
-        caption("Now switch to a $20 AI subscription. The ranking changes with the currency.")
+        caption(
+            "Now switch to a $20 AI subscription. The ranking changes with the currency."
+        )
         hold(5.5)
+        page.locator("[name=ai_direct]").check()
         page.locator("[name=rewards]").check()
-        page.wait_for_selector(".uncertain")
-        show(".uncertain")
-        caption("If a reward is uncertain, CardLens leaves that card out of the ranking.")
+        expect(page.locator(".row").first).to_contain_text("Infini Lite")
+        show("[data-act=row-infini]")
+        caption(
+            "A qualifying direct charge earns $6 with Infini Lite if the $10 cap is unused."
+        )
         hold(5)
         page.locator("[name=rewards]").uncheck()
         page.locator("[data-act=theme]").click()
@@ -92,22 +106,26 @@ def capture():
 
 def encode(source):
     import av
-    with av.open(str(source)) as original, av.open(
-        str(OUT/"cardlens-web.mp4"),"w", options={"movflags":"+faststart"}
-    ) as output:
-        track=output.add_stream("libx264",rate=25)
-        track.cctx.width,track.cctx.height=1280,800
-        track.cctx.pix_fmt="yuv420p"
-        track.cctx.options={"crf":"20","preset":"veryfast","threads":"2"}
+
+    with (
+        av.open(str(source)) as original,
+        av.open(
+            str(OUT / "cardlens-web.mp4"), "w", options={"movflags": "+faststart"}
+        ) as output,
+    ):
+        track = output.add_stream("libx264", rate=25)
+        track.cctx.width, track.cctx.height = 1280, 800
+        track.cctx.pix_fmt = "yuv420p"
+        track.cctx.options = {"crf": "20", "preset": "veryfast", "threads": "2"}
         for index, frame in enumerate(original.decode(video=0)):
-            frame.pts=index
-            frame.time_base=Fraction(1,25)
+            frame.pts = index
+            frame.time_base = Fraction(1, 25)
             for packet in track.encode(frame):
                 output.mux(packet)
         for packet in track.encode():
             output.mux(packet)
-    print(index+1,"frames")
+    print(index + 1, "frames")
 
 
-if __name__=="__main__":
+if __name__ == "__main__":
     encode(capture())
