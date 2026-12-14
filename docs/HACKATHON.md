@@ -39,6 +39,18 @@
 - [Nebius Builder](https://dev.nebius.com/builders) 另有申请。活动页标 75 美元，厂商列 Token Factory 25、AI Cloud 25、Tavily 25 等不同用途，须邮箱验证并逐项领取。赛道本身无每人赠额。OpenAI 100 美元仅限旧金山线下签到。
 - [官方聊天](https://www.merryshipmas.com/chat)和 hey@nerdconf.com 可用于资格确认。没有代发消息、申领或绑定支付方式。
 
+## 12 月 14 日 Online 交件核查
+
+按[赛事条款](https://www.merryshipmas.com/terms)，线上组通过 [CardLens 的 Weekly submission](https://app.merryshipmas.com/ms/build?panel=submit&project=cardlens-ec0f76&view=manifest) 正式交件，收到主办方邮件回执才算交件成功。[Fetch 证明页](https://app.merryshipmas.com/ms/build?panel=submit&project=cardlens-ec0f76&view=lock)显示 Agentverse 资料已保存、待审核，尚需补 3 次 ASI:One 真实试用、反馈及一次据此完成的改动。
+
+[Fetch.ai Hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack) 要求使用指定的提交 Agent。[提交指南](https://docs.google.com/document/d/1FVEkc9NBQde2-4w55zIlTqDg0-zdnoH046MsSNyUeIc/edit) 仅列伦敦、班加罗尔、旧金山、纽约，未说明 Online 对应哪一个。线上组是否另需提交、入口及凭证填写位置待主办方确认，不自行选城市。指南的字段表将共享对话列为必填，后文又列入可选加分项，先按必备材料准备。
+
+| 分开保存的材料 | 验证方法 |
+|---|---|
+| Agent 直达链接与示例问题 | 打开 `https://asi1.ai/ai/<handle>`，可向 CardLens 发起新请求。另记 Agentverse 资料页与地址。 |
+| ASI:One 真实录屏 | 留存 3–5 分钟原片和可播放的视频链接，需展示真实调用和结果。官网短片单独保留。 |
+| 同一段对话的共享链接 | 录完后先检查整段会话的隐私信息，获准分享后在该对话依次点侧边栏搜索、**Current chat → Share chat**。单独保存 `https://asi1.ai/shared-chat/…`，退出登录后核对提问和回答与录屏一致。 |
+
 ## 12 月 13 日交付核验
 
 在线赛已报名。个人项目 CardLens 选择 Fetch.ai、Shelled AI 和 Luxor Agent Cloud。Cloudflare 代理的[网站](https://cardlens.wshdym.ccwu.cc/)通过赛事链接验证，首版针对首屏等待、零费用含义和排名依据做了修改。赛事显示 v1 已发布，1 条收到的互评已关联，另有 1 条待收，需本人体验并评价另外两个作品。[互评任务](https://app.merryshipmas.com/ms/feedback/test/cardlens-ec0f76)已保存，平台不会自动向其他人发出私信。提交清单显示 5/7，已保存英文草稿。版本发布、赛道证明和最终交件分开计算。

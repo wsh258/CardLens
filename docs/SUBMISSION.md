@@ -20,7 +20,7 @@ The first version serves travelers, subscription buyers and people comparing car
 
 ## Evidence and disclosures
 
-| Item | Evidence as of 13 December | Remaining check |
+| Item | Evidence as of 14 December | Remaining check |
 |---|---|---|
 | Website | Public HTTPS accepted by the event. [Release notes](CHANGELOG.md) and [test report](VALIDATION.md). | Check once more before judging. |
 | Fetch.ai main challenge | uAgents 0.26.1, ACP acknowledgement, signed HTTPS transport, registered manifest and [active Almanac address](https://agentverse.ai/v1/almanac/agents/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j). | Bind the profile to the builder, add the project guide, verify indexing and the direct ASI:One link. Check three genuine ASI:One attempts, feedback and a change. Record live utility in under 20 seconds and at least one qualifying outside user ping. |
@@ -30,6 +30,14 @@ The first version serves travelers, subscription buyers and people comparing car
 | Prior work, AI and rights | New project created during the event. AI assistance covered research, code, copy and test authoring. Qwen runs on the origin during use. The official [Fetch starter](https://github.com/nerdconf/shipmas-starter/tree/main/fetch-agent) informed the protocol integration. MIT applies to original project code. | Owner to review all claims, third-party terms and declarations before final submission. |
 
 The event account has a saved draft. The ordinary submission checklist and challenge-specific proof have separate requirements. No prize or partner eligibility is assumed.
+
+## Online submission route
+
+The [Merry Shipmas terms](https://www.merryshipmas.com/terms) require final submission through the event app and an emailed receipt. In [Weekly submission](https://app.merryshipmas.com/ms/build?panel=submit&project=cardlens-ec0f76&view=manifest), check the project answers and the version for judging. The [Fetch proof panel](https://app.merryshipmas.com/ms/build?panel=submit&project=cardlens-ec0f76&view=lock) currently shows the Agentverse profile awaiting review. Three ASI:One attempts, feedback and one resulting change still need evidence.
+
+The [Fetch.ai Hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack) calls for a designated submission agent. As of 14 December the [submission guide](https://docs.google.com/document/d/1FVEkc9NBQde2-4w55zIlTqDg0-zdnoH046MsSNyUeIc/edit) links to London, Bengaluru, San Francisco and New York. It gives no routing instruction for an Online entry. Keep the sponsor step open until the organizer confirms whether a second submission is required and provides the applicable link. Do not choose a city by proximity.
+
+The guide marks the shared chat as required in the field table and also mentions it under optional bonus material. Prepare both the shared chat and the recording. Keep the actual evidence links in private submission records until approved for release.
 
 ## Recording script for the Fetch challenge
 
@@ -56,7 +64,11 @@ The optional short-video field in the event dashboard accepts YouTube, Loom, Vim
 - [x] Saved the address-based Agentverse profile URL and a description of the feedback change to the draft.
 - [ ] Confirm two reviews given and two received on the organizer's board.
 - [ ] Verify the identity, demonstrations and usage evidence for each retained challenge. Reassess incomplete add-ons before the cutoff. A sponsor code or local simulation cannot stand in for a completed integration.
-- [ ] Record ASI:One and verify the public video, repository, test prompt and agent handle from a signed-out browser where appropriate.
+- [ ] Verify that the ASI:One direct link `https://asi1.ai/ai/<handle>` opens CardLens for a fresh request. Save the example prompt, Agentverse profile and address.
+- [ ] Record 3–5 minutes showing the real ASI:One request and result. Keep the original recording and a separate playable demo video URL. The short web walkthrough above covers only the website.
+- [ ] After recording, reopen the **same ASI:One conversation** and check the full history for private details. Once cleared for sharing, open sidebar search → **Current chat → Share chat**. Save the generated `https://asi1.ai/shared-chat/…` URL separately. Check that a signed-out viewer can read the recorded request and CardLens reply.
+- [ ] Verify the video and repository links separately. Retain the three attempts, feedback and resulting change, including the time to complete the live task.
+- [ ] Resolve the Online routing question with the organizer. If a separate Fetch submission is required, use only the confirmed destination after final approval and retain its status and Team ID separately from the event receipt.
 - [ ] Confirm geographic eligibility, personal declarations, account terms, proof fields and the version selected for judging. Obtain final approval and retain the actual receipt. Deadline is **20 December 2026, 07:59 UTC**.
 
 ## Next steps after the event
