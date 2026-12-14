@@ -135,3 +135,85 @@ def test_acp():
     message.content = []
     asyncio.run(receive(ctx, "synthetic", message))
     assert len(ctx.sent) == 5
+
+
+@pytest.mark.parametrize(
+    "alias", ["@cardlens", "@CardLens", "@" + "agent1q" + "a" * 58]
+)
+def test_asi_routing_and_privacy(monkeypatch, alias):
+    monkeypatch.setenv("AGENT_ADDRESS", "agent1q" + "a" * 58)
+    ctx = Fake()
+    prompt = "Compare 12000 JPY on Jupiter Rain, Bybit EU and Plasma One."
+    calls = []
+
+    def run(text):
+        message = ChatMessage(
+            timestamp=datetime.now(timezone.utc),
+            msg_id=uuid4(),
+            content=[TextContent(type="text", text=text)],
+        )
+        asyncio.run(
+            receive(ctx, "test", message, worker=lambda q: calls.append(q) or "ok")
+        )
+        return ctx.sent[-1].content[0].text
+
+    assert run(alias + "  " + prompt) == "ok"
+    assert calls == [prompt]
+    for unsafe in (
+        alias + " fake@example.invalid",
+        alias + ".other " + prompt,
+        alias + " CVV 123",
+        alias + " @another-agent " + prompt,
+        prompt + " " + alias,
+        alias + " " + "x " * 181,
+        alias,
+    ):
+        assert "No private data" in run(unsafe)
+    assert calls == [prompt]
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        "with rewards",
+        "including cashback",
+        "AFTER CASH BACK",
+        "include rewards",
+        "算上返现",
+        "含返现",
+        "计入奖励",
+    ],
+)
+def test_explicit_reward_intent(tail):
+    assert parse_intent("20 USD " + tail)["rewards"]
+
+
+@pytest.mark.parametrize(
+    "tail",
+    [
+        "without rewards",
+        "exclude cashback",
+        "don't include rewards",
+        "do not include rewards",
+        "with rewards or without rewards",
+        "不含返现",
+        "不算上返现",
+        "不计入奖励",
+        "Rewards",
+        "",
+    ],
+)
+def test_default_and_excluded_rewards(tail):
+    assert not parse_intent("20 USD " + tail)["rewards"]
+
+
+def test_live_direct_monthly_prompt():
+    result = advise(
+        "Compare 20 USD for a direct monthly ChatGPT subscription with rewards on Infini and Bybit EU."
+    )
+    assert result["plan"]["rewards"] is True
+    ranks = {row["id"]: row for row in result["estimate"]["rows"]}
+    assert ranks["infini"]["net"] == "14"
+    assert ranks["infini"]["cashback"] == "6"
+    assert ranks["infini-pro"]["rank"] is None
+    assert "Rewards excluded" not in result["message"]

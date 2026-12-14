@@ -2,7 +2,7 @@
 
 from datetime import datetime, timezone
 from uuid import uuid4
-import argparse, asyncio, os, hmac, time
+import argparse, asyncio, os, hmac, re, time
 from dotenv import load_dotenv
 import httpx
 from uagents import Agent, Context, Protocol
@@ -68,6 +68,18 @@ def specialist(text):
     return "CardLens\n" + result["message"] + "\n\n" + "\n".join(result["sources"])
 
 
+def strip_recipient(text, address):
+    """Remove only a leading ASI:One routing mention for this agent."""
+    aliases = ["@cardlens"]
+    if address:
+        aliases.append("@" + address)
+    for alias in aliases:
+        match = re.match(re.escape(alias) + r"(?=\s|$)", text, re.I | re.ASCII)
+        if match:
+            return text[match.end() :].strip()
+    return text
+
+
 async def receive(ctx, sender, msg, *, real=False, worker=specialist, deadline=15):
     await ctx.send(
         sender,
@@ -78,7 +90,9 @@ async def receive(ctx, sender, msg, *, real=False, worker=specialist, deadline=1
     text = " ".join(c.text for c in msg.content if isinstance(c, TextContent)).strip()
     if not text:
         return
-    if sensitive(text) or len(text) > 360:
+    address = getattr(getattr(ctx, "agent", None), "address", None)
+    text = strip_recipient(text, address or os.getenv("AGENT_ADDRESS"))
+    if not text or sensitive(text) or len(text) > 360:
         reply = "CardLens · Please send only the purchase, currency and card names. No private data."
     else:
         tag = hmac.digest(

@@ -82,6 +82,25 @@ def sensitive(s):
     )
 
 
+def wants_rewards(text):
+    # An exclusion wins if a single request mentions both choices.
+    if re.search(
+        r"\b(?:without|before|exclude|excluding|ignore|ignoring|no|(?:do not|don't|never|not) (?:include|count|apply|including))\s+(?:(?:any|the|card|eligible)\s+)?(?:rewards?|cash\s*back)\b"
+        r"|(?:不(?:要|用)?(?:含|计入?|算上?|包含|考虑|扣除?|加上)?|忽略|排除)(?:全部|任何)?(?:返现|返还|奖励)",
+        text,
+        re.I,
+    ):
+        return False
+    return bool(
+        re.search(
+            r"\b(?:with|include|including|after|count|apply)\s+(?:(?:any|the|card|eligible)\s+)?(?:cash\s*back|rewards?)\b"
+            r"|(?:含|算上|计入|考虑|加上|扣除)(?:返现|返还|奖励)|返现后",
+            text,
+            re.I,
+        )
+    )
+
+
 def parse_intent(text, ai=None):
     t = text.lower().replace(",", "")
     names = search_cards(t)
@@ -132,9 +151,7 @@ def parse_intent(text, ai=None):
         amount=amount,
         currency=curr,
         cards=names,
-        rewards=bool(
-            re.search("含返现|算上返现|with cashback|include rewards|after rewards", t)
-        ),
+        rewards=wants_rewards(t),
         zh=bool(re.search(r"[\u4e00-\u9fff]", t)),
     )
 
