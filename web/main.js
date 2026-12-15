@@ -1,5 +1,5 @@
-import {ico} from './icons.js?v=20261214-2'
-import {compareCost} from './savings.js?v=20261214-2'
+import {ico} from './icons.js?v=20261214-3'
+import {compareCost} from './savings.js?v=20261214-3'
 const $=s=>document.querySelector(s), all=s=>[...document.querySelectorAll(s)]
 const view=$('#view'), modal=$('#sheet')
 const esc=v=>String(v??'').replace(/[&<>"']/g,x=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[x]))
@@ -9,7 +9,7 @@ const t=(a,b)=>zh?b:a, lang=pair=>pair[+zh], unknown=()=>t('Not verified','尚�
 let data,cards,quote,seq=0,answer,question='',busy=false,sort='net',filter='',search='',page,compareList=['jupiter','bybit','plasma']
 const initial={amount:'12000',currency:'JPY',source:'USD',scene:'japan',cards:[],funding:'balance',monthly:'500',previous:'0',rewards:false,welcome:false,new:false,tier:'standard',chain:'Solana',ai_direct:false,ai_used:'0',plasma_activation:'unknown',kast_issuance:'unknown',mcc:''}
 let q={...initial}
-const paths={home:['Home','首页'],compare:['Compare cards','卡片对比'],calculator:['Calculator','计算器'],rewards:['Rewards','福利'],reports:['Community','实测社区'],method:['Methodology','计算方法'],about:['About','关于'],advisor:['AI advisor','AI 顾问']}
+const paths={trial:['Try CardLens on ASI:One','在 ASI:One 试用 CardLens'],home:['Home','首页'],compare:['Compare cards','卡片对比'],calculator:['Calculator','计算器'],rewards:['Rewards','福利'],reports:['Community','实测社区'],method:['Methodology','计算方法'],about:['About','关于'],advisor:['AI advisor','AI 顾问']}
 const scenes={japan:['Japan','日本消费','JPY','12000','plane'],ai:['AI subscriptions','AI 订阅','USD','20','spark'],daily:['Daily spend','人民币日常','CNY','500','card'],uk:['UK','英国消费','GBP','80','globe'],travel:['Europe','欧洲旅行','EUR','250','plane'],shop:['Shopping','跨境电商','HKD','800','bag'],games:['Gaming','游戏消费','USD','60','game'],other:['Other','其他','USD','100','card']}
 const fieldNames={
  issuer:['Issuer','发行方'],region:['Availability','申请地区'],kyc:['Identity checks','身份核验'],virtual:['Virtual card','虚拟开卡费'],physical:['Physical card','实体开卡费'],delivery:['Shipping','邮费'],monthly:['Monthly fee','月费'],annual:['Annual fee','年费'],lock:['Tier / lockup','等级及锁仓'],network:['Network','卡组织'],settlement:['Settlement','结算币种'],assets:['Funding assets','支持资产'],chains:['Deposit networks','充值网络'],deposit:['Deposit fee','充值费'],withdrawal:['Withdrawal fee','提现费'],gas:['Network cost','链费'],conversion:['Conversion','资产兑换'],purchase:['Purchase fee','消费费'],foreign:['Cross-border fee','跨境费'],fx:['FX fee','外汇费'],small:['Small payment','小额费'],refund:['Refund fee','退款费'],reversal:['Reversal fee','撤销费'],reward:['Reward rate','消费返还率'],cap:['Reward limits','返还上限'],eligibility:['Conditions','返还条件'],exclusions:['Exclusions','排除项'],welcome:['Welcome offer','新用户福利'],referral:['Referral','邀请奖励'],limit:['Limits','限额'],apple:['Apple Pay','Apple Pay'],google:['Google Pay','Google Pay'],paypal:['PayPal','PayPal'],effective:['Effective date','生效日']}
@@ -295,11 +295,38 @@ function rewards(){
  return heading(t('Rewards & offers','新用户福利与奖励'),t('One-time credits and referrals stay separate from recurring rewards.','一次性抵扣、邀请奖励与持续返还分别展示。'))+`<section class="tiles">${data.offers.map(o=>`<article class="panel reward">${cardTitle(o.card)}<h2>${o.value}</h2><b>${lang(o.title)}</b><p>${lang(o.terms)}</p><small>${o.kind==='token'?t('Token','代币'):t('Spending credit','消费抵扣')} · ${t('Region','地区')} ${o.region||unknown()}</small><small>${o.status==='expired'?t('Expired','已过期'):o.expires?t('Ends ','截止 ')+o.expires+' UTC':t('End date unknown · verify eligibility','截止时间未知，需核实资格')}</small>${href(o.source,t('Official terms','查看官方条款'))}</article>`).join('')}</section>`
 }
 
+const trials={
+ jpy:[['Japan trip','日本消费'],['Compare 12000 JPY on Jupiter Rain, Bybit EU and Plasma One.','比较 Jupiter Rain、Bybit EU 和 Plasma One 消费 12000 日元的成本。'],['Could you tell which card cost less and why?','你能看出哪张卡更省，以及原因吗？']],
+ plan:[['Membership','会员成本'],['Is KAST Premium worth it at 500 USD per month?','每月消费 500 美元，KAST 会员值得吗？'],['Was the annual fee clear in the monthly estimate?','你能看懂年费如何分摊到每个月吗？']],
+ ai:[['AI subscription','AI 订阅'],['Compare 20 USD for a direct monthly ChatGPT subscription with rewards on Infini and Bybit EU.','官网直付月费 20 美元订阅 ChatGPT，算上返现，比较 Infini 和 Bybit EU。'],['Could you tell which rewards apply and which cards are excluded?','你能看出哪些卡可获返现、哪些卡不适用吗？']]
+}
+function trial(key){
+ const item=trials[key]
+ if(!data.agent)return heading(lang(paths.trial))+`<p>${t('The external chat is unavailable.','外部聊天暂不可用。')} ${nav('advisor')}</p>`
+ return `<article class="trial">
+ <div class="trialIntro"><img src="/assets/lens.svg" alt="" width="44" height="44"><h1>${lang(paths.trial)}</h1></div>
+ <p>${t('Pick one example. Copy the question, open CardLens in ASI:One and send it there. Come back here to share what happened.','任选一个示例，复制问题，在 ASI:One 中打开 CardLens 并发送。体验后回到这里反馈。')}</p>
+ <div class="panel trialBody">
+ <nav aria-label="${t('Examples','示例')}">${Object.entries(trials).map(([id,tr])=>`<a href="#trial/${id}" class="line" ${key===id?'aria-current="page"':''}>${lang(tr[0])}</a>`).join('')}</nav>
+ <p id="trialQuestion">${esc(lang(item[1]))}</p>
+ <div class="trialActions">${button(t('Copy question','复制问题'),'trialCopy','line')}<a class="primary" href="${esc(data.agent)}" target="_blank" rel="noopener noreferrer">${t('Open ASI:One','打开 ASI:One')} ${ico('up',17)}</a></div>
+ <small>${t('ASI:One requires sign-in. Use sample amounts only. Never share card or account details.','ASI:One 需要登录。请只用示例金额，切勿提供卡号或账户信息。')}</small>
+ </div>
+ <section class="panel trialBody">
+ <h2>${lang(item[2])}</h2>
+ <form id="trialFeedback" data-case="${key}">
+ <label>${t('What worked or got in your way?','哪里好用，哪里卡住了？')}<textarea required name="note" minlength="5" maxlength="315" placeholder="${t('Tell us what you expected and what you saw.','请写下你的预期和实际看到的结果。')}"></textarea></label>
+ <input type="text" name="website" class="trap" tabindex="-1" autocomplete="off" aria-hidden="true">
+ <small>${t('Only the example name and your note go to CardLens. We do not import your chat.','仅向开发者发送示例名称和这条反馈，不会读取聊天记录。')}</small>
+ <button class="primary">${t('Send private feedback','发送私密反馈')}</button>
+ </form></section></article>`
+}
 function advisor(){
  const examples=zh?['比较 Jupiter、Bybit EU 和 Plasma 在日本消费 12000 日元的费用','每月消费 500 美元，KAST 会员值得吗？','我用 USDC 充值，哪条链成本更低？']:['Compare 12000 JPY on Jupiter, Bybit EU and Plasma','Is KAST Premium worth it at $500 a month?','Which network can I use for a USDC deposit?']
  return heading(t('Ask CardLens','询问 CardLens'),t('Describe a purchase. The advisor checks the schedules and runs the calculator.','用一句话描述消费，顾问会查阅费表并调用计算器。'))+`<div class="panel advisor"><div class="sectionTitle"><h2>${ico('spark',22)} ${lang(paths.advisor)}</h2>${data.agent?href(data.agent,'ASI:One'):status()}</div>
  <form id="ask"><textarea maxlength="360" required minlength="2" name="text" aria-label="Question" placeholder="${esc(examples[0])}">${esc(question)}</textarea><div class="buttons"><small>${t('Never include card numbers, private keys or account details.','请勿输入卡号、密钥或身份信息。')} ${data.remoteModel?t('Uses external inference.','使用外部模型推理。'):''}</small><button class="primary" ${busy?'disabled':''}>${busy?t('Checking…','查询中…'):t('Ask advisor','询问顾问')} ${ico('send')}</button></div></form>
- <div class="examples">${examples.map((ex,i)=>`<button class="line" data-question="${esc(ex)}">${esc(ex)}</button>`).join('')}</div></div>
+ <div class="examples">${examples.map((ex,i)=>`<button class="line" data-question="${esc(ex)}">${esc(ex)}</button>`).join('')}</div>
+ ${data.agent?`<a class="external trialLink" href="#trial">${t('Try three sample questions on ASI:One','在 ASI:One 试试这三个问题')} ${ico('arrow',16)}</a>`:''}</div>
  ${answer?`<article class="panel response"><div class="source">${answer.model?esc(answer.model.model)+' · '+answer.model.latencyMs+' ms · '+answer.model.tokensPerSec+' tok/s':t('Rules engine','规则引擎')}</div><p>${esc(answer.message)}</p><small>${esc(answer.tools.join(' → '))}</small>${linkList(answer.sources)}${answer.estimate?button(t('Open calculation','打开计算结果'),'useAnswer','primary','arrow'):''}</article>`:''}`
 }
 async function ask(text){
@@ -354,6 +381,7 @@ function render(firstQuote=null){
  }else if(page==='card'){
   view.innerHTML=`<div class="details"><a href="#compare">${ico('back')} ${lang(paths.compare)}</a><div class="panel prose">${detailBody(k)}${button(t('Calculate this card','用此卡计算'),'single-'+k,'primary','arrow')}</div></div>`
  }else if(page==='advisor')view.innerHTML=advisor()
+ else if(page==='trial')view.innerHTML=trial(Object.hasOwn(trials,k)?k:'jpy')
  else if(page==='rewards')view.innerHTML=rewards()
  else if(page==='reports')reports()
  else view.innerHTML=info()
@@ -375,6 +403,12 @@ document.addEventListener('click',async e=>{
  const b=e.target.closest('[data-act]')
  if(!b)return
  let key=b.dataset.act
+ if(key==='trialCopy'){
+  const prompt=$('#trialQuestion')
+  try{await navigator.clipboard.writeText(prompt.textContent);toast(t('Question copied','问题已复制'))}
+  catch{const selection=window.getSelection();selection.selectAllChildren(prompt);toast(t('Copy the selected question','请复制已选问题'))}
+  return
+ }
  if(key==='theme'){dark=!dark;localStorage.setItem('cl-theme',dark?'dark':'light');frame();return}
  if(key==='lang'){readForm();zh=!zh;localStorage.setItem('cl-language',zh?'zh':'en');render()}
  if(key==='menu')$('nav').classList.toggle('open')
@@ -422,12 +456,17 @@ document.addEventListener('submit',async e=>{
  if(f.id==='calc'){readForm();await compute();return}
  if(f.id==='ask'){ask(f.elements.text.value);return}
  let obj=Object.fromEntries(new FormData(f))
+ if(f.id==='trialFeedback'){
+  if(obj.note.trim().length<5){toast(t('Please write at least five characters.','请至少写五个字。'));return}
+  obj.note='[ASI:One '+f.dataset.case+'] '+obj.note.trim()
+ }
  if(f.id==='report'){obj.at=new Date(obj.at).toISOString();obj.consent=!!obj.consent;if(!obj.cashback)obj.cashback=null}
  const submit=f.querySelector('button')
  submit.disabled=true
  try{
  const r=await api(f.id==='report'?'reports':'feedback',obj)
  if(r.observation)sheet(t('Awaiting review','等待审核'),`<p>${t('Observed loss','实测损耗')} ${pct(r.observation.loss)} · ${t('Effective rate','等效汇率')} ${r.observation.observedRate}</p>`)
+ else if(f.id==='trialFeedback'){f.innerHTML='<p role="status">'+t('Thank you. Your feedback was received.','已收到你的反馈，谢谢。')+'</p>'}
  else {modal.close();toast(t('Thank you. Feedback received.','已收到反馈，谢谢。'))}
  }catch(err){toast(err.message);submit.disabled=false;let warn=f.querySelector('.error');if(!warn){warn=document.createElement('p');warn.className='error';f.append(warn)}warn.textContent=err.message}
 })

@@ -43,16 +43,18 @@
 
 按[赛事条款](https://www.merryshipmas.com/terms)，线上组通过 [CardLens 的 Weekly submission](https://app.merryshipmas.com/ms/build?panel=submit&project=cardlens-ec0f76&view=manifest) 正式交件，收到主办方邮件回执才算交件成功。[Fetch 证明页](https://app.merryshipmas.com/ms/build?panel=submit&project=cardlens-ec0f76&view=lock)显示 Agentverse 资料已保存、待审核，尚需补 3 次 ASI:One 真实试用、反馈及一次据此完成的改动。
 
-[Fetch.ai Hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack) 要求使用指定的提交 Agent。[提交指南](https://docs.google.com/document/d/1FVEkc9NBQde2-4w55zIlTqDg0-zdnoH046MsSNyUeIc/edit) 仅列伦敦、班加罗尔、旧金山、纽约，未说明 Online 对应哪一个。线上组是否另需提交、入口及凭证填写位置待主办方确认，不自行选城市。指南的字段表将共享对话列为必填，后文又列入可选加分项，先按必备材料准备。
+[Fetch.ai Hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack) 要求使用指定的提交 Agent。[提交指南](https://docs.google.com/document/d/1FVEkc9NBQde2-4w55zIlTqDg0-zdnoH046MsSNyUeIc/edit) 仅列伦敦、班加罗尔、旧金山、纽约，未说明 Online 对应哪一个。12 月 14 日已向主办方询问线上组是否另需提交、入口及两项凭证的填写位置，等待回复。指南的字段表将共享对话列为必填，后文又列入可选加分项，先按必备材料准备。
 
 | 分开保存的材料 | 验证方法 |
 |---|---|
-| Agent 直达链接与示例问题 | 打开 `https://asi1.ai/ai/<handle>`，可向 CardLens 发起新请求。另记 Agentverse 资料页与地址。 |
+| Agent 直达链接与示例问题 | 已核验[完整地址入口](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j)。示例为 “Compare 12000 JPY on Jupiter Rain, Bybit EU and Plasma One.”。短路径实测曾返回 404。 |
 | ASI:One 真实录屏 | 留存 3–5 分钟原片和可播放的视频链接，需展示真实调用和结果。官网短片单独保留。 |
 | 同一段对话的共享链接 | 录完后先检查整段会话的隐私信息，获准分享后在该对话依次点侧边栏搜索、**Current chat → Share chat**。单独保存 `https://asi1.ai/shared-chat/…`，退出登录后核对提问和回答与录屏一致。 |
 
-## 12 月 13 日交付核验
+## 12 月 14 日交付核验
 
 在线赛已报名。个人项目 CardLens 选择 Fetch.ai、Shelled AI 和 Luxor Agent Cloud。Cloudflare 代理的[网站](https://cardlens.wshdym.ccwu.cc/)通过赛事链接验证，首版针对首屏等待、零费用含义和排名依据做了修改。赛事显示 v1 已发布，1 条收到的互评已关联，另有 1 条待收，需本人体验并评价另外两个作品。[互评任务](https://app.merryshipmas.com/ms/feedback/test/cardlens-ec0f76)已保存，平台不会自动向其他人发出私信。提交清单显示 5/7，已保存英文草稿。版本发布、赛道证明和最终交件分开计算。
 
-Fetch 后端已发布 manifest，[Almanac](https://agentverse.ai/v1/almanac/agents/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j) 记录为 active，使用独立 HTTPS 端点。仍需核验个人资料、直接打开的 ASI:One 入口、3 次真实体验与对应修改、至少 1 位真实外部用户，以及在 ASI:One 内的 3–5 分钟演示。普通报名表的可选 60 秒视频单独准备。Shelled 和 Luxor 暂无可提交的真实平台使用凭据，交件前须补齐或重新评估。公开网页基于自托管 Qwen，不能据此申报 Nebius 消耗。参见[英文交件材料](SUBMISSION.md)和[运营说明](DEPLOYMENT.md)。
+已绑定 [Agentverse](https://agentverse.ai/agents/details/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j/profile)，完成三种 [ASI:One 开发者实测](VALIDATION.md#asione-live-checks)，分别为 9.45 秒、8.52 秒与 7.89 秒。实测期间已关闭比赛计数。修复了系统路由标记被误判为敏感内容、英文 with rewards 未触发返现的问题。后台仍待审核，需要真实外部用户、带反馈的试用与改动证据和 3–5 分钟演示。[试用入口](https://cardlens.wshdym.ccwu.cc/#trial)可发给愿意体验的人。
+
+[差价选择器](SAVINGS.md)已用 Shelled 实际生成并接入网站，赛事后台显示 Proof verified。Luxor 工作区实际余额为零，已向官方支持询问。未绑卡、未开自动充值、未调用付费沙箱。官网监测由自有服务器运行。继续优先准备 Fetch.ai 和 Shelled 材料，Luxor 待额度和实际执行确认。模型部署在第二台甲骨文服务器，未申报 Nebius 消耗。参见[英文交件材料](SUBMISSION.md)和[运营说明](DEPLOYMENT.md)。

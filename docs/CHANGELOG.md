@@ -1,5 +1,11 @@
 # Release history
 
+## 14 December 2026 · Live agent and comparison
+
+- [Fixed two issues from live ASI:One testing](https://github.com/wsh258/CardLens/commit/a49d0ec10d2b3e93b8e76ef8d967ede068206cc6). The routing mention no longer causes a false privacy warning. Explicit English and Chinese requests now apply rewards and respect exclusions. The three timed examples are documented in the [validation report](VALIDATION.md#asione-live-checks).
+- [Added the current-card comparison](https://github.com/wsh258/CardLens/commit/ad4024b9d3fc0245d64993bc7d4c06816f1054f7). Choose an existing card to see what switching would save on the same purchase. Ties keep the current card and unknown prices stay out of the comparison. Dates on issuer terms and automatic page scans are displayed separately.
+- Added a [guided agent trial](https://cardlens.wshdym.ccwu.cc/#trial). The user chooses an example, sends it in ASI:One and may leave a private observation. CardLens does not read their conversation.
+
 ## 14 December 2026 · Card artwork and updated schedules
 
 - Added 13 attributed card fronts for the 16 editions. Each product page links to its image source. The site serves the images from its own origin.

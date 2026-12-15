@@ -319,3 +319,18 @@ dl .total{font-weight:680}
 .scanTime{margin:4px 0}
 .monitor{border-top:1px solid var(--line);margin-top:22px;padding-top:18px}
 .monitor small{margin-bottom:10px}
+.trialLink{font-size:14px;margin-top:18px}
+.trial{max-width:760px;margin:42px auto}
+.trialIntro,.trialActions,.trial nav{display:flex;gap:12px;align-items:center}
+.trialIntro h1{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em}
+.trial>p{margin:12px 0 24px}
+.trialBody{margin:16px 0;padding:clamp(16px,3vw,28px)}
+.trial nav,.trialActions{position:static;flex-flow:row wrap;background:none;border:0;padding:0;box-shadow:none;margin:0}
+.trial nav a{font-size:14px;min-height:36px;border-radius:20px;white-space:normal}
+.trial nav [aria-current]{background:var(--mint);color:var(--dark);border-color:var(--green)}
+.trial #trialQuestion{padding:18px 20px;margin:20px 0;background:var(--tint);border-left:3px solid var(--green);font-size:18px;color:var(--ink);border-radius:0 12px 12px 0}
+.trial h2{font-size:20px;margin-bottom:12px}
+.trial small{margin:12px 0 0}
+.trial form button{margin-top:16px}
+.trial a.primary{border-radius:12px}
+@media(max-width:540px){.trialActions>*{width:100%;justify-content:center}.trial nav{gap:7px}.trial nav a{font-size:12px;padding:5px 10px}.trial #trialQuestion{font-size:16px}.trialIntro img{width:32px;height:32px}}

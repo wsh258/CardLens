@@ -6,11 +6,14 @@
 - [x] Build exact calculations, exchange references, comparisons and advisor.
 - [x] Build dual-language UI and moderation queue.
 - [x] Exercise ACP with the SDK, publish its manifest and register a signed HTTPS endpoint.
-- [ ] Verify Agentverse, ASI:One direct access and one example prompt. Document three real tries, feedback, a change and qualifying outside use.
+- [x] Bind the public profile and test three requests in [ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j). Record timing and two fixes in [validation](docs/VALIDATION.md#asione-live-checks).
+- [ ] Obtain feedback from genuine ASI:One trials, document a change and confirm qualifying outside use with the organizers. Builder tests were excluded from the counter.
 - [ ] Save the 3–5 minute live ASI:One demo and its video URL.
 - [ ] After recording, review the same conversation for privacy and save its approved **Current chat → Share chat** URL separately. Verify read access.
+- [x] Ask the organizer where Online participants file Fetch materials and where to put the two separate links.
 - [ ] Confirm the [Online submission route](docs/SUBMISSION.md#online-submission-route) with the organizer before using any city-specific ASI:One submission agent.
-- [ ] Verify optional sponsor work or remove unproven claims.
+- [x] Ship [the Shelled comparison](docs/SAVINGS.md) and verify the private proof status.
+- [ ] Resolve the zero Luxor balance with support. Only run the authorized single sandbox after confirming a free allowance without overage risk. Reassess the track if unavailable.
 - [x] Test fees (30+), intents (20+), API, security, responsive UI and end-to-end use.
 - [x] Publish authorized GitHub repository and HTTPS site. Verify production.
 - [x] Prepare screenshots, short web video, ASI:One script, announcement copy and draft answers.

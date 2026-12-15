@@ -23,25 +23,25 @@ The first version serves travelers, subscription buyers and people comparing car
 | Item | Evidence as of 14 December | Remaining check |
 |---|---|---|
 | Website | Public HTTPS accepted by the event. [Release notes](CHANGELOG.md) and [test report](VALIDATION.md). | Check once more before judging. |
-| Fetch.ai main challenge | uAgents 0.26.1, ACP acknowledgement, signed HTTPS transport, registered manifest and [active Almanac address](https://agentverse.ai/v1/almanac/agents/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j). | Bind the profile to the builder, add the project guide, verify indexing and the direct ASI:One link. Check three genuine ASI:One attempts, feedback and a change. Record live utility in under 20 seconds and at least one qualifying outside user ping. |
-| Shelled AI | Selected for building a stateful comparison feature. | Actual use, a share link or qualifying code change and three private notes. Keep the sponsor notes in the event form. |
-| Luxor Agent Cloud | A bounded [sandbox adapter](../scripts/source_audit.py) packages the same extraction logic used on the server. | Confirm free workspace balance. Execute in a real sandbox, review actual results and include product-facing evidence. The server run and offline tests do not count. |
+| Fetch.ai main challenge | Signed Chat Protocol endpoint, [Agentverse](https://agentverse.ai/agents/details/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j/profile), [ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j) and [three timed builder checks](VALIDATION.md#asione-live-checks) with two fixes. | The event still asks for three tries with feedback and one change. Confirm a qualifying external user and record the full demonstration. |
+| Shelled AI | [Generated code](https://github.com/wsh258/CardLens/commit/2385e0daaa705e605422218c805f498db1b697ec) and [live feature](SAVINGS.md). The event displayed **Proof verified** after the private receipt was saved. | Keep feedback private. Confirm the status at final submission. |
+| Luxor Agent Cloud | A bounded [sandbox adapter](../scripts/source_audit.py) packages the same extraction logic used on the server. | Workspace showed zero balance. Support contacted. Require verified free credits and an actual sandbox run before claiming use. |
 | Peer progress | One qualifying review received. Version 1 shipped with its fix linked. Tester task saved. | Two eligible outbound reviews and one more incoming review at this checkpoint. |
 | Prior work, AI and rights | New project created during the event. AI assistance covered research, code, copy and test authoring. Qwen runs on the origin during use. The official [Fetch starter](https://github.com/nerdconf/shipmas-starter/tree/main/fetch-agent) informed the protocol integration. MIT applies to original project code. | Owner to review all claims, third-party terms and declarations before final submission. |
 
-The event account has a saved draft. The ordinary submission checklist and challenge-specific proof have separate requirements. No prize or partner eligibility is assumed.
+The event account has a saved draft with the repository, direct ASI:One link, sample question, and timing for developer tests. The ordinary submission checklist and challenge-specific proof have separate requirements. No prize or partner eligibility is assumed.
 
 ## Online submission route
 
-The [Merry Shipmas terms](https://www.merryshipmas.com/terms) require final submission through the event app and an emailed receipt. In [Weekly submission](https://app.merryshipmas.com/ms/build?panel=submit&project=cardlens-ec0f76&view=manifest), check the project answers and the version for judging. The [Fetch proof panel](https://app.merryshipmas.com/ms/build?panel=submit&project=cardlens-ec0f76&view=lock) currently shows the Agentverse profile awaiting review. Three ASI:One attempts, feedback and one resulting change still need evidence.
+The [Merry Shipmas terms](https://www.merryshipmas.com/terms) require final submission through the event app and an emailed receipt. In [Weekly submission](https://app.merryshipmas.com/ms/build?panel=submit&project=cardlens-ec0f76&view=manifest), check the project answers and the version for judging. The [Fetch proof panel](https://app.merryshipmas.com/ms/build?panel=submit&project=cardlens-ec0f76&view=lock) currently shows the Agentverse profile awaiting review. The event still requests three ASI:One trials with feedback and a change. The [guided trial](https://cardlens.wshdym.ccwu.cc/#trial) lets testers open the actual agent and write a separate private note.
 
-The [Fetch.ai Hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack) calls for a designated submission agent. As of 14 December the [submission guide](https://docs.google.com/document/d/1FVEkc9NBQde2-4w55zIlTqDg0-zdnoH046MsSNyUeIc/edit) links to London, Bengaluru, San Francisco and New York. It gives no routing instruction for an Online entry. Keep the sponsor step open until the organizer confirms whether a second submission is required and provides the applicable link. Do not choose a city by proximity.
+The [Fetch.ai Hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack) calls for a designated submission agent. As of 14 December the [submission guide](https://docs.google.com/document/d/1FVEkc9NBQde2-4w55zIlTqDg0-zdnoH046MsSNyUeIc/edit) links to London, Bengaluru, San Francisco and New York. It gives no routing instruction for an Online entry. The organizer was emailed on 14 December. Keep the sponsor step open until the organizer confirms whether a second submission is required and provides the applicable link. Do not choose a city by proximity.
 
 The guide marks the shared chat as required in the field table and also mentions it under optional bonus material. Prepare both the shared chat and the recording. Keep the actual evidence links in private submission records until approved for release.
 
 ## Recording script for the Fetch challenge
 
-[Web walkthrough, 48.04 seconds, H.264 with English captions](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261214-1)
+[Web walkthrough, 50.16 seconds, H.264 with English captions](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261214-2)
 
 The optional short-video field in the event dashboard accepts YouTube, Loom, Vimeo or X. The self-hosted walkthrough is linked in this repository. No external social post or third-party video upload has been made.
 
@@ -64,7 +64,8 @@ The optional short-video field in the event dashboard accepts YouTube, Loom, Vim
 - [x] Saved the address-based Agentverse profile URL and a description of the feedback change to the draft.
 - [ ] Confirm two reviews given and two received on the organizer's board.
 - [ ] Verify the identity, demonstrations and usage evidence for each retained challenge. Reassess incomplete add-ons before the cutoff. A sponsor code or local simulation cannot stand in for a completed integration.
-- [ ] Verify that the ASI:One direct link `https://asi1.ai/ai/<handle>` opens CardLens for a fresh request. Save the example prompt, Agentverse profile and address.
+- [x] Confirm a fresh request via [ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j). Use **Compare 12000 JPY on Jupiter Rain, Bybit EU and Plasma One.**
+- [x] Verify the Shelled receipt for the [deployed selector](https://github.com/wsh258/CardLens/commit/ad4024b9d3fc0245d64993bc7d4c06816f1054f7).
 - [ ] Record 3–5 minutes showing the real ASI:One request and result. Keep the original recording and a separate playable demo video URL. The short web walkthrough above covers only the website.
 - [ ] After recording, reopen the **same ASI:One conversation** and check the full history for private details. Once cleared for sharing, open sidebar search → **Current chat → Share chat**. Save the generated `https://asi1.ai/shared-chat/…` URL separately. Check that a signed-out viewer can read the recorded request and CardLens reply.
 - [ ] Verify the video and repository links separately. Retain the three attempts, feedback and resulting change, including the time to complete the live task.

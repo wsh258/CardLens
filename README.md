@@ -6,11 +6,13 @@
 
 **Know the real cost of every swipe.**
 
-[Watch the web walkthrough (MP4)](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261214-1)
+[Watch the web walkthrough (MP4)](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261214-2)
 
-[Try CardLens](https://cardlens.wshdym.ccwu.cc/) · [Ask the advisor](https://cardlens.wshdym.ccwu.cc/#advisor) · [Compare three cards in Japan](https://cardlens.wshdym.ccwu.cc/?amount=12000&currency=JPY&source=USD&scene=japan&cards=jupiter%2Cbybit%2Cplasma) · [查看中文参赛说明](docs/HACKATHON.md)
+[Try CardLens](https://cardlens.wshdym.ccwu.cc/) · [Try ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j) · [Guided agent trial](https://cardlens.wshdym.ccwu.cc/#trial) · [Ask the advisor](https://cardlens.wshdym.ccwu.cc/#advisor) · [Compare three cards in Japan](https://cardlens.wshdym.ccwu.cc/?amount=12000&currency=JPY&source=USD&scene=japan&cards=jupiter%2Cbybit%2Cplasma) · [查看中文参赛说明](docs/HACKATHON.md)
 
 You have three cards and a ¥12,000 purchase. Which costs less? Pick the cards you hold and see the conversion, extra fees, eligible rewards and net cost on one screen. Open any row to check the assumptions and issuer sources. Switch between English and Simplified Chinese, or ask the same question in a sentence.
+
+Choose **Your current card** to see how much switching could save on this purchase. [Try the example and reproduce the tests](docs/SAVINGS.md). Card details show the last official page scan separately from the date of the human terms review.
 
 ![CardLens desktop comparison with settlement currencies and dated reference FX](docs/screenshots/home.png)
 
@@ -55,7 +57,7 @@ Qwen2.5-0.5B-Instruct Q4_K_M classifies the request on the server. The model can
 
 - Agent address `agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j`
 - [Agentverse profile](https://agentverse.ai/agents/details/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j/profile) · [Almanac registration](https://agentverse.ai/v1/almanac/agents/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j) · [Chat protocol guide](docs/AGENT.md)
-- The public endpoint accepts signed Chat Protocol envelopes and forwards them to the loopback uAgent. The web advisor works without a Fetch login. ASI:One discovery, a public handle and the in-chat demo still need verification. [Entry status](docs/SUBMISSION.md)
+- The public endpoint accepts signed Chat Protocol envelopes and forwards them to the loopback uAgent. The web advisor works without a Fetch login. [Open @cardlens in ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j) and send **Compare 12000 JPY on Jupiter Rain, Bybit EU and Plasma One.** [Live checks](docs/VALIDATION.md#asione-live-checks). [Entry status](docs/SUBMISSION.md)
 
 ## Run an independent copy
 
@@ -70,6 +72,7 @@ No paid provider, API key or model download is needed. `data/cards.json`, `data/
 ```sh
 python -m pip install -r requirements-dev.txt
 python -m pytest -q tests
+node --test tests/savings.test.mjs
 python -m playwright install chromium --only-shell
 # With the independent copy running
 python scripts/e2e.py

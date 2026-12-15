@@ -8,6 +8,12 @@ The event board task is live. The remaining messages below are drafts. Review th
 
 Open Bybit EU for 12,000 JPY. Can you tell how FX affects the total and which charges are excluded?
 
+## ASI:One trial · unsent draft
+
+Can you [try one CardLens question](https://cardlens.wshdym.ccwu.cc/#trial)? Choose a yen purchase, a membership or a subscription, open the agent in ASI:One and send the sample. Return to the trial page and let me know one thing you could verify or one part that was unclear. Please use the example amounts and leave out personal details.
+
+For an official peer review, use the [Merry Shipmas feedback board](https://app.merryshipmas.com/ms/feedback/test/cardlens-ec0f76) and complete its separate questions.
+
 ## Hackathon community · draft
 
 I built CardLens for Merry Shipmas. I’d appreciate a second pair of eyes on the 12,000 JPY comparison. Open the fee breakdown for one card. What made the final number easy or hard to verify? Please use the [official tester route](https://app.merryshipmas.com/ms/feedback/test/cardlens-ec0f76) and leave an honest note.

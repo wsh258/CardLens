@@ -107,6 +107,36 @@ with sync_playwright() as driver:
         page.locator("[data-act=share]").click()
         assert "jupiter" in page.locator("#share").input_value()
         page.locator("[data-act=close]").click()
+        if os.getenv("EXPECT_TRIAL") == "1":
+            page.goto(url + "/#trial")
+            expect(page.locator("#trialQuestion")).to_contain_text("12000 JPY")
+            expect(page.locator(".trialActions a")).to_have_attribute(
+                "href", "https://asi1.ai/ai/" + os.environ["ASI_HANDLE"]
+            )
+            expect(page.locator(".trialActions a")).to_have_attribute(
+                "target", "_blank"
+            )
+            page.locator("[href='#trial/plan']").click()
+            expect(page.locator("#trialQuestion")).to_contain_text("KAST")
+            page.locator("[href='#trial/ai']").click()
+            expect(page.locator("#trialQuestion")).to_contain_text("with rewards")
+            page.locator("[data-act=lang]").click()
+            expect(page.locator("#trialQuestion")).to_contain_text("算上返现")
+            page.screenshot(path=target / f"trial-{width}.png", full_page=True)
+            fits()
+            page.locator("[data-act=lang]").click()
+            if urlparse(url).hostname == "127.0.0.1" and width == 390:
+                page.locator("#trialFeedback textarea").fill(
+                    "Synthetic local QA test only"
+                )
+                with page.expect_response("**/api/feedback") as response:
+                    page.locator("#trialFeedback button").click()
+                assert response.value.status == 202
+                assert (
+                    response.value.request.post_data_json["note"]
+                    == "[ASI:One ai] Synthetic local QA test only"
+                )
+                expect(page.locator("#trialFeedback")).to_contain_text("received")
         for path, selector in [
             ("compare", "#directory"),
             ("card/kast", "dl"),

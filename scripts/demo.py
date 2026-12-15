@@ -63,11 +63,16 @@ def capture():
         caption(
             "The result includes a dated rate, each net cost and links to the sources."
         )
-        hold(6)
+        hold(5)
         page.locator("[data-act=useAnswer]").click()
         page.wait_for_selector("[data-act=row-bybit]")
         show("#results")
         caption("Compare the settlement currency and FX fee for each card.")
+        hold(3)
+        page.locator("#currentCard").select_option("plasma")
+        expect(page.locator("#switchSaving")).to_contain_text("Save")
+        show(".savingsBox")
+        caption("Pick the card in your wallet to see how much switching could save.")
         hold(5)
         page.locator("[data-act=row-bybit]").click()
         expect(page.locator("dialog")).to_contain_text("Already funded")

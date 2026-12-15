@@ -19,3 +19,11 @@
 - A qualifying reviewer raised loading and pricing transparency concerns. Reproduced the extra request path, added the calculated first quote to the HTML and clarified settlement and excluded charges. [Version history](docs/CHANGELOG.md).
 - Published v1 in the event with the credited note linked. Saved a specific follow-up task for the Feedback Board. The dashboard showed 5/7 complete, with 0/2 outbound reviews, 1/2 inbound and 1/1 linked.
 - Confirmed four responsive layouts, a live Qwen call, signed transport readiness and 114 automated checks. Captured an English-captioned browser demo. The open requirements are recorded in [the submission checklist](docs/SUBMISSION.md).
+
+## 2026-12-14 · Pricing, release and entry status
+
+- Shipped attributed fronts for 16 editions, updated regional fees and separated conditions from missing prices. The JPY default ranks 12 editions. Linked the daily monitor to each product and the methodology page.
+- Completed the external uAgent binding, published the guide and starters, and verified the address-based ASI:One URL from a fresh conversation. Disabled counting for builder checks. Fixed two issues and restored the counter. [Measured responses](docs/VALIDATION.md#asione-live-checks).
+- Shipped a stateful [comparison based on Shelled](docs/SAVINGS.md). The sponsor panel displayed **Proof verified**. Luxor showed no credit available. Asked support about the event allowance. No sandbox execution claimed.
+- Saved the live agent URL, example, repository and self-test observations in the event draft. Asked the organizer for the Online route. No submission confirmation or prize has been claimed.
+- The checklist remained at 5/7 with 0/2 outbound reviews, 1/2 inbound and 1/1 linked. [Trial page](https://cardlens.wshdym.ccwu.cc/#trial) and [draft invitations](docs/OUTREACH.md) prepared. Outside testing, sponsor review, separate recording and shared conversation are still open.
