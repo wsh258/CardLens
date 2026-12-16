@@ -18,5 +18,8 @@
 - [x] Publish authorized GitHub repository and HTTPS site. Verify production.
 - [x] Prepare screenshots, short web video, ASI:One script, announcement copy and draft answers.
 - [x] Ship v1 and link the first qualifying note to its actual fix.
-- [ ] Give 2 qualifying peer reviews and receive 1 more.
+- [x] Publish v2 with 31 mapped source rows, prefix search, offer information and credited artwork.
+- [x] Receive two qualifying reviews, publish v3 with the second linked fix and confirm v3 in the saved draft.
+- [x] Update the tester task and post the approved one-time Café invitation.
+- [ ] Personally try two distinct projects and submit two qualifying reviews through the [official review board](https://app.merryshipmas.com/ms/build?feedback=give&project=cardlens-ec0f76). Check that both count.
 - [ ] Verify outside use, request final confirmation, submit and check email receipt.

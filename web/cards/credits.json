@@ -102,5 +102,149 @@
     "page": "https://cashi.com/",
     "original": "https://cashi.com/_astro/CashiCard.CbH4TVvs_2bdFxV.webp",
     "sha256": "7e83cc1d9ab84f0cdc139342bd8d886916386e5cda11c9c9db642eace850c911"
+  },
+  "etherfi": {
+    "file": "etherfi.webp",
+    "label": "ether.fi Cash Core Visa",
+    "credit": "CardXray",
+    "page": "https://cardxray.com/compare/",
+    "original": "https://cardxray.com/cards/art/etherfi.webp",
+    "sha256": "24cd877d57fcdee1e8644ea71a81ee98a7ce249b8468dbb5c944307d16cc14b1"
+  },
+  "elios": {
+    "file": "elios.png",
+    "label": "Elios card",
+    "credit": "Elios",
+    "page": "https://www.eliospay.com/",
+    "original": "https://www.eliospay.com/refresh/card.png",
+    "sha256": "cc2aeba2b728384a35ad0837dc937b8480955d88a4b182c2f0534e7f3322f041"
+  },
+  "lava": {
+    "file": "lava.webp",
+    "label": "Lava Visa Infinite",
+    "credit": "CardXray",
+    "page": "https://cardxray.com/compare/",
+    "original": "https://cardxray.com/cards/art/lava-card.webp",
+    "sha256": "ec7d0dc5210210ecc70fe0c814698a58ec9acf0b386db10d5fb46f995953c522"
+  },
+  "bybit-intl": {
+    "file": "bybit-intl.webp",
+    "label": "Bybit Mastercard",
+    "credit": "CardXray",
+    "page": "https://cardxray.com/compare/",
+    "original": "https://cardxray.com/cards/art/bybit-card.webp",
+    "sha256": "eb01b524b2acbbc63ac1cd6c24e0833bee181a22409aacd93f80cfcc8b9c927c"
+  },
+  "bitget-wallet": {
+    "file": "bitget-wallet.webp",
+    "label": "Bitget Wallet Visa Platinum",
+    "credit": "CardXray",
+    "page": "https://cardxray.com/compare/",
+    "original": "https://cardxray.com/cards/art/bitget-wallet-card-virtual.webp",
+    "sha256": "601cf6acf38c6cdd509cc18c45d1232d6981cb66de10d0f20160f290dfaa4d16"
+  },
+  "gate-ai": {
+    "file": "gate-ai.webp",
+    "label": "Gate AI Card · issuer campaign photo",
+    "credit": "Gate",
+    "page": "https://www.gate.com/zh/announcements/article/102688",
+    "original": "https://gimg.staticimgs.com/image/gonggao_cns_20261109_214151_35bb7e3756ae2f7796c618d96c95d1d0.webp",
+    "sha256": "fc4d3a0323701aa232f34c80f5490a5e684473bc8c808733afcc5a74bd9dbf25"
+  },
+  "kem": {
+    "file": "kem.webp",
+    "label": "Kem Visa Signature",
+    "credit": "CardXray",
+    "page": "https://cardxray.com/compare/",
+    "original": "https://cardxray.com/cards/art/kem-card.webp",
+    "sha256": "9c521f4e10d7e6aa839d6a5cda7d38c43ef54ffd6e247eef1349e4643410cae2"
+  },
+  "musewallet": {
+    "file": "musewallet.webp",
+    "label": "Muse Wallet Visa",
+    "credit": "虚拟卡百科",
+    "page": "https://cardwiki.net/card/payfun/liuguang/",
+    "original": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-musewallet.webp",
+    "sha256": "13cb25fa8fc83245fc636ff277a9cf8f01d172f8345bc70a4879235f3a626e7a"
+  },
+  "payfun-glow": {
+    "file": "payfun-glow.png",
+    "label": "PayFun Genesis Glow Visa",
+    "credit": "PayFun",
+    "page": "https://invite.payfun.com/zh/genesis-card",
+    "original": "https://invite.payfun.com/_next/static/media/glow-card.3_4406_7dh8mh.png",
+    "sha256": "8cf2fe823146d22a59948e90ed18db7ccc1d68a57d8f73e0042c657f714f129a"
+  },
+  "payfun-obsidian": {
+    "file": "payfun-obsidian.png",
+    "label": "PayFun Genesis Obsidian Visa",
+    "credit": "PayFun",
+    "page": "https://invite.payfun.com/zh/genesis-card",
+    "original": "https://invite.payfun.com/_next/static/media/obsidian-card.1zw9akplvyvmo.png",
+    "sha256": "3ae1ff1265304282b04a16f76c6a4566cd483f046e093e849a0328fdc33afa9c"
+  },
+  "roogoo": {
+    "file": "roogoo.png",
+    "label": "Roogoo Enjoy Card · application screen",
+    "credit": "小产品实验室",
+    "page": "https://tinylabpro.com/roogoo",
+    "original": "https://tinylabpro.com/roogoo/enjoy-card.png",
+    "sha256": "fb9b31e7179fefc20f9ab4168f47efe6e569c88c0427bca6a739519ee4095ce4"
+  },
+  "biyapay": {
+    "file": "biyapay.webp",
+    "label": "BiyaPay Visa",
+    "credit": "虚拟卡百科",
+    "page": "https://cardwiki.net/card/payfun/liuguang/",
+    "original": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-biyapay.webp",
+    "sha256": "1498753b740d20b258eaa73393494d504f843e3e8ec5bbe03ed21bf9b860b321"
+  },
+  "redotpay": {
+    "file": "redotpay.webp",
+    "label": "RedotPay Visa",
+    "credit": "G2M",
+    "page": "https://g2m.life/cards",
+    "original": "https://g2m.life/card-images/redotpay-cf3b6834.webp",
+    "sha256": "201a222735d6bd8072171a43f42ff0714f16861450159c85331ca9eed00654c6"
+  },
+  "coca": {
+    "file": "coca.webp",
+    "label": "COCA Visa Debit",
+    "credit": "CardXray",
+    "page": "https://cardxray.com/compare/",
+    "original": "https://cardxray.com/cards/art/coca.webp",
+    "sha256": "27261c47f6a3f72c22b60b61442e5c173a1ddfd0ec2a2795d9cb30e2247f89a0"
+  },
+  "gate-visa": {
+    "file": "gate-visa.webp",
+    "label": "Gate Visa Platinum",
+    "credit": "CardXray",
+    "page": "https://cardxray.com/compare/",
+    "original": "https://cardxray.com/cards/art/gate-card.webp",
+    "sha256": "ceeda8c8e6eb77812efe9238206a19c2fff41a888aaad3197912233bc2501f3c"
+  },
+  "bitget-visa": {
+    "file": "bitget-visa.webp",
+    "label": "Bitget Visa Platinum",
+    "credit": "虚拟卡百科",
+    "page": "https://cardwiki.net/card/payfun/liuguang/",
+    "original": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-bitget-card-768w.webp",
+    "sha256": "666f7a6f3d26c268ddc8a4a31e60560cd84cfbd7d2cac12f19b6cdd80f75fe51"
+  },
+  "dtcpay": {
+    "file": "dtcpay.webp",
+    "label": "dtcpay Visa Platinum",
+    "credit": "虚拟卡百科",
+    "page": "https://cardwiki.net/card/payfun/liuguang/",
+    "original": "https://cardwiki.net/wp-content/uploads/2026/10/cardwiki-dtcpay-card-768w.webp",
+    "sha256": "aa9864a90836b11de29eac4151143786bc365a2213e03ff33e95ddf2b86828a4"
+  },
+  "hyperbeat": {
+    "file": "hyperbeat.webp",
+    "label": "Hyperbeat Visa Platinum",
+    "credit": "G2M",
+    "page": "https://g2m.life/cards",
+    "original": "https://g2m.life/card-images/hyperbeat-016e4a65.webp",
+    "sha256": "c741008686d145c39069c5810ddf3ea58e60a63658a2b91a9e6e422cded04b79"
   }
 }

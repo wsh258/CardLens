@@ -51,9 +51,11 @@
 | ASI:One 真实录屏 | 留存 3–5 分钟原片和可播放的视频链接，需展示真实调用和结果。官网短片单独保留。 |
 | 同一段对话的共享链接 | 录完后先检查整段会话的隐私信息，获准分享后在该对话依次点侧边栏搜索、**Current chat → Share chat**。单独保存 `https://asi1.ai/shared-chat/…`，退出登录后核对提问和回答与录屏一致。 |
 
-## 12 月 14 日交付核验
+## 12 月 16 日交付核验
 
-在线赛已报名。个人项目 CardLens 选择 Fetch.ai、Shelled AI 和 Luxor Agent Cloud。Cloudflare 代理的[网站](https://cardlens.wshdym.ccwu.cc/)通过赛事链接验证，首版针对首屏等待、零费用含义和排名依据做了修改。赛事显示 v1 已发布，1 条收到的互评已关联，另有 1 条待收，需本人体验并评价另外两个作品。[互评任务](https://app.merryshipmas.com/ms/feedback/test/cardlens-ec0f76)已保存，平台不会自动向其他人发出私信。提交清单显示 5/7，已保存英文草稿。版本发布、赛道证明和最终交件分开计算。
+在线赛已报名。个人项目 CardLens 选择 Fetch.ai、Shelled AI 和 Luxor Agent Cloud。Cloudflare 代理的[网站](https://cardlens.wshdym.ccwu.cc/)通过赛事链接验证，首版针对首屏等待、零费用含义和排名依据做了修改。v2 已纳入整理表的 31 条记录，共 34 个版本、31 张有出处的卡图。v3 已关联第二条互评，改进赛事内嵌、返现状态和逐行费用说明。[测试报告](VALIDATION.md)记录了模拟赛事来源的嵌入测试和公网回归。平台已保存 v3 评审草稿，清单 6/7，已收到 2/2、关联 1/1、给出 0/2。需本人在[官方互评区](https://app.merryshipmas.com/ms/build?feedback=give&project=cardlens-ec0f76)体验两个不同项目并提交具体反馈。尚未最终交件。
+
+[互测任务](https://app.merryshipmas.com/ms/feedback/test/cardlens-ec0f76)已更新为卡段示例 454924。官方 Café 已发一次邀请。平台回显省略了试用页锚点，首页新增[直达试用入口](https://cardlens.wshdym.ccwu.cc/#trial/bin)。公开[网站演示](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261216-4)长 64.28 秒，Fetch 要求的 ASI:One 实际录屏和同段对话分享链接仍待准备。
 
 已绑定 [Agentverse](https://agentverse.ai/agents/details/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j/profile)，完成三种 [ASI:One 开发者实测](VALIDATION.md#asione-live-checks)，分别为 9.45 秒、8.52 秒与 7.89 秒。实测期间已关闭比赛计数。修复了系统路由标记被误判为敏感内容、英文 with rewards 未触发返现的问题。后台仍待审核，需要真实外部用户、带反馈的试用与改动证据和 3–5 分钟演示。[试用入口](https://cardlens.wshdym.ccwu.cc/#trial)可发给愿意体验的人。
 

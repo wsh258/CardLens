@@ -9,6 +9,8 @@ Compare the cost of a purchase across cards you already hold. Ask in English or 
 
 > 每月消费 500 美元，KAST 会员值得吗？
 
-Use one amount and an explicit currency per request. Estimates assume matching pre-funded balances, exclude rewards unless requested, and do not guarantee eligibility or acceptance. Never send account identifiers, credentials or card details. Where event measurement is enabled, only a project-specific one-way identifier is used for counting.
+> Which card programs match BIN 454924?
+
+Use a public sample prefix only for lookup. The same digits may match multiple card programs. For a quote, use one amount and an explicit currency per request. Estimates assume matching pre-funded balances, exclude rewards unless requested, and do not guarantee eligibility or acceptance. Never send account identifiers, credentials or card details. Where event measurement is enabled, only a project-specific one-way identifier is used for counting.
 
 [Source and tests](https://github.com/wsh258/CardLens)

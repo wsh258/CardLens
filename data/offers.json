@@ -52,15 +52,95 @@
     "kind": "credit",
     "value": "5 USD",
     "title": [
-      "Referral · referrer only",
-      "邀请人奖励"
+      "Referral · qualifying accounts",
+      "邀请计划 · 双方条件不同"
     ],
     "terms": [
-      "A referred friend must make $50 in qualifying card purchases. Separate conditions apply. Never counted as a new card saving.",
-      "受邀好友需完成 50 美元合格消费，另有适用要求。邀请人奖励不计入新卡收益。"
+      "The inviter earns $5 when the friend spends $50. The friend also earns $5 if their account was created on or after 1 Nov 2026. This is separate from the activation credit.",
+      "受邀人完成 $50 合格消费，邀请人得 $5。受邀人于 2026 年 11 月 1 日或之后开户也可得 $5。与首卡激活抵扣分开。"
     ],
     "region": null,
     "expires": null,
     "source": "https://help.cashi.com/en/articles/15641715-how-the-cashi-referral-program-works"
+  },
+  {
+    "card": "redotpay",
+    "kind": "credit",
+    "value": "5 USDs",
+    "title": [
+      "New user spending credit",
+      "新户消费金"
+    ],
+    "terms": [
+      "Spend within 30 days of receipt. The $10 issuance fee must be paid separately.",
+      "到账后 30 天内用于消费。开卡费 $10 需另付。"
+    ],
+    "region": null,
+    "expires": null,
+    "source": "https://helpcenter.redotpay.com/en/articles/10339297-how-do-i-use-my-5-usds-sign-up-reward"
+  },
+  {
+    "card": "jupiter",
+    "kind": "token",
+    "value": "20 USDC",
+    "title": [
+      "Invited cardholder · Rain / DCS",
+      "受邀人 · Rain 与 DCS 共用"
+    ],
+    "terms": [
+      "A referred friend must settle $1,000 of eligible purchases within 30 days of KYC approval. The inviter's $10 at $50 is a separate reward.",
+      "受邀人通过身份核验后 30 天内，合格消费结算满 $1,000 可获 $20 等值 USDC。满 $50 时的 $10 归邀请人。"
+    ],
+    "region": null,
+    "expires": null,
+    "source": "https://docs.jup.ag/user-docs/global/spend/rewards-and-referrals"
+  },
+  {
+    "card": "elios",
+    "kind": "campaign",
+    "value": "3%",
+    "title": [
+      "Beta campaign",
+      "内测活动"
+    ],
+    "terms": [
+      "The advertised offer pays 3% on the first $1,000, then 1%. Check the in-app promotion window and eligibility. Excluded from rankings.",
+      "官网展示前 $1,000 返 3%，此后 1%。内测活动时间和资格需在应用确认，不计入排名。"
+    ],
+    "region": null,
+    "expires": null,
+    "source": "https://www.eliospay.com/"
+  },
+  {
+    "card": "roogoo",
+    "kind": "waiver",
+    "value": "$4.99 → $0",
+    "title": [
+      "First Enjoy card",
+      "首张乐享卡"
+    ],
+    "terms": [
+      "The first card may qualify for a waived $4.99 fee. Funding the balance is separate. The ordinary 1% spending fee still applies.",
+      "首张卡可免 $4.99 开卡费。首充留在余额中，普通版消费仍收 1%。"
+    ],
+    "region": null,
+    "expires": null,
+    "source": "https://help.roogoo.com/zh-CN/articles/14086084-%E4%B9%90%E4%BA%AB%E5%8D%A1-enjoy-card-%E4%BB%8B%E7%BB%8D-%E8%B4%B9%E7%94%A8%E5%92%8C%E8%A7%84%E5%88%99"
+  },
+  {
+    "card": "gate-ai",
+    "kind": "waiver",
+    "value": "10 USDT",
+    "title": [
+      "Initial balance",
+      "首次充值"
+    ],
+    "terms": [
+      "The first 10 USDT goes to your balance with no load fee. Further top-ups cost 0.9%. No cash bonus is awarded.",
+      "首充 10 USDT 免充值费，资金进入卡余额，续充收 0.9%。这笔余额由持卡人存入。"
+    ],
+    "region": null,
+    "expires": null,
+    "source": "https://www.gate.com/help/gatecard/gc7/100745/gate-card-fees-limits-essential-ai-elite"
   }
 ]

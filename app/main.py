@@ -79,16 +79,25 @@ async def secure(req: Request, call_next):
                 {"error": "slow down"}, 429, headers={"Retry-After": "60"}
             )
     response = await call_next(req)
+    # Only the public application shell belongs in the official tester frame.
+    # API responses and static files may not be embedded as documents.
+    public_page = req.url.path == "/" and req.method == "GET" and response.status_code == 200
+    ancestors = "https://app.merryshipmas.com" if public_page else "'none'"
+    if not public_page:
+        response.headers["X-Frame-Options"] = "DENY"
     response.headers.update(
         {
             "X-Content-Type-Options": "nosniff",
             "Referrer-Policy": "no-referrer",
             "Permissions-Policy": "camera=(), microphone=(), geolocation=()",
-            "X-Frame-Options": "DENY",
             "Cache-Control": "no-store"
             if req.url.path.startswith("/api/") or req.url.path == "/"
             else "no-cache",
-            "Content-Security-Policy": "default-src 'self'; img-src 'self' data:; object-src 'none'; base-uri 'none'; style-src 'self' 'unsafe-inline'; frame-ancestors 'none'; form-action 'self'",
+            "Content-Security-Policy": (
+                "default-src 'self'; img-src 'self' data:; object-src 'none'; "
+                "base-uri 'none'; style-src 'self' 'unsafe-inline'; "
+                f"frame-ancestors {ancestors}; form-action 'self'"
+            ),
         }
     )
     return response

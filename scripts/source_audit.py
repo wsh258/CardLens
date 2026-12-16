@@ -39,7 +39,7 @@ def sandbox_scan():
             input=code + "\nprint(json.dumps(scan(URLS)))",
             timeout=75,
             check=True,
-            max_output_bytes=16000,
+            max_output_bytes=65536,
         )
         rows = json.loads(r.stdout)
     if set(rows) != set(URLS):

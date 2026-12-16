@@ -18,18 +18,22 @@ CardLens combines reviewed issuer terms, deterministic cost calculations, an opt
 
 The first version serves travelers, subscription buyers and people comparing cards they already hold. Its seven presets cover travel, daily purchases, subscriptions, shopping and games. The site neither moves money nor makes claims about approval or merchant acceptance.
 
+## What the testers changed
+
+The first tester waited for a quote and wanted to see why a card won. I included the quote in the initial page and put the FX rate and settlement currency next to the price. A second tester checked the yen calculation but had to leave the preview and found rewards confusing. I enabled the event preview, labeled the shared rewards setting and listed excluded costs on each ranked card. [Browser checks](VALIDATION.md#production-checks-on-16-december) cover both reward states and four screen widths.
+
 ## Evidence and disclosures
 
-| Item | Evidence as of 14 December | Remaining check |
+| Item | Evidence as of 16 December | Remaining check |
 |---|---|---|
 | Website | Public HTTPS accepted by the event. [Release notes](CHANGELOG.md) and [test report](VALIDATION.md). | Check once more before judging. |
 | Fetch.ai main challenge | Signed Chat Protocol endpoint, [Agentverse](https://agentverse.ai/agents/details/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j/profile), [ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j) and [three timed builder checks](VALIDATION.md#asione-live-checks) with two fixes. | The event still asks for three tries with feedback and one change. Confirm a qualifying external user and record the full demonstration. |
 | Shelled AI | [Generated code](https://github.com/wsh258/CardLens/commit/2385e0daaa705e605422218c805f498db1b697ec) and [live feature](SAVINGS.md). The event displayed **Proof verified** after the private receipt was saved. | Keep feedback private. Confirm the status at final submission. |
 | Luxor Agent Cloud | A bounded [sandbox adapter](../scripts/source_audit.py) packages the same extraction logic used on the server. | Workspace showed zero balance. Support contacted. Require verified free credits and an actual sandbox run before claiming use. |
-| Peer progress | One qualifying review received. Version 1 shipped with its fix linked. Tester task saved. | Two eligible outbound reviews and one more incoming review at this checkpoint. |
+| Peer progress | Two qualifying reviews received. Linked the first note to v1 and the second to v3. The public tester task asks about the [sample prefix](https://cardlens.wshdym.ccwu.cc/#trial/bin). | The builder still needs to test two other projects and leave two qualifying reviews. |
 | Prior work, AI and rights | New project created during the event. AI assistance covered research, code, copy and test authoring. Qwen runs on the origin during use. The official [Fetch starter](https://github.com/nerdconf/shipmas-starter/tree/main/fetch-agent) informed the protocol integration. MIT applies to original project code. | Owner to review all claims, third-party terms and declarations before final submission. |
 
-The event account has a saved draft with the repository, direct ASI:One link, sample question, and timing for developer tests. The ordinary submission checklist and challenge-specific proof have separate requirements. No prize or partner eligibility is assumed.
+The saved draft selects v3 for judging. It includes the repository, direct ASI:One link, sample question, developer test timings and both feedback changes. The event checklist shows 6/7, with 0/2 given, 2/2 received and 1/1 linked. The ordinary submission checklist and challenge-specific proof have separate requirements. No prize or partner eligibility is assumed.
 
 ## Online submission route
 
@@ -41,7 +45,7 @@ The guide marks the shared chat as required in the field table and also mentions
 
 ## Recording script for the Fetch challenge
 
-[Web walkthrough, 50.16 seconds, H.264 with English captions](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261214-2)
+[Web walkthrough, 64.28 seconds, H.264 with English captions](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261216-4)
 
 The optional short-video field in the event dashboard accepts YouTube, Loom, Vimeo or X. The self-hosted walkthrough is linked in this repository. No external social post or third-party video upload has been made.
 
@@ -60,9 +64,9 @@ The optional short-video field in the event dashboard accepts YouTube, Loom, Vim
 ## Before final submission
 
 - [x] Online registration, solo project, track selection, public repository and working HTTPS link.
-- [x] V1 published and linked to an incoming qualifying peer note. Official tester task saved.
+- [x] V1 and v3 linked to qualifying reviews. The v3 draft and official tester task were saved.
 - [x] Saved the address-based Agentverse profile URL and a description of the feedback change to the draft.
-- [ ] Confirm two reviews given and two received on the organizer's board.
+- [ ] Give two qualifying reviews on the organizer's board and verify the counter.
 - [ ] Verify the identity, demonstrations and usage evidence for each retained challenge. Reassess incomplete add-ons before the cutoff. A sponsor code or local simulation cannot stand in for a completed integration.
 - [x] Confirm a fresh request via [ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j). Use **Compare 12000 JPY on Jupiter Rain, Bybit EU and Plasma One.**
 - [x] Verify the Shelled receipt for the [deployed selector](https://github.com/wsh258/CardLens/commit/ad4024b9d3fc0245d64993bc7d4c06816f1054f7).

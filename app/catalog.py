@@ -8,6 +8,17 @@ FIELDS = """issuer region kyc virtual physical delivery monthly annual lock netw
 deposit withdrawal gas conversion purchase foreign fx small refund reversal reward cap eligibility exclusions welcome
 referral limit apple google paypal effective""".split()
 
+# The sheet groups multiple issuing programs. A family-level prefix must never
+# be assigned to the wrong edition (in particular, Jupiter Rain versus DCS).
+CHANNELS = {
+    "jupiter": "Rain · 454905",
+    "jupiter-dcs": "DCS",
+    "krak": "EEA · Mastercard",
+    "krak-uk": "UK · Mastercard",
+    "bybit-intl": "Mastercard",
+    "bitget-visa": "Visa",
+}
+
 
 def load_catalog():
     catalog = {}
@@ -21,7 +32,17 @@ def load_catalog():
         if not (images / art["file"]).is_file():
             raise ValueError("Missing card artwork")
         item["art"] = {k: art[k] for k in ("file", "label", "credit", "page")}
-        catalog[item["id"]] = {**dict.fromkeys(FIELDS), **item}
+        catalog[item["id"]] = {**dict.fromkeys(FIELDS), **item, "references": []}
+    refs = json.loads((DATA / "references.json").read_text(encoding="utf8"))
+    if len({r["row"] for r in refs}) != len(refs):
+        raise ValueError("Duplicate comparison sheet row")
+    for ref in refs:
+        if not ref["editions"]:
+            raise ValueError("Unmapped comparison sheet row")
+        for key in ref["editions"]:
+            card = catalog[key]
+            card["references"].append(ref)
+            card["channel"] = [CHANNELS[key]] * 2 if key in CHANNELS else ref["channel"]
     return catalog
 
 

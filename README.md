@@ -6,7 +6,7 @@
 
 **Know the real cost of every swipe.**
 
-[Watch the web walkthrough (MP4)](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261214-2)
+[Watch the web walkthrough (MP4)](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261216-4)
 
 [Try CardLens](https://cardlens.wshdym.ccwu.cc/) · [Try ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j) · [Guided agent trial](https://cardlens.wshdym.ccwu.cc/#trial) · [Ask the advisor](https://cardlens.wshdym.ccwu.cc/#advisor) · [Compare three cards in Japan](https://cardlens.wshdym.ccwu.cc/?amount=12000&currency=JPY&source=USD&scene=japan&cards=jupiter%2Cbybit%2Cplasma) · [查看中文参赛说明](docs/HACKATHON.md)
 
@@ -16,11 +16,17 @@ Choose **Your current card** to see how much switching could save on this purcha
 
 ![CardLens desktop comparison with settlement currencies and dated reference FX](docs/screenshots/home.png)
 
+## Check a public card prefix
+
+[Search 454924](https://cardlens.wshdym.ccwu.cc/#compare/454924). The sheet lists KAST and ether.fi Cash under that prefix. Eight digits narrow the sheet match to KAST in this example. A prefix alone cannot identify a specific card or its terms. [Try the same question on ASI:One](https://cardlens.wshdym.ccwu.cc/#trial/bin). Only use the sample digits.
+
+The directory includes 31 reference rows with fees by currency, issuance channels and welcome offers. [All rates](https://cardlens.wshdym.ccwu.cc/#compare/all) shows issuer terms and the sheet’s three currency groups together. In the calculator, the sheet also gives a separate estimate before rewards for purchases with a known combined cost. The official ranking and savings use applicable issuer terms. [See the sources and methodology](docs/DATA.md).
+
 ## Reproduce a quote
 
 Ask **“Compare 12000 JPY on Jupiter Rain, Bybit EU and Plasma One.”** Then open the calculation. The initial comparison assumes an existing balance, an existing card and no rewards. For the [11 December 2026 reference](https://api.frankfurter.dev/v1/2026-12-11?base=USD&symbols=JPY), 12,000 ÷ 161.2 gives a USD reference cost of 74.4417 before rounding. The Bybit EU example adds 0.5% for FX and displays $74.81. This is a dated illustration. Actual settlement and current results can differ.
 
-- Browse [16 card editions](https://cardlens.wshdym.ccwu.cc/#compare) with credited card images and compare purchases in USD, CNY, JPY, GBP, EUR, HKD, SGD, PHP and MXN. Filter by settlement currency and compare a shortlist side by side.
+- Browse [34 card editions](https://cardlens.wshdym.ccwu.cc/#compare) with credited card images and compare purchases in USD, CNY, JPY, GBP, EUR, HKD, SGD, PHP and MXN. Filter by settlement currency and compare a shortlist side by side.
 - Model quoted funding costs, supported deposit routes, small payments, membership allocation, previous monthly spending and eligible cashback. Toggle opening costs and welcome credits separately.
 - Check the [fee data and gaps](docs/DATA.md). Missing inputs can remove an edition from the ranking. Current edition-specific schedules determine rankings. Variable prices and limits are shown separately. A documented rate does not establish that applications are open in your region.
 - Submit an anonymized charge to the [community queue](https://cardlens.wshdym.ccwu.cc/#reports) or send feedback from the footer. A human reviews observations before publication. The calculator never uses community reports as issuer rates.
@@ -67,7 +73,7 @@ Use Python 3.12. The public service runs entirely in the cloud. The optional dev
 python scripts/start.py
 ```
 
-No paid provider, API key or model download is needed. `data/cards.json`, `data/offers.json` and `data/rates.json` seed the read-only catalog. `python -m scripts.init_db` initializes SQLite. Copy `.env.example` to `.env` only if overriding defaults. Keep secrets outside the checkout in production. The optional model is distributed separately under its [own license](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF).
+No paid provider, API key or model download is needed. `data/cards.json`, `data/offers.json`, `data/references.json` and `data/rates.json` seed the read-only catalog. `python -m scripts.init_db` initializes SQLite. Copy `.env.example` to `.env` only if overriding defaults. Keep secrets outside the checkout in production. The optional model is distributed separately under its [own license](https://huggingface.co/Qwen/Qwen2.5-0.5B-Instruct-GGUF).
 
 ```sh
 python -m pip install -r requirements-dev.txt

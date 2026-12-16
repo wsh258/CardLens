@@ -4,6 +4,7 @@ from pathlib import Path
 from playwright.sync_api import sync_playwright, expect
 from urllib.parse import urlparse
 import os
+import json
 
 url = os.getenv("BASE_URL", "http://127.0.0.1:18761").rstrip("/")
 target = Path(os.getenv("SCREENSHOTS", ".local/shots"))
@@ -28,6 +29,10 @@ with sync_playwright() as driver:
             api_calls
         )
         expect(page.locator("#results .basis")).to_contain_text("ATM")
+        expect(page.locator(".rewardSwitch")).to_have_text("Rewards off")
+        expect(page.locator(".row[data-act=row-bybit] .excludedFees")).to_have_text(
+            "Excludes ATM · top-up · opening"
+        )
         expect(page.locator("[data-act=row-bybit] .fxBasis")).to_contain_text("0.5%")
         expect(page.locator(".row[data-act=row-infini] .fxBasis")).to_contain_text("3%")
         expect(page.locator(".row[data-act=row-infini-pro] .fxBasis")).to_contain_text(
@@ -48,6 +53,21 @@ with sync_playwright() as driver:
             assert overflow <= 1, (page.url, width, overflow)
             assert not errors, errors
 
+        fits()
+        expect(page.locator(".sheetEstimate")).to_have_count(33)
+        payfun = page.locator("[data-act=row-payfun-glow]")
+        expect(payfun).to_contain_text("~1.5%~2.0%")
+        expect(payfun).to_contain_text("-1.8%")
+        expect(payfun).to_contain_text("12,180")
+        expect(payfun).to_contain_text("12,240")
+        expect(page.locator("[data-act=row-jupiter] .sheetQuote")).to_contain_text("~1.3%")
+        expect(page.locator("[data-act=row-jupiter-dcs] .sheetQuote")).to_contain_text("~2.1%")
+        payfun.scroll_into_view_if_needed()
+        payfun.screenshot(path=target / f"estimate-{width}.png")
+        payfun.click()
+        expect(page.locator("dialog .sheetTotal")).to_contain_text("12,240")
+        expect(page.locator("dialog")).not_to_contain_text("Not verified")
+        page.locator("[data-act=close]").click()
         fits()
         current = page.locator("#currentCard")
         difference = page.locator("#switchSaving")
@@ -79,6 +99,9 @@ with sync_playwright() as driver:
         page.locator("[data-act=more]").click()
         page.locator("[name=new]").check()
         expect(page.locator(".uncertain[data-act=row-plasma]")).to_contain_text("$10")
+        expect(page.locator(".row[data-act=row-bybit] .excludedFees")).to_have_text(
+            "Excludes ATM · top-up"
+        )
         page.locator("[name=plasma_activation]").select_option("balance")
         expect(page.locator(".row[data-act=row-plasma]")).to_have_count(1)
         page.locator("[data-act=reset]").click()
@@ -87,6 +110,7 @@ with sync_playwright() as driver:
         page.wait_for_selector(".row")
         page.locator("[name=rewards]").check()
         expect(page.locator(".row").first).to_contain_text("Ethena")
+        expect(page.locator(".rewardSwitch")).to_have_text("Rewards on")
         page.locator("[name=ai_direct]").check()
         expect(page.locator(".row").first).to_contain_text("Infini Lite")
         expect(page.locator(".uncertain[data-act=row-infini-pro]")).to_contain_text(
@@ -108,6 +132,12 @@ with sync_playwright() as driver:
         assert "jupiter" in page.locator("#share").input_value()
         page.locator("[data-act=close]").click()
         if os.getenv("EXPECT_TRIAL") == "1":
+            page.goto(url + "/#home")
+            page.locator(".hero a[href='#trial/bin']").click()
+            expect(page.locator("#trialQuestion")).to_contain_text("BIN 454924")
+            expect(page.locator(".trialActions a")).to_have_attribute(
+                "href", "https://asi1.ai/ai/" + os.environ["ASI_HANDLE"]
+            )
             page.goto(url + "/#trial")
             expect(page.locator("#trialQuestion")).to_contain_text("12000 JPY")
             expect(page.locator(".trialActions a")).to_have_attribute(
@@ -151,7 +181,7 @@ with sync_playwright() as driver:
             page.wait_for_selector(selector)
             if path == "compare":
                 images = page.locator("#directory .cardArt img")
-                expect(images).to_have_count(16)
+                expect(images).to_have_count(34)
                 assert images.evaluate_all(
                     """async imgs => {
                         await Promise.all(imgs.map(i => {i.loading='eager';return i.decode()}))
@@ -159,6 +189,48 @@ with sync_playwright() as driver:
                     }"""
                 )
                 page.screenshot(path=target / f"directory-{width}.png", full_page=True)
+                page.screenshot(path=target / f"directory-top-{width}.png")
+                expect(page.locator("#directory .sheetStrip")).to_have_count(35)
+                expect(page.locator("#directory .sheetCell")).to_have_count(105)
+                expect(page.locator("#directory")).not_to_contain_text("Not verified")
+                expect(page.locator("#side .sideEstimate")).to_have_count(4)
+                page.locator("#search").fill("454924")
+                expect(page.locator(".dirItem")).to_have_count(2)
+                if os.getenv("EXPECT_TRIAL") == "1":
+                    page.locator("#lensNote a").click()
+                    expect(page.locator("#trialQuestion")).to_contain_text("BIN 454924")
+                    fits()
+                    page.locator(".trial [href='#compare/454924']").click()
+                    expect(page.locator("#search")).to_have_value("454924")
+                    expect(page.locator(".dirItem")).to_have_count(2)
+                    expect(page.locator(".productLink[href='#card/etherfi']")).to_have_count(1)
+                    expect(page.locator(".productLink[href='#card/kast']")).to_have_count(1)
+                page.locator("#search").fill("45492406")
+                expect(page.locator(".dirItem")).to_have_count(1)
+                expect(page.locator(".productLink")).to_have_attribute(
+                    "href", "#card/kast"
+                )
+                page.locator("#search").fill("454905")
+                expect(page.locator(".productLink")).to_have_attribute(
+                    "href", "#card/jupiter"
+                )
+                page.locator("#search").fill("PayFun")
+                expect(page.locator(".dirItem")).to_have_count(2)
+                for value in ["~0.5%~1.0%", "~1.5%~2.0%", "-1.8%", "0%"]:
+                    expect(page.locator(".dirItem").first).to_contain_text(value)
+                fits()
+                page.screenshot(path=target / f"allrates-{width}.png")
+                page.locator("[data-currency=cnyJpy]").click()
+                expect(page.locator(".dirItem").first).to_contain_text("1.5%~2.0%")
+                expect(page.locator(".sheetGain").first).to_be_visible()
+                page.screenshot(path=target / f"payfun-{width}.png")
+                fits()
+                page.locator("#search").fill("")
+                page.locator("#scope").select_option("paused")
+                expect(page.locator(".dirItem")).to_have_count(2)
+                fits()
+                page.locator("#scope").select_option("")
+                page.locator("[data-currency='']").click()
                 page.locator("#search").fill("Cashi")
                 expect(page.locator(".dirItem")).to_have_count(1)
                 page.locator("#search").fill("")
@@ -176,6 +248,14 @@ with sync_playwright() as driver:
                     "href", "https://www.kast.xyz/en/cards"
                 )
                 page.screenshot(path=target / f"card-{width}.png")
+                expect(page.locator(".refDetails .refRates").first).to_be_visible()
+                expect(page.locator(".refBlock")).to_contain_text("45492406")
+                fits()
+            if path == "calculator":
+                expect(page.locator(".rewardSwitch")).to_have_text("Rewards off")
+            if path == "rewards":
+                expect(page.locator(".sheetOffer")).to_have_count(6)
+                expect(page.locator("main")).to_contain_text("5 USDs")
             if path == "reports":
                 page.locator("[data-act=report]").click()
                 expect(page.locator("dialog")).to_contain_text("Local purchase time")
@@ -194,6 +274,47 @@ with sync_playwright() as driver:
         page.wait_for_selector(".row")
         fits()
         page.screenshot(path=target / f"zh-dark-{width}.png")
+        page.goto(url + "/#card/gate-ai")
+        expect(page.locator(".cardProfile")).to_contain_text("10 USDT")
+        page.locator(".cardProfile img").evaluate("i => i.decode()")
+        page.screenshot(path=target / f"gate-zh-{width}.png")
+        page.goto(url + "/#card/redotpay")
+        expect(page.locator(".refDetails .refRates").first).to_be_visible()
+        expect(page.locator(".perk").first).to_contain_text("30 天")
+        fits()
+        page.screenshot(path=target / f"terms-zh-{width}.png", full_page=True)
+        page.goto(url + "/#compare")
+        expect(page.locator(".sheetStrip")).to_have_count(35)
+        expect(page.locator(".sheetStrip .sheetCell b")).to_have_count(210)
+        original = json.loads((Path(__file__).resolve().parents[1] / "data" / "references.json").read_text(encoding="utf8"))
+        strips = page.locator("#directory .sheetStrip").evaluate_all(
+            """items => items.map(node => ({
+                id: node.closest('.dirItem').querySelector('a').hash.split('/').pop(),
+                row: Number(node.dataset.ref),
+                values: [...node.querySelectorAll('b')].map(cell => cell.innerText),
+                shown: [...node.querySelectorAll('b')].every(cell => cell.getClientRects().length > 0)
+            }))"""
+        )
+        assert {s["row"] for s in strips} == set(range(1,32))
+        for strip in strips:
+            source = original[strip["row"]-1]
+            assert strip["shown"] and strip["id"] in source["editions"]
+            expected = [source["entry"][1], *source["usd"], *source["cnyJpy"], *source["eurGbp"]]
+            if strip["row"] == 29:
+                index = int(strip["id"] == "jupiter-dcs")
+                expected[3:] = [value.split(" / ")[index].split(" ",1)[1] for value in expected[3:]]
+            assert strip["values"] == expected, (strip, expected)
+        print("All source rates and rewards visible", width, flush=True)
+        page.locator("#search").fill("流光")
+        expect(page.locator(".dirItem")).to_contain_text("入门返现")
+        expect(page.locator(".dirItem")).to_contain_text("~1.5%~2.0%")
+        page.screenshot(path=target / f"fees-zh-{width}.png")
+        page.locator("#search").fill("乐享")
+        expect(page.locator(".dirItem")).to_have_count(1)
+        page.locator(".productLink").click()
+        expect(page.locator(".cardProfile")).to_contain_text("1.6%")
+        fits()
+        page.screenshot(path=target / f"enjoy-zh-{width}.png")
         print(urlparse(url).netloc, width, "OK", flush=True)
         page.close()
     browser.close()

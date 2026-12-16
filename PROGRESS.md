@@ -27,3 +27,18 @@
 - Shipped a stateful [comparison based on Shelled](docs/SAVINGS.md). The sponsor panel displayed **Proof verified**. Luxor showed no credit available. Asked support about the event allowance. No sandbox execution claimed.
 - Saved the live agent URL, example, repository and self-test observations in the event draft. Asked the organizer for the Online route. No submission confirmation or prize has been claimed.
 - The checklist remained at 5/7 with 0/2 outbound reviews, 1/2 inbound and 1/1 linked. [Trial page](https://cardlens.wshdym.ccwu.cc/#trial) and [draft invitations](docs/OUTREACH.md) prepared. Outside testing, sponsor review, separate recording and shared conversation are still open.
+
+## 2026-12-15 · v2
+
+- Expanded the directory to 34 editions with all 31 [reference rows](data/references.json) represented. Added credited artwork and separate views of issuer schedules and sheet estimates. Released v2 on the event dashboard.
+
+## 2026-12-16 · v3
+
+- Addressed the second qualifying note about the event preview, rewards setting and exclusions on ranked rows. Tested four public viewport sizes, two simulated parent origins and the 31 image hashes. The [test report](docs/VALIDATION.md) includes results and scope.
+- Published v3 with the second note selected. The saved event draft retained both feedback changes and displayed v3 for judging. The dashboard showed **6/7** with 0/2 given, 2/2 received and 1/1 linked.
+- Published the [public prefix exercise](https://cardlens.wshdym.ccwu.cc/#trial/bin) on the tester board and sent one official Café invitation. The browser walkthrough covers the website only. Live ASI:One evidence, outbound reviews and final approval remain open.
+
+## 2026-12-16 · Fee comparison
+
+- Verified all 217 rate and entry reward values against the source CSV. Displayed all three currency groups by default, with separate calculations for issuer schedules and sheet estimates. Added per-edition checks to prevent cross-applying Rain and DCS prices.
+- Replaced the Gate family image with the issuer's AI Card photograph and linked the specific voucher terms. Updated the screenshots and [walkthrough](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261216-4).

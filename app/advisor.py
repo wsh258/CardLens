@@ -5,6 +5,7 @@ from decimal import Decimal as D
 from .provider import classify
 from .engine import Spend, compare_cards, fmt, get_card_rewards, KAST, offers_today
 from .catalog import CARDS
+from .sheet import sheet_text
 from .rates import latest
 
 LANGS = {
@@ -28,9 +29,57 @@ SCENES = {
     "daily": "人民币|cny|日常|daily",
 }
 
+# A currency by the purchase amount takes precedence over a place name.
+UNITS = {
+    "HKD": r"hkd|港币|港元",
+    "SGD": r"sgd|新币|新加坡元|新元",
+    "MXN": r"mxn",
+    "PHP": r"php|菲律宾比索|pesos? filipinos",
+    "JPY": r"jpy|日元|日圆|日币|yen",
+    "CNY": r"cny|rmb|人民币|元人民币|yuan|￥",
+    "GBP": r"gbp|英镑|£",
+    "EUR": r"eur|欧元|€",
+    "USD": r"usd(?![ct])|美元|美金|美刀|dollars?|\$",
+}
+
+
+def purchase_unit(text):
+    number = r"\d+(?:\.\d+)?"
+    for code, tokens in UNITS.items():
+        word = rf"(?<![a-z])(?:{tokens})(?![a-z])"
+        if re.search(rf"(?:{number}\s*{word}|{word}\s*{number})", text):
+            return code
+    return None
+
+
+def bin_query(text):
+    match = re.search(
+        r"(?:\bbin\s*[:#：-]?\s*|卡段\s*|卡头\s*|^\s*)(\d{6}(?:\d{2})?)(?!\d)",
+        text,
+        re.I,
+    )
+    if match and (
+        match[0].strip().isdigit()
+        and re.search(r"[a-z$¥￥€£]|日元|美元|人民币|元", text, re.I)
+    ):
+        return None
+    return match[1] if match else None
+
 
 def search_cards(text):
     t = text.lower()
+    prefix = bin_query(t)
+    if prefix:
+        return [
+            k
+            for k, c in CARDS.items()
+            if any(
+                v.startswith(prefix)
+                for v in re.findall(
+                    r"(?<!\d)\d{6}(?:\d{2})?(?!\d)", c.get("channel", [""])[0]
+                )
+            )
+        ]
     keys = []
     if re.search(r"jupiter|木星|jup\b", t):
         keys += (
@@ -58,7 +107,6 @@ def search_cards(text):
     for k in [
         "ethena",
         "cashi",
-        "bybit",
         "kast",
         "plasma",
         "solid",
@@ -69,7 +117,55 @@ def search_cards(text):
             keys.append(k)
     if "pulsar" in t:
         keys += ["pulsar", "pulsar-eur"]
-    return keys
+    if "bybit" in t:
+        intl = re.search(
+            r"bybit\s*(?:card\s*)?(?:international|intl|australia|国际|澳洲)|国际版?\s*bybit",
+            t,
+        )
+        if not intl or re.search(r"bybit\s*(?:eu|欧)", t):
+            keys.append("bybit")
+        if intl:
+            keys.append("bybit-intl")
+    for key, pattern in {
+        "etherfi": r"ether[. ]?fi",
+        "elios": "elios",
+        "lava": r"(?<![a-z])lava(?![a-z])",
+        "kem": r"(?<![a-z])kem(?![a-z])",
+        "musewallet": "muse ?wallet",
+        "roogoo": "roogoo|乐享",
+        "biyapay": "biya ?pay|速捷",
+        "redotpay": "redot ?pay",
+        "coca": r"(?<![a-z])coca(?![a-z])",
+        "dtcpay": "dtc ?pay",
+        "hyperbeat": "hyperbeat",
+    }.items():
+        if re.search(pattern, t):
+            keys.append(key)
+    for family, choices in [
+        (
+            r"bitget|蓝卡",
+            {
+                "bitget-wallet": r"wallet|钱包|蓝卡",
+                "bitget-visa": r"bitget\s*(visa|exchange|交易所)|旧卡",
+            },
+        ),
+        (
+            r"gate(?![a-z])",
+            {
+                "gate-ai": r"gate\s*(ai|elite)|ai elite",
+                "gate-visa": r"gate\s*(visa|eea|欧)",
+            },
+        ),
+        (
+            r"payfun|流光|黑曜",
+            {"payfun-glow": r"glow|流光", "payfun-obsidian": r"obsidian|黑曜"},
+        ),
+    ]:
+        if re.search(family, t):
+            keys += [k for k, regex in choices.items() if re.search(regex, t)] or list(
+                choices
+            )
+    return list(dict.fromkeys(keys))
 
 
 def sensitive(s):
@@ -104,7 +200,7 @@ def wants_rewards(text):
 def parse_intent(text, ai=None):
     t = text.lower().replace(",", "")
     names = search_cards(t)
-    curr = next(
+    curr = purchase_unit(t) or next(
         (
             k
             for k in ["HKD", "SGD", "MXN", "PHP", "JPY", "CNY", "GBP", "EUR", "USD"]
@@ -126,7 +222,7 @@ def parse_intent(text, ai=None):
         task = "membership"
     elif re.search(r"充值|链|funding|usdc|usdt|deposit|top.up|blockchain", t):
         task = "funding"
-    elif re.search("福利|开卡奖励|welcome|offers|promotion|新用户", t):
+    elif re.search("福利|开卡奖励|welcome|offers|promotion|新用户|新人|新户|邀请", t):
         task = "offers"
     elif n:
         task = "compare"
@@ -178,7 +274,8 @@ def get_verified_sources(keys):
 def advise(text, lang=None, fx=None):
     if sensitive(text):
         raise ValueError("Remove personal or secret information")
-    model = classify(text)
+    lookup = bin_query(text)
+    model = None if lookup else classify(text)
     args = parse_intent(text, model)
     zh = lang == "zh" if lang else args["zh"]
 
@@ -205,6 +302,25 @@ def advise(text, lang=None, fx=None):
 
     amt = args["amount"]
     cc = args["currency"]
+    if lookup or re.search(r"\bbin\b|卡段|卡头|发卡通道", text, re.I):
+        args.update(task="details", amount=None)
+        rows = [
+            label(k) + " · " + CARDS[k]["channel"][int(zh)]
+            for k in keys
+            if CARDS[k].get("channel")
+        ]
+        return answer(
+            (
+                "\n".join(rows)
+                or tr("No matching public prefix.", "没有匹配的公开卡段。")
+            )
+            + "\n"
+            + tr(
+                "Comparison sheet only. A prefix can be shared. Never send a full card number.",
+                "卡段来自参考表，可能由多个项目共用。请勿发送完整卡号。",
+            ),
+            keys,
+        )
     if re.search("pengu|企鹅", text, re.I):
         return answer(
             tr(
@@ -231,6 +347,9 @@ def advise(text, lang=None, fx=None):
                     "KAST 支持 Solana、Base、Ethereum、Arbitrum 和 Polygon 的 USDC，平台充值费 0%。",
                 )
             )
+        for k in ids:
+            if not k.startswith("jupiter") and k != "kast" and CARDS[k]["deposit"]:
+                lines.append(label(k) + " · " + CARDS[k]["deposit"])
         lines.append(
             tr(
                 "Confirm the asset and network in your app. I need the sender’s actual network fees to rank routes.",
@@ -271,10 +390,18 @@ def advise(text, lang=None, fx=None):
         matched = [
             r
             for r in offers_today()
-            if (not keys or r["card"] in keys) and r["status"] != "expired"
+            if (
+                not keys
+                or r["card"] in keys
+                or (r["card"] == "jupiter" and "jupiter-dcs" in keys)
+            )
+            and r["status"] != "expired"
         ]
         return answer(
-            "\n".join(r["card"].title() + " · " + r["terms"][int(zh)] for r in matched)
+            "\n".join(
+                CARDS[r["card"]]["name"] + " · " + r["value"] + " · " + r["terms"][int(zh)]
+                for r in matched
+            )
             or tr("No verified offer.", "无已核实活动。"),
             keys,
             None,
@@ -288,6 +415,7 @@ def advise(text, lang=None, fx=None):
             c = CARDS[k]
             desc.append(
                 label(k) + " · FX " + fx_description(c, zh) + " · " + c["note"][int(zh)]
+                + ("\n" + ref if (ref := sheet_text(c, cc, zh)) else "")
             )
         return answer(
             "\n".join(
@@ -361,12 +489,22 @@ def advise(text, lang=None, fx=None):
                 )
             if "account" in row["missing"] or "fx" in row["missing"]:
                 return "FX " + fx_description(c, zh)
+            if "conversion" in row["missing"]:
+                return tr("conversion quote needed", "需查扣币报价")
+            if "merchant" in row["missing"]:
+                return tr("merchant-specific pricing", "按商户计费")
+            if "program" in row["missing"] or "membership" in row["missing"]:
+                return tr("check plan pricing", "需核对卡计划")
             if "limit" in row["missing"]:
                 return tr("over spend limit", "超出限额")
             if "stale" in row["missing"] or "age" in row["missing"]:
                 return tr("stale data", "数据已过期")
             return tr("reward eligibility needed", "需确认返现资格")
 
+        if keys:
+            for r in unavailable:
+                if ref := sheet_text(CARDS[r["id"]], cc, zh, D(amt), r["missing"]):
+                    lines.append(label(r["id"]) + " · " + ref)
         lines.append(
             tr("Outside the ranking", "未参与排名")
             + " · "

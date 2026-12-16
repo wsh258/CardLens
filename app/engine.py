@@ -6,6 +6,7 @@ from typing import Annotated, Literal
 from pydantic import BaseModel, ConfigDict, Field, field_validator, model_validator
 from .rates import CCY, convert, latest
 from .catalog import CARDS, OFFERS
+from .sheet import sheet_rates
 
 Money = Annotated[D, Field(ge=0, le=100000000, decimal_places=8, allow_inf_nan=False)]
 Pct = Annotated[D, Field(ge=0, le=100, decimal_places=6, allow_inf_nan=False)]
@@ -31,7 +32,7 @@ class Spend(Strict):
     currency: str = "USD"
     source: str = "USD"
     scene: str = "other"
-    cards: list[str] = Field(default_factory=list, max_length=32)
+    cards: list[str] = Field(default_factory=list, max_length=len(CARDS))
     funding: Literal["balance", "USDC", "USDT", "quoted"] = "balance"
     chain: Literal["Solana", "Ethereum", "Base", "Arbitrum", "Tron", "Polygon"] = (
         "Solana"
@@ -52,6 +53,7 @@ class Spend(Strict):
     new: bool = False
     plasma_activation: Literal["unknown", "balance", "fee"] = "unknown"
     kast_issuance: Literal["unknown", "0", "2"] = "unknown"
+    etherfi_issuance: Literal["unknown", "0", "10"] = "unknown"
     welcome: bool = False
     mcc: str = Field(default="", pattern=r"^([0-9]{4})?$")
 
@@ -79,7 +81,18 @@ class Spend(Strict):
         return self
 
 
-def get_card_rewards(key, scene, amount, prior, tier, *, ai_direct=False, ai_used=Z):
+def get_card_rewards(
+    key,
+    scene,
+    amount,
+    prior,
+    tier,
+    *,
+    ai_direct=False,
+    ai_used=Z,
+    currency="USD",
+    new=False,
+):
     """Reward value at credit. The caller must opt in to merchant eligibility."""
 
     def eligible(cap):
@@ -93,6 +106,21 @@ def get_card_rewards(key, scene, amount, prior, tier, *, ai_direct=False, ai_use
         return eligible(5000) * D(".02")
     if key == "bybit":
         return amount * D(".01")
+    if key == "hyperbeat":
+        return amount * D(".002")
+    if key == "etherfi":
+        # All currencies draw on the same monthly qualifying spend counter.
+        eur = currency in ("EUR", "CHF")
+        first, second = (800, 1500) if eur else (2000, 3000)
+        day = datetime.now(timezone.utc).date()
+        rate = D(".03")
+        if day >= date(2027, 2, 8) and not new:
+            rate = D(".02")  # Existing member, ordinary purchase
+        return (
+            eligible(first) * rate
+            + (eligible(second) - eligible(first)) * D(".01")
+            + (amount - eligible(second)) * D(".001" if eur else ".005")
+        )
     if key == "plasma":
         return eligible(500) * D(".01") + (amount - eligible(500)) * D(".001")
     if key == "solid":
@@ -174,7 +202,11 @@ def calculate_spending_cost(q, card, fx):
 
     if key == "infini-pro" and q.ai_direct:
         missing.append("unsupportedAI")
-    if not card["settlement"] or card["purchase"] is None:
+    if q.new and card["status"] == "paused":
+        missing.append("paused")
+    if card.get("condition"):
+        missing.append(card["condition"])
+    elif not card["settlement"] or card["purchase"] is None:
         missing.append(
             {"wirex": "account", "startale": "ceilings"}.get(key, "schedule")
         )
@@ -190,7 +222,14 @@ def calculate_spending_cost(q, card, fx):
         missing.append("limit")
     if key == "jupiter-dcs" and basis > 50000:
         missing.append("limit")
+    if key == "gate-ai" and (basis > 25000 or basis + q.previous > 1000000):
+        missing.append("limit")
+    if key == "hyperbeat" and basis + q.previous > 100000:
+        missing.append("limit")
     percent = literal(card["fx"]) if cross else Z
+    if key == "etherfi" and q.currency == "EUR":
+        # Once funding priority matters we need an explicit all-in quote.
+        percent = Z if datetime.now(timezone.utc).date() < date(2027, 1, 8) else None
     if cross and q.quote_fx is not None:
         percent = q.quote_fx
         flags.append("override")
@@ -206,6 +245,8 @@ def calculate_spending_cost(q, card, fx):
     purchase = (
         base * D(card["purchase"]) / 100 if card["purchase"] is not None else None
     )
+    if card.get("perPurchaseUSD"):
+        purchase += usd(D(card["perPurchaseUSD"]))
     small = usd(D(".10")) if key == "kast" and cross and basis < 25 else Z
     member = Z
     if key == "kast":
@@ -213,7 +254,11 @@ def calculate_spending_cost(q, card, fx):
         if q.tier != "standard":
             flags.append("allocated")
     elif card["annual"] is None and card["monthly"] is None:
-        member = None if key in ("wirex", "startale") else unknown("membership")
+        member = (
+            None
+            if key in ("wirex", "startale") or card.get("condition")
+            else unknown("membership")
+        )
     # Yearly and monthly prices are alternative schedules for the modeled editions.
     elif card["annual"] or card["monthly"]:
         monthly = (
@@ -224,13 +269,17 @@ def calculate_spending_cost(q, card, fx):
         member = usd(monthly * min(D(1), basis / q.monthly))
     opening = Z
     credit = Z
-    if q.new:
+    if q.new and card["status"] == "paused":
+        opening = None
+    elif q.new:
         activation = card.get("activation", card["virtual"])
         if key == "plasma":
             activation = {"balance": "0", "fee": "10"}.get(q.plasma_activation)
         if key == "kast" and q.tier == "standard" and q.kast_issuance != "unknown":
             activation = q.kast_issuance
-        if activation is None:
+        if key == "etherfi" and q.etherfi_issuance != "unknown":
+            activation = q.etherfi_issuance
+        if activation is None or not card["settlement"]:
             opening = unknown("opening")
         else:
             opening = convert(D(activation), card["settlement"], q.source, fx)
@@ -263,6 +312,8 @@ def calculate_spending_cost(q, card, fx):
                 q.tier,
                 ai_direct=q.ai_direct,
                 ai_used=q.ai_used,
+                currency=q.currency,
+                new=q.new,
             )
             if earned is None:
                 if "unsupportedAI" in missing:
@@ -283,6 +334,8 @@ def calculate_spending_cost(q, card, fx):
                         "jupiter-dcs",
                         "bybit",
                         "plasma",
+                        "etherfi",
+                        "hyperbeat",
                     )
                     and earned
                 ):
@@ -332,6 +385,7 @@ def calculate_spending_cost(q, card, fx):
         loss=fmt(net - base, 8) if net is not None else None,
         pct=fmt((net - base) * 100 / base) if net is not None else None,
         fxBand=band,
+        sheetRates=sheet_rates(card, q.currency, q.amount, missing),
         rank=None,
         _order=net,
     )

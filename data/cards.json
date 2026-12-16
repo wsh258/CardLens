@@ -5,7 +5,7 @@
     "edition": "Rain",
     "status": "documented",
     "apply": null,
-    "checked": "2026-12-14",
+    "checked": "2026-12-15",
     "type": "official",
     "confidence": "schedule",
     "sources": [
@@ -39,7 +39,8 @@
     "eligibility": "Settled purchases · USDC / 已结算合格消费",
     "exclusions": "ATM, P2P, QR, finance, government, gambling, refunds & fees / 取现、转账、扫码、金融、政府、博彩、退款和费用等",
     "conversion": "USDC, USDT · 1:1",
-    "withdrawal": "ATM $1 + 0.65% · non-USD extra $0.30 + 1%"
+    "withdrawal": "ATM $1 + 0.65% · non-USD extra $0.30 + 1%",
+    "referral": "$20 · $1,000 settled within 30 days of KYC / 受邀核验后 30 天内结算满 $1,000"
   },
   {
     "id": "jupiter-dcs",
@@ -47,7 +48,7 @@
     "edition": "DCS",
     "status": "documented",
     "apply": null,
-    "checked": "2026-12-14",
+    "checked": "2026-12-15",
     "type": "official",
     "confidence": "schedule",
     "sources": [
@@ -81,7 +82,8 @@
     "eligibility": "Settled purchases · USDC / 已结算合格消费",
     "exclusions": "ATM, P2P, QR, finance, government, gambling, refunds & fees / 取现、转账、扫码、金融、政府、博彩、退款和费用等",
     "conversion": "USDC · 1:1 / USDT · variable 浮动",
-    "withdrawal": "ATM unavailable · 不支持取现"
+    "withdrawal": "ATM unavailable · 不支持取现",
+    "referral": "$20 · $1,000 settled within 30 days of KYC / 受邀核验后 30 天内结算满 $1,000"
   },
   {
     "id": "krak",
@@ -185,7 +187,7 @@
     "edition": "New card",
     "status": "documented",
     "apply": null,
-    "checked": "2026-12-14",
+    "checked": "2026-12-15",
     "type": "official",
     "confidence": "schedule",
     "sources": [
@@ -193,7 +195,8 @@
       "https://help.cashi.com/en/articles/15653216-how-3-2-1-cashi-cashback-works",
       "https://help.cashi.com/en/articles/17578851-how-the-5-card-activation-fee-works",
       "https://cashi.com/terms",
-      "https://help.cashi.com/en/articles/14524267-what-is-cashi"
+      "https://help.cashi.com/en/articles/14524267-what-is-cashi",
+      "https://help.cashi.com/en/articles/15641715-how-the-cashi-referral-program-works"
     ],
     "note": [
       "Selected monthly subscriptions earn 3% once per service per month, including ChatGPT and Claude billed directly on the new card. Online purchases and travel have separate merchant rules.",
@@ -212,7 +215,7 @@
     "eligibility": "3% selected subscriptions · 2% online · 1% travel / 指定订阅、网购、旅行",
     "exclusions": "Apple App Store subscriptions · 苹果商店订阅",
     "welcome": "$5 spending credit · 消费抵扣",
-    "referral": "$5 credit · $50 spend",
+    "referral": "$5 · $50 eligible spend / 受邀合格消费满 $50",
     "limit": "≤ $20,000/month"
   },
   {
@@ -523,7 +526,7 @@
     "edition": "Standard",
     "status": "documented",
     "apply": null,
-    "checked": "2026-12-14",
+    "checked": "2026-12-15",
     "type": "official",
     "confidence": "schedule",
     "sources": [
@@ -534,8 +537,8 @@
       "https://www.plasma.org/standard"
     ],
     "note": [
-      "Standard charges 2% for non-USD purchases, including Visa’s 1%. USD payments are free. The $10 needed to activate normally remains spendable. In some regions it is a fee. XPL rewards are valued at settlement.",
-      "Standard 美元消费免费，非美元合计收 2%，已含 Visa 的 1%。激活需要 10 美元余额，多数地区可继续消费，部分地区会扣作费用。XPL 返现按结算时估值。"
+      "Standard charges 2% for non-USD purchases, including Visa’s 1%. USD payments are free. The $10 needed to activate normally remains spendable. In some regions it is a fee. XPL rewards are valued at settlement. Standard pays 1% on the first $500 each month. Only grandfathered Lite members keep 2%.",
+      "Standard 美元消费免费，非美元合计收 2%，已含 Visa 的 1%。激活需要 10 美元余额，多数地区可继续消费，部分地区会扣作费用。XPL 返现按结算时估值。 每月前 $500 的 2% 仅适用于保留 Lite 权益的老会员，Standard 是 1%。"
     ],
     "issuer": "Rain",
     "network": "Visa Signature",
@@ -553,5 +556,474 @@
     "monthly": "0",
     "cap": "1% × $500/month, then 0.1% · 每月前 500 美元返 1%，超出部分返 0.1%",
     "withdrawal": "ATM 2% + $2 · non-USD +2%"
+  },
+  {
+    "id": "etherfi",
+    "name": "ether.fi Cash",
+    "edition": "Core · Direct Pay",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://help.ether.fi/en/articles/304414-what-s-the-foreign-exchange-fx-rate-used-on-cash-transactions",
+      "https://help.ether.fi/en/articles/262374-how-does-cashback-work",
+      "https://help.ether.fi/en/articles/604957-eur-purchases-0-fx-rate",
+      "https://help.ether.fi/en/articles/833743-why-is-there-a-10-fee-for-my-virtual-cash-card",
+      "https://help.ether.fi/en/articles/303625-how-do-membership-levels-work"
+    ],
+    "note": [
+      "Core adds 0.5% to the FX base outside USD/EUR. EUR has no markup through 7 Jan 2027. After that, use EURC or Liquid EUR to qualify. ETHFI locks for 7 days. Rates change on 8 Jan for new members and 8 Feb for existing members.",
+      "Core 在美元、欧元以外的交易上加收 0.5%。欧元截至 2027 年 1 月 7 日免加价，此后需用 EURC 或 Liquid EUR。ETHFI 锁定 7 天。新会员自 1 月 8 日、存量会员自 2 月 8 日调整返现。"
+    ],
+    "settlement": "USD",
+    "annual": "0",
+    "purchase": "0",
+    "network": "Visa",
+    "fx": "0.5",
+    "reward": "3",
+    "virtualRange": "$0 / $10",
+    "cap": "3% → 1% → 0.5% · $2k / $3k per month · EUR 3% → 1% → 0.1% · $800 / $1,500",
+    "eligibility": "ETHFI · 7 days / 天",
+    "welcome": "Core · first virtual card $0 or $10 by region / 首卡按地区收费",
+    "lock": "Core"
+  },
+  {
+    "id": "elios",
+    "name": "Elios",
+    "edition": "Visa · HyperEVM",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://help.eliospay.com/transactions--earn/p5yj9BbJajpX8Fh2oikZQ6/fees-fx--network-costs/4YEXKu63nGi4eoUgFmw3q2",
+      "https://www.eliospay.com/",
+      "https://help.eliospay.com/rewards/9H51QkXqLmaWfqGXKfkh1n/cashback/pFtoNjfLPwvdStbnxNuctz",
+      "https://help.eliospay.com/elios-card/vsKmB8nDDpNSB7p5x2AZQi/card-basics--activation/bUDm4cCKpAymBm5o17h1XV"
+    ],
+    "note": [
+      "Visa can charge up to 1% outside USD. Elios adds no markup. Its advertised 3% on the first $1,000 then 1% is promotional. Check your beta offer.",
+      "非美元消费由 Visa 收取最高 1%，Elios 不再加价。官网宣传前 $1,000 返 3%、其后 1%，内测活动资格和有效期需在应用内确认。"
+    ],
+    "settlement": "USD",
+    "network": "Visa",
+    "fxRange": [
+      "0",
+      "1"
+    ],
+    "chains": "Hyperliquid · Ethereum · Base · Arbitrum · Optimism · Polygon · Solana",
+    "assets": "USDC",
+    "deposit": "0% + gas",
+    "welcome": "3% × $1,000 · beta / 内测活动",
+    "condition": "program"
+  },
+  {
+    "id": "lava",
+    "name": "Lava Card",
+    "edition": "Visa Infinite · USD",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://lava.mobi/faq/does-lava-card-charge-an-fx-fee",
+      "https://apps.apple.com/us/app/lava-bitcoin-finance/id1661751123"
+    ],
+    "note": [
+      "Lava publishes no annual fee, FX fee or added FX spread. Rewards are paid in BTC. The advertised merchant maximum does not establish a universal reward rate.",
+      "Lava 公布年费、换汇附加费及额外汇差均为 0。奖励以 BTC 发放，特约商户最高比例不能当作通用返现。"
+    ],
+    "settlement": "USD",
+    "annual": "0",
+    "purchase": "0",
+    "network": "Visa Infinite",
+    "assets": "USD · stablecoins / 稳定币",
+    "fx": "0",
+    "eligibility": "BTC · selected merchants up to 5% / 指定商户最高 5%"
+  },
+  {
+    "id": "bybit-intl",
+    "name": "Bybit International",
+    "edition": "Australia · USD",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://www.bybit.com/en/help-center/article/Fees-and-Spending-Limits-Bybit-Card",
+      "https://www.bybit.com/en/help-center/article/FAQ-Bybit-Card-General-Inquiries"
+    ],
+    "note": [
+      "Australian Mastercard with a USD balance. Non-USD purchases add 2%. Converting crypto adds 0.9% over the sell quote. Other markets have separate schedules.",
+      "国际版以澳洲 Mastercard 的美元余额为例，非美元交易另收 2%。直接扣币在卖出报价上另加 0.9%。哈萨克斯坦等地区有独立费率。"
+    ],
+    "settlement": "USD",
+    "annual": "0",
+    "purchase": "0",
+    "region": "Australia · 澳大利亚",
+    "network": "Mastercard",
+    "fx": "2",
+    "virtual": "0",
+    "physical": "29.99",
+    "assets": "USD + crypto",
+    "conversion": "0.9% · crypto / 扣币",
+    "withdrawal": "2% after $100/month · 每月超 $100 部分"
+  },
+  {
+    "id": "bitget-wallet",
+    "name": "Bitget Wallet",
+    "edition": "APAC · Visa · 蓝卡",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://web3.bitget.com/helpCenter/431"
+    ],
+    "note": [
+      "Every purchase converts crypto at 0.05–0.2%, including USD purchases. Non-USD adds 1.7%. The conversion quote varies by transaction.",
+      "亚太 Visa 每笔消费都涉及 0.05% 至 0.2% 的币转法币费用，非美元另加 1.7%。按实际兑换报价结算。"
+    ],
+    "settlement": "USD",
+    "region": "APAC · 亚太",
+    "network": "Visa",
+    "conversion": "0.05–0.2%",
+    "annual": "0",
+    "monthly": "0",
+    "fx": "1.7",
+    "deposit": "0% + gas",
+    "condition": "conversion"
+  },
+  {
+    "id": "gate-ai",
+    "name": "Gate AI Card",
+    "edition": "AI Elite · USD",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-16",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://www.gate.com/help/gatecard/gc7/100745/gate-card-fees-limits-essential-ai-elite",
+      "https://www.gate.com/zh/announcements/article/102688",
+      "https://www.gate.com/card"
+    ],
+    "note": [
+      "AI Card has a 1.5% non-USD fee. The initial 10 USDT is a balance, with no top-up fee. Further loads cost 0.9%. The 1.7% Blue Card schedule is separate. At T1 or higher, the first eligible direct AI subscription each month earns a 50% voucher, capped at 10 USDT. Third-party billing is excluded.",
+      "AI 版非美元消费收 1.5%。首充 10 USDT 留作余额，首充免手续费，续充收 0.9%。蓝卡适用另一档 1.7%。T1 及以上每月首笔符合条件的 AI 直付订阅返 50% 现金券，上限 10 USDT，第三方代扣不参与。"
+    ],
+    "settlement": "USD",
+    "monthly": "0",
+    "purchase": "0",
+    "fx": "1.5",
+    "virtual": "0",
+    "assets": "USDT",
+    "deposit": "0.9% · first 10 USDT free / 首充免手续费",
+    "refund": "2%",
+    "reversal": "$1",
+    "limit": "$25,000 / transaction · 单笔",
+    "welcome": "Free issuance for a limited time / 限时免开卡费",
+    "eligibility": "T1+ · first eligible direct AI subscription / 每月首笔合格直付 AI 订阅",
+    "cap": "50% · 10 USDT / month · 现金券"
+  },
+  {
+    "id": "kem",
+    "name": "Kem",
+    "edition": "Interlace · Non-US",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://kemapp.io/ar/policies/interlace-spend-card-terms/Interlace-Spend-Card-Terms",
+      "https://kemapp.io/en/frequently-asked-questions/cards",
+      "https://kemapp.io/en"
+    ],
+    "note": [
+      "Interlace lists separate ceilings up to 3% each for FX and cross-border fees. Merchant location and the applicable card terms determine which charges apply.",
+      "Interlace 列出的换汇费和跨境费上限各为 3%。需结合商户所在地和实际费表，不能将两项上限直接相加当作实收。"
+    ],
+    "settlement": "USD",
+    "fxRange": [
+      "0",
+      "3"
+    ],
+    "foreign": "≤ 3%",
+    "condition": "merchant",
+    "network": "Visa"
+  },
+  {
+    "id": "musewallet",
+    "name": "MuseWallet",
+    "edition": "Muse Wallet · Virtual",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://musewallet.io/Terms_of_Service_EN.html",
+      "https://musewallet.io/"
+    ],
+    "note": [
+      "The wallet has several card programs. Check the program, top-up price and conversion quote in the app before comparing.",
+      "钱包内含多种卡计划。按实际开卡页的通道、充值价和结算报价核算，通用服务协议没有给出统一消费费率。"
+    ],
+    "condition": "program"
+  },
+  {
+    "id": "payfun-glow",
+    "name": "PayFun",
+    "edition": "Glow · 流光",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://invite.payfun.com/zh/genesis-card",
+      "https://www.payfun.com/helpcenter"
+    ],
+    "note": [
+      "The limited Glow launch offer advertises a $5 card and a fee-free spending allowance. Check stock and the allowance in the app.",
+      "流光卡活动页的 $5 是卡片标价。免费名额和消费免手续费各有上限，请先核对活动库存。"
+    ],
+    "network": "Visa",
+    "condition": "program",
+    "welcome": "Launch quota · 限量领取"
+  },
+  {
+    "id": "payfun-obsidian",
+    "name": "PayFun",
+    "edition": "Obsidian · 黑曜",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://invite.payfun.com/zh/genesis-card",
+      "https://www.payfun.com/helpcenter"
+    ],
+    "note": [
+      "Obsidian is an invitation campaign with limited allocations. The advertised $500 is the card’s listed price. Fee waivers have quotas.",
+      "黑曜卡须满足邀请活动条件，名额有限。活动页的 $500 是卡片标价，免手续费另设额度。"
+    ],
+    "network": "Visa",
+    "condition": "program",
+    "welcome": "Invitation quota · 邀请名额"
+  },
+  {
+    "id": "roogoo",
+    "name": "Roogoo",
+    "edition": "Enjoy · 乐享 Visa",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://help.roogoo.com/zh-CN/articles/14086084-%E4%B9%90%E4%BA%AB%E5%8D%A1-enjoy-card-%E4%BB%8B%E7%BB%8D-%E8%B4%B9%E7%94%A8%E5%92%8C%E8%A7%84%E5%88%99"
+    ],
+    "note": [
+      "Standard Enjoy charges 1% plus 1.6% outside the USD zone. The calculation assumes a USD-zone merchant for USD and a non-USD zone otherwise. The lifetime fee waiver and Enjoy II use different terms.",
+      "乐享卡普通版每笔收 1%，非美元区另收 1.6%。估算按美元交易对应美元区、其他币种对应非美元区。终身免手续费权益及乐享 II 有独立规则。"
+    ],
+    "settlement": "USD",
+    "annual": "0",
+    "purchase": "1",
+    "network": "Visa",
+    "issuer": "US program · 美国发卡计划",
+    "virtual": "0",
+    "monthly": "0",
+    "fx": "1.6",
+    "refund": "2.5%",
+    "deposit": "0%",
+    "google": true,
+    "welcome": "First card $0, standard $4.99 / 首卡可免费，通常 $4.99"
+  },
+  {
+    "id": "biyapay",
+    "name": "BiyaPay",
+    "edition": "EasyCard · 速捷",
+    "status": "paused",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://www.biyapay.com/zh-hk/help/409-biya-easycard/1830-what-are-the-fees-for-biyapay-speed-card",
+      "https://www.biyapay.com/zh/announcement/3-biyapay-updates/1795498540000-notice-of-suspension-of-biyapay-easycard-applicati"
+    ],
+    "note": [
+      "New applications are paused. Existing cards cost $0.50 per purchase, with a 1.8% top-up fee and 2% refund fee. A $5 purchase costs $5.50 from an existing USD balance.",
+      "已暂停新申请。存量卡每笔固定收 $0.50，充值费 1.8%，退款费 2%。用现有美元余额消费 $5，合计扣 $5.50。"
+    ],
+    "settlement": "USD",
+    "annual": "0",
+    "purchase": "0",
+    "virtual": "2",
+    "perPurchaseUSD": "0.5",
+    "deposit": "1.8%",
+    "refund": "2%"
+  },
+  {
+    "id": "redotpay",
+    "name": "RedotPay",
+    "edition": "Singapore · Virtual USD",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://helpcenter.redotpay.com/en/articles/10721182-how-do-i-get-a-virtual-card",
+      "https://helpcenter.redotpay.com/en/articles/10339297-how-do-i-use-my-5-usds-sign-up-reward",
+      "https://helpcenter.redotpay.com/en/articles/10339275-which-purchases-have-a-transaction-fee",
+      "https://www.redotpay.com/terms/SG-cards"
+    ],
+    "note": [
+      "The $10 virtual issuance fee must be funded separately. The 5 USDs sign-up credit lasts 30 days and can only be spent. Some merchants add 1.5% with a $0.50 minimum after three monthly waivers.",
+      "虚拟卡开卡费 $10 需另付。新人 5 USDs 仅限消费，到账后 30 天有效，不可抵扣开卡费。特定商户每卡每月前 3 笔减免，此后收 1.5%，最低 $0.50。"
+    ],
+    "settlement": "USD",
+    "virtual": "10",
+    "condition": "merchant",
+    "small": "1.5% · min $0.50 / 特定商户最低 $0.50",
+    "welcome": "5 USDs · 30 days / 天",
+    "network": "Visa",
+    "region": "Singapore program · 新加坡发卡计划"
+  },
+  {
+    "id": "coca",
+    "name": "COCA",
+    "edition": "Visa · Basic",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://www.coca.xyz/card-cashback",
+      "https://www.coca.xyz/terms",
+      "https://www.coca.xyz/"
+    ],
+    "note": [
+      "Basic starts without holding COCA tokens. Reward caps and subscription rebates depend on tier and merchant. Check your debit currency and FX quote in the app.",
+      "Basic 无需持有 COCA 代币。返现上限和订阅优惠受等级及商户限制，需先确认扣款币种和换汇报价。"
+    ],
+    "network": "Visa",
+    "lock": "Basic · 0 COCA",
+    "condition": "program",
+    "assets": "Crypto / fiat · 数字资产 / 法币"
+  },
+  {
+    "id": "gate-visa",
+    "name": "Gate Visa",
+    "edition": "EEA · Crypto Card",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://www.gate.com/en-eu/card",
+      "https://www.gate.com/announcements/article/40906/apply-for-the-gate-crypto-card-eea-convert-crypto-to-fiat-and-use-it-anywhere-visa-is-accepted"
+    ],
+    "note": [
+      "EEA Visa debit converts assets to fiat for purchases. Verify the local conversion and merchant rates. The USD AI Card top-up schedule is a separate product.",
+      "欧洲经济区 Visa 借记卡消费时可兑换加密资产。换汇与扣币按欧区实际报价，美元 AI 卡的充值费不套用到此版本。"
+    ],
+    "network": "Visa",
+    "region": "EEA · 欧洲经济区",
+    "google": true,
+    "condition": "conversion"
+  },
+  {
+    "id": "bitget-visa",
+    "name": "Bitget Visa",
+    "edition": "Exchange · USDT",
+    "status": "paused",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "schedule",
+    "sources": [
+      "https://www.bitget.com/support/articles/12560603803519",
+      "https://www.bitget.com/support/articles/12560603803533"
+    ],
+    "note": [
+      "The exchange card stopped accepting new applications on 1 Aug 2026. Active holders pay 0.9% per purchase plus 1% on non-USD. After 12 months of inactivity a $1 monthly charge can apply.",
+      "交易所旧卡自 2026 年 8 月 1 日起停止新申请。存量活跃卡每笔收 0.9%，非美元另加 1%。连续 12 个月不活动可能每月扣 $1。"
+    ],
+    "network": "Visa",
+    "assets": "USDT",
+    "annual": "0",
+    "virtual": "0",
+    "physical": "0",
+    "settlement": "USD",
+    "purchase": "0.9",
+    "fx": "1",
+    "withdrawal": "$0.65 + 2%"
+  },
+  {
+    "id": "dtcpay",
+    "name": "dtcpay",
+    "edition": "Visa Platinum · SG",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://dtcpay.com/personal/dtcpay-card",
+      "https://dtcpay.com/help-centre"
+    ],
+    "note": [
+      "Singapore card. Confirm the wallet currency, FX price and applicable fee schedule in the account before estimating the cost.",
+      "新加坡版。请在钱包中核对适用费表、扣款币种及换汇价格，表内综合汇损只作历史参考。"
+    ],
+    "network": "Visa Platinum",
+    "region": "Singapore · 新加坡",
+    "condition": "program"
+  },
+  {
+    "id": "hyperbeat",
+    "name": "Hyperbeat Pay",
+    "edition": "Base · Visa",
+    "status": "documented",
+    "apply": null,
+    "checked": "2026-12-15",
+    "type": "official",
+    "confidence": "partial",
+    "sources": [
+      "https://hyperbeat.org/fees",
+      "https://help.hyperbeat.org/en/articles/12674592-what-are-the-rates-and-fees-for-consumer-hyperbeat-pay-cards",
+      "https://hyperbeat.org/card-terms"
+    ],
+    "note": [
+      "Current pricing lists 0.4–1% FX over Visa. The 3% contractual ceiling is not a standard charge. The first virtual card is free, extra cards cost $5. Uncapped base cashback is paid in HYPE.",
+      "按当前费表，Visa 汇率上另收 0.4% 至 1%，合同中的 3% 是上限。首张虚拟卡免费，增发每张 $5。基础返现为 HYPE，无上限。"
+    ],
+    "network": "Visa",
+    "virtual": "0",
+    "purchase": "0",
+    "settlement": "USD",
+    "fxRange": [
+      "0.4",
+      "1"
+    ],
+    "reward": "0.2",
+    "eligibility": "HYPE · base / 基础档",
+    "cap": "Uncapped / 无上限",
+    "limit": "$100,000 / month default · 默认月限额",
+    "withdrawal": "$1 + 0.65%"
   }
 ]

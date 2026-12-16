@@ -1,0 +1,1115 @@
+[
+  {
+    "row": 1,
+    "editions": [
+      "ethena"
+    ],
+    "alias": "Ethena",
+    "group": "I",
+    "level": "Lv.3",
+    "network": "Visa",
+    "channel": [
+      "Rain / Third National",
+      "Rain / Third National"
+    ],
+    "origin": [
+      "US · multiple markets",
+      "美国·多国"
+    ],
+    "type": "Debit",
+    "entry": [
+      "4% on first $2,500/mo · AVAX",
+      "前 $2,500/月 4% (AVAX)"
+    ],
+    "usd": [
+      "0%",
+      "+4.0%"
+    ],
+    "cnyJpy": [
+      "~1.0%",
+      "+3.0%"
+    ],
+    "eurGbp": [
+      "~1.0%",
+      "+3.0%"
+    ]
+  },
+  {
+    "row": 2,
+    "editions": [
+      "etherfi"
+    ],
+    "alias": "ether.fi",
+    "group": "I",
+    "level": "Lv.3",
+    "network": "Visa",
+    "channel": [
+      "454924 · Rain",
+      "454924 (Rain)"
+    ],
+    "origin": [
+      "Puerto Rico · US",
+      "波多黎各·美国"
+    ],
+    "type": "Credit",
+    "entry": [
+      "3% on first $2,000/mo · ETHFI, 7-day lock",
+      "前 $2,000/月 3% (ETHFI，锁 7 天)"
+    ],
+    "usd": [
+      "0%",
+      "+3.0%"
+    ],
+    "cnyJpy": [
+      "~1.5%",
+      "+1.5%"
+    ],
+    "eurGbp": [
+      "~1.3%",
+      "+1.7%"
+    ]
+  },
+  {
+    "row": 3,
+    "editions": [
+      "solid"
+    ],
+    "alias": "Solid",
+    "group": "I",
+    "level": "Lv.3",
+    "network": "Visa 白金",
+    "channel": [
+      "442601 · Wirex",
+      "442601 (Wirex)"
+    ],
+    "origin": [
+      "UK",
+      "英国"
+    ],
+    "type": "Debit",
+    "entry": [
+      "3% FUSE or 2.7% stablecoins on first $500/mo",
+      "前 $500/月 3% (FUSE) 或 2.7% (U)"
+    ],
+    "usd": [
+      "0%",
+      "+2.7%~+3.0%"
+    ],
+    "cnyJpy": [
+      "~1.6%",
+      "+1.1%~+1.4%"
+    ],
+    "eurGbp": [
+      "~1.5%",
+      "+1.2%~+1.5%"
+    ],
+    "invite": [
+      "Check the invitation for a $10 credit after $150 across three merchants within 30 days, at least $10 per merchant.",
+      "受邀后 30 天内在 3 家商户各消费至少 $10，合计 $150，可能获得 $10 消费金。"
+    ]
+  },
+  {
+    "row": 4,
+    "editions": [
+      "elios"
+    ],
+    "alias": "Elios",
+    "group": "II",
+    "level": "Lv.1",
+    "network": "Visa",
+    "channel": [
+      "4549… · Rain",
+      "4549段 (Rain)"
+    ],
+    "origin": [
+      "US · Puerto Rico",
+      "美国·波多黎各"
+    ],
+    "type": "Debit",
+    "entry": [
+      "Campaign 3% on first $1k · standard 0–1% USDC",
+      "活动前 $1k 3% / 常规 0%~1% (USDC)"
+    ],
+    "usd": [
+      "0%",
+      "0%~+3.0%"
+    ],
+    "cnyJpy": [
+      "~1.0%",
+      "-1.0%~+2.0%"
+    ],
+    "eurGbp": [
+      "~1.0%",
+      "-1.0%~+2.0%"
+    ]
+  },
+  {
+    "row": 5,
+    "editions": [
+      "lava"
+    ],
+    "alias": "Lava",
+    "group": "III",
+    "level": "Lv.1",
+    "network": "Visa Infinite",
+    "channel": [
+      "US banking partner",
+      "美国合作银行通道"
+    ],
+    "origin": [
+      "US",
+      "美国"
+    ],
+    "type": "Credit",
+    "entry": [
+      "1% international or 3% US · BTC",
+      "国际 1% / 美区 3% (BTC)"
+    ],
+    "usd": [
+      "0%",
+      "+1.0%~+3.0%"
+    ],
+    "cnyJpy": [
+      "~0% (Visa)",
+      "+0.8%~+1.0%"
+    ],
+    "eurGbp": [
+      "~0%",
+      "+0.8%~+1.0%"
+    ]
+  },
+  {
+    "row": 6,
+    "editions": [
+      "bybit-intl"
+    ],
+    "alias": "Bybit 国际",
+    "group": "III",
+    "level": "Lv.1",
+    "network": "Mastercard / Visa",
+    "channel": [
+      "537… / 52…",
+      "537 / 52段"
+    ],
+    "origin": [
+      "Kazakhstan · Australia",
+      "哈萨克·澳洲等"
+    ],
+    "type": "Debit",
+    "entry": [
+      "From 2% · points / VIP",
+      "2% 起 (积分/VIP)"
+    ],
+    "usd": [
+      "~0.9%(币转)",
+      "+1.1%"
+    ],
+    "cnyJpy": [
+      "~1.5%~2.0%",
+      "0%~+0.5%"
+    ],
+    "eurGbp": [
+      "~1.4%~1.9%",
+      "+0.1%~+0.6%"
+    ],
+    "invite": [
+      "Look for an opt-in campaign before the first purchase. The sheet reports 1 USDT back on 1 USDT within 15 days, with up to 26 USDT across tiers.",
+      "先查看报名入口及适用地区。表内记录为 15 天内首刷 1 USDT 返 1 USDT，阶梯合计最高 26 USDT。"
+    ]
+  },
+  {
+    "row": 7,
+    "editions": [
+      "bitget-wallet"
+    ],
+    "alias": "Bitget 蓝卡",
+    "group": "III",
+    "level": "Lv.1",
+    "network": "Mastercard / Visa",
+    "channel": [
+      "Monavate / DCS / Fiat24",
+      "Monavate / DCS / Fiat24"
+    ],
+    "origin": [
+      "UK · Switzerland · Singapore",
+      "英国·瑞士·新加坡"
+    ],
+    "type": "Prepaid/Debit",
+    "entry": [
+      "Up to 2% in campaigns",
+      "最高 2% (活动/消费返)"
+    ],
+    "usd": [
+      "~0.5%",
+      "+1.5%"
+    ],
+    "cnyJpy": [
+      "~1.8%~2.5%",
+      "-0.5%~+0.2%"
+    ],
+    "eurGbp": [
+      "~1.5%~2.0%",
+      "0%~+0.5%"
+    ]
+  },
+  {
+    "row": 8,
+    "editions": [
+      "krak",
+      "krak-uk"
+    ],
+    "alias": "Krak",
+    "group": "III",
+    "level": "Lv.1*",
+    "network": "Mastercard / Visa",
+    "channel": [
+      "EEA/UK Mastercard · US Lead Bank",
+      "欧/英MC / Lead Bank"
+    ],
+    "origin": [
+      "UK · Ireland · US",
+      "英国·爱尔兰·美国"
+    ],
+    "type": "Debit",
+    "entry": [
+      "Free 0% · Lite 1% with $1k balance",
+      "免费 0% / Lite(存$1k) 1%"
+    ],
+    "usd": [
+      "法币 0%",
+      "0% (Lite +1.0%)"
+    ],
+    "cnyJpy": [
+      "欧/英MC ~0.3%",
+      "-0.3% (Lite +0.7%)"
+    ],
+    "eurGbp": [
+      "原生 0%",
+      "0% (Lite +1.0%)"
+    ]
+  },
+  {
+    "row": 9,
+    "editions": [
+      "krak",
+      "krak-uk"
+    ],
+    "alias": "Kraken",
+    "group": "III",
+    "level": "Lv.1*",
+    "network": "Mastercard / Visa",
+    "channel": [
+      "EEA/UK Mastercard · US Lead Bank",
+      "欧/英MC / Lead Bank"
+    ],
+    "origin": [
+      "UK · Ireland · US",
+      "英国·爱尔兰·美国"
+    ],
+    "type": "Debit",
+    "entry": [
+      "0%",
+      "0%"
+    ],
+    "usd": [
+      "法币 0%",
+      "0%"
+    ],
+    "cnyJpy": [
+      "欧/英MC ~0.3%",
+      "-0.3%"
+    ],
+    "eurGbp": [
+      "原生 0%",
+      "0%"
+    ]
+  },
+  {
+    "row": 10,
+    "editions": [
+      "gate-ai"
+    ],
+    "alias": "Gate AI Elite",
+    "group": "III",
+    "level": "Lv.1",
+    "network": "Mastercard / Visa",
+    "channel": [
+      "Virtual card partner",
+      "合作虚拟卡段"
+    ],
+    "origin": [
+      "US · Hong Kong",
+      "美国·香港"
+    ],
+    "type": "Prepaid",
+    "entry": [
+      "1% points",
+      "1% (积分)"
+    ],
+    "usd": [
+      "0.9%充值",
+      "+0.1%"
+    ],
+    "cnyJpy": [
+      "~2.4%(充值+FX)",
+      "-1.4%"
+    ],
+    "eurGbp": [
+      "~2.4%",
+      "-1.4%"
+    ]
+  },
+  {
+    "row": 11,
+    "editions": [
+      "kem"
+    ],
+    "alias": "Kem",
+    "group": "III",
+    "level": "Lv.1",
+    "network": "Visa",
+    "channel": [
+      "Middle East banking partner",
+      "中东合作发卡行"
+    ],
+    "origin": [
+      "UAE",
+      "阿联酋 (UAE)"
+    ],
+    "type": "Prepaid",
+    "entry": [
+      "1.5% example · 0–2% standard",
+      "图注 1.5% (常规 0%~2%)"
+    ],
+    "usd": [
+      "1.0%交易费",
+      "+0.5%"
+    ],
+    "cnyJpy": [
+      "~4%~6%",
+      "-2.5%~-4.5%"
+    ],
+    "eurGbp": [
+      "~4%~6%",
+      "-2.5%~-4.5%"
+    ]
+  },
+  {
+    "row": 12,
+    "editions": [
+      "musewallet"
+    ],
+    "alias": "MuseWallet",
+    "group": "III",
+    "level": "Lv.1",
+    "network": "Visa / Mastercard",
+    "channel": [
+      "MusePay partner",
+      "MusePay合作通道"
+    ],
+    "origin": [
+      "Hong Kong · US",
+      "香港·美国"
+    ],
+    "type": "Prepaid",
+    "entry": [
+      "0%",
+      "0%"
+    ],
+    "usd": [
+      "~1.0%",
+      "-1.0%"
+    ],
+    "cnyJpy": [
+      "~1.8%~2.2%",
+      "-2.0%"
+    ],
+    "eurGbp": [
+      "~1.6%~2.0%",
+      "-1.8%"
+    ]
+  },
+  {
+    "row": 13,
+    "editions": [
+      "payfun-glow"
+    ],
+    "alias": "PayFun 流光",
+    "group": "III",
+    "level": "Lv.1",
+    "network": "Visa / Mastercard",
+    "channel": [
+      "Overseas virtual issuer",
+      "海外合作虚拟卡段"
+    ],
+    "origin": [
+      "Hong Kong · US",
+      "香港·美国"
+    ],
+    "type": "Prepaid",
+    "entry": [
+      "0%",
+      "0%"
+    ],
+    "usd": [
+      "~0.5%~1.0%",
+      "-0.8%"
+    ],
+    "cnyJpy": [
+      "~1.5%~2.0%",
+      "-1.8%"
+    ],
+    "eurGbp": [
+      "~1.5%~2.0%",
+      "-1.8%"
+    ]
+  },
+  {
+    "row": 14,
+    "editions": [
+      "payfun-obsidian"
+    ],
+    "alias": "PayFun 黑曜",
+    "group": "III",
+    "level": "Lv.1",
+    "network": "Visa",
+    "channel": [
+      "Overseas virtual issuer",
+      "海外合作虚拟卡段"
+    ],
+    "origin": [
+      "Hong Kong · US",
+      "香港·美国"
+    ],
+    "type": "Prepaid",
+    "entry": [
+      "0%",
+      "0%"
+    ],
+    "usd": [
+      "~0.5%~1.0%",
+      "-0.8%"
+    ],
+    "cnyJpy": [
+      "~1.5%~2.0%",
+      "-1.8%"
+    ],
+    "eurGbp": [
+      "~1.5%~2.0%",
+      "-1.8%"
+    ]
+  },
+  {
+    "row": 15,
+    "editions": [
+      "roogoo"
+    ],
+    "alias": "Roogoo 乐享",
+    "group": "III",
+    "level": "Lv.1",
+    "network": "Visa / Mastercard",
+    "channel": [
+      "US banking partner",
+      "美国合作发卡行"
+    ],
+    "origin": [
+      "US",
+      "美国"
+    ],
+    "type": "Prepaid",
+    "entry": [
+      "0%",
+      "0%"
+    ],
+    "usd": [
+      "~0.5%~1.0%",
+      "-0.8%"
+    ],
+    "cnyJpy": [
+      "~1.5%~2.0%",
+      "-1.8%"
+    ],
+    "eurGbp": [
+      "~1.5%~2.0%",
+      "-1.8%"
+    ]
+  },
+  {
+    "row": 16,
+    "editions": [
+      "biyapay"
+    ],
+    "alias": "BiyaPay",
+    "group": "III",
+    "level": "Lv.1",
+    "network": "Visa / Mastercard",
+    "channel": [
+      "Multiple programs",
+      "多卡头可选"
+    ],
+    "origin": [
+      "US · Hong Kong",
+      "美国·香港"
+    ],
+    "type": "Prepaid",
+    "entry": [
+      "0% · $0.50 per purchase",
+      "0% (每笔收 $0.5)"
+    ],
+    "usd": [
+      "0%+$0.5/笔",
+      "负收益"
+    ],
+    "cnyJpy": [
+      "Visa+$0.5/笔",
+      "负收益"
+    ],
+    "eurGbp": [
+      "Visa+$0.5/笔",
+      "负收益"
+    ]
+  },
+  {
+    "row": 17,
+    "editions": [
+      "redotpay"
+    ],
+    "alias": "RedotPay",
+    "group": "III",
+    "level": "Lv.1",
+    "network": "Visa",
+    "channel": [
+      "Red F. Tech / Singapore entity",
+      "Red F. Tech / 新加坡实体"
+    ],
+    "origin": [
+      "Hong Kong · Singapore",
+      "香港·新加坡"
+    ],
+    "type": "Credit",
+    "entry": [
+      "0% · 5 USDs welcome credit",
+      "免费 0% (新人送 5 USDs)"
+    ],
+    "usd": [
+      "~1.0%转换",
+      "-1.0%"
+    ],
+    "cnyJpy": [
+      "~2.2%",
+      "-2.2%"
+    ],
+    "eurGbp": [
+      "~2.2%",
+      "-2.2%"
+    ]
+  },
+  {
+    "row": 18,
+    "editions": [
+      "kast"
+    ],
+    "alias": "KAST Card",
+    "group": "III / IV",
+    "level": "Lv.1~2",
+    "network": "Visa",
+    "channel": [
+      "45492406",
+      "45492406"
+    ],
+    "origin": [
+      "Puerto Rico · US",
+      "波多黎各·美国"
+    ],
+    "type": "Debit/Prepaid",
+    "entry": [
+      "1.5% on first $2,000/mo · USD",
+      "前 $2,000/月 1.5% (USD)"
+    ],
+    "usd": [
+      "0%",
+      "+1.5%"
+    ],
+    "cnyJpy": [
+      "~1.0%~1.5%",
+      "0%~+0.5%"
+    ],
+    "eurGbp": [
+      "~1.0%~1.5%",
+      "0%~+0.5%"
+    ]
+  },
+  {
+    "row": 19,
+    "editions": [
+      "wirex"
+    ],
+    "alias": "Wirex One",
+    "group": "IV",
+    "level": "Lv.2",
+    "network": "Mastercard / Visa",
+    "channel": [
+      "MC 537389 / Visa 490812",
+      "MC 537389 / Visa 490812"
+    ],
+    "origin": [
+      "UK · Malta",
+      "英国·马耳他"
+    ],
+    "type": "Debit",
+    "entry": [
+      "Free 0.5% · Elite 3% with $2.5k balance",
+      "免费 0.5% / Elite(存$2.5k) 3%"
+    ],
+    "usd": [
+      "0%",
+      "+0.5% (Elite +3.0%)"
+    ],
+    "cnyJpy": [
+      "~1.2%",
+      "-0.7% (Elite +1.8%)"
+    ],
+    "eurGbp": [
+      "~1.1%",
+      "-0.6% (Elite +1.9%)"
+    ],
+    "invite": [
+      "Check for an invitation with a 60-day 1% trial after verification within 30 days.",
+      "受邀后 30 天内通过身份核验，可能获 60 天的 1% 返现试用。"
+    ]
+  },
+  {
+    "row": 20,
+    "editions": [
+      "infini"
+    ],
+    "alias": "Infini Lite",
+    "group": "IV",
+    "level": "Lv.2",
+    "network": "Visa",
+    "channel": [
+      "US BIN",
+      "US BIN"
+    ],
+    "origin": [
+      "US",
+      "美国"
+    ],
+    "type": "Prepaid",
+    "entry": [
+      "1.5% · AI 30–50%",
+      "1.5% + AI 订阅 30%~50%"
+    ],
+    "usd": [
+      "~0.2%",
+      "+1.3% (AI +30%+)"
+    ],
+    "cnyJpy": [
+      ">=3.3%",
+      "-1.8%+"
+    ],
+    "eurGbp": [
+      ">=3.2%",
+      "-1.7%+"
+    ],
+    "invite": [
+      "Check the invitation for $10 back after $100 spent. The first card is already free on the published plan.",
+      "邀请活动可能满 $100 返 $10。当前首卡已免费，开卡减免无须重复计算。"
+    ]
+  },
+  {
+    "row": 21,
+    "editions": [
+      "infini-pro"
+    ],
+    "alias": "Infini Pro",
+    "group": "IV",
+    "level": "Lv.2",
+    "network": "Visa",
+    "channel": [
+      "HK BIN · 493724",
+      "HK BIN (493724等)"
+    ],
+    "origin": [
+      "Hong Kong",
+      "香港"
+    ],
+    "type": "Prepaid",
+    "entry": [
+      "1.5% · 3% on first $1k with $2k balance",
+      "1.5% / 存$2k前$1k 3%"
+    ],
+    "usd": [
+      "~0.2%",
+      "+1.3% (存$2k +2.8%)"
+    ],
+    "cnyJpy": [
+      "~1.5%",
+      "0% (存$2k +1.5%)"
+    ],
+    "eurGbp": [
+      "~1.4%",
+      "+0.1% (存$2k +1.6%)"
+    ],
+    "invite": [
+      "Check for $10 back after $100 of eligible spending. Verify the eligible edition and fee waiver.",
+      "邀请活动可能满 $100 返 $10，请在活动页确认 Pro 是否适用及开卡减免。"
+    ]
+  },
+  {
+    "row": 22,
+    "editions": [
+      "cashi"
+    ],
+    "alias": "Cashi",
+    "group": "IV",
+    "level": "Lv.2",
+    "network": "Visa",
+    "channel": [
+      "Reap",
+      "Reap通道"
+    ],
+    "origin": [
+      "Hong Kong",
+      "香港"
+    ],
+    "type": "Debit",
+    "entry": [
+      "Daily 0% · subscriptions 3% · shopping 2%",
+      "日常 0% / 订阅 3% / 海淘 2%"
+    ],
+    "usd": [
+      "0%",
+      "指定 +2%~+3% (日常 0%)"
+    ],
+    "cnyJpy": [
+      "~1.5%",
+      "-1.5%"
+    ],
+    "eurGbp": [
+      "~1.4%",
+      "-1.4%"
+    ]
+  },
+  {
+    "row": 23,
+    "editions": [
+      "bybit"
+    ],
+    "alias": "Bybit EU",
+    "group": "IV",
+    "level": "Lv.2",
+    "network": "Mastercard",
+    "channel": [
+      "EEA partner",
+      "欧区持牌合作机构"
+    ],
+    "origin": [
+      "EU · EEA",
+      "欧盟·EEA"
+    ],
+    "type": "Debit",
+    "entry": [
+      "1–2% base",
+      "欧区基础 1%~2%"
+    ],
+    "usd": [
+      "~1.4%(含币转)",
+      "+0.6%"
+    ],
+    "cnyJpy": [
+      "~1.4%",
+      "+0.6%"
+    ],
+    "eurGbp": [
+      "EUR余额 0%",
+      "+1.0%~+2.0%"
+    ]
+  },
+  {
+    "row": 24,
+    "editions": [
+      "coca"
+    ],
+    "alias": "COCA",
+    "group": "IV",
+    "level": "Lv.2",
+    "network": "Visa",
+    "channel": [
+      "UK / EEA / international",
+      "欧/英及国际合作机构"
+    ],
+    "origin": [
+      "UK · EEA",
+      "英国·欧盟(EEA)"
+    ],
+    "type": "Debit",
+    "entry": [
+      "1% USDC/EURC · $15/mo cap",
+      "1% (USDC/EURC) 上限 $15/月"
+    ],
+    "usd": [
+      "0%",
+      "+1.0%"
+    ],
+    "cnyJpy": [
+      "实测点差~1.9%",
+      "-0.9%"
+    ],
+    "eurGbp": [
+      "原生EUR 0%",
+      "+1.0%"
+    ],
+    "invite": [
+      "The sheet lists a $10 bonus at $10,000 within 60 days. Verify eligibility before spending.",
+      "参考表列出 60 天内消费满 $10,000 可获 $10，参加前需在应用中确认。"
+    ]
+  },
+  {
+    "row": 25,
+    "editions": [
+      "pulsar",
+      "pulsar-eur"
+    ],
+    "alias": "Pulsar",
+    "group": "IV",
+    "level": "Lv.2",
+    "network": "Visa",
+    "channel": [
+      "No full BIN listed",
+      "未公开具体6位BIN"
+    ],
+    "origin": [
+      "UK · EEA",
+      "英国·欧洲(EEA)"
+    ],
+    "type": "Debit/Prepaid",
+    "entry": [
+      "Free 0.5% · Pro or promo 2%",
+      "免费 0.5% (图注 2% 为 Pro/活动)"
+    ],
+    "usd": [
+      "0%",
+      "+0.5%"
+    ],
+    "cnyJpy": [
+      "~1.4%",
+      "-0.9%"
+    ],
+    "eurGbp": [
+      "~1.3%",
+      "-0.8%"
+    ]
+  },
+  {
+    "row": 26,
+    "editions": [
+      "gate-visa"
+    ],
+    "alias": "Gate Visa",
+    "group": "IV",
+    "level": "Lv.2",
+    "network": "Visa / Mastercard",
+    "channel": [
+      "Contis / EEA partners",
+      "Contis等欧区持牌机构"
+    ],
+    "origin": [
+      "Lithuania · EEA",
+      "立陶宛(EEA)"
+    ],
+    "type": "Debit",
+    "entry": [
+      "1% points · up to 8%",
+      "1% (积分，最高 8%)"
+    ],
+    "usd": [
+      "0.9%转换",
+      "+0.1%"
+    ],
+    "cnyJpy": [
+      "~1.3%~2.0%",
+      "-0.3%~-1.0%"
+    ],
+    "eurGbp": [
+      "~1.3%",
+      "-0.3%"
+    ]
+  },
+  {
+    "row": 27,
+    "editions": [
+      "bitget-visa"
+    ],
+    "alias": "Bitget Visa",
+    "group": "IV",
+    "level": "Lv.2",
+    "network": "Visa",
+    "channel": [
+      "No BIN listed",
+      "表内未列卡段"
+    ],
+    "origin": [
+      "Lithuania · APAC",
+      "立陶宛·亚太"
+    ],
+    "type": "Debit",
+    "entry": [
+      "2% · $800/mo cap",
+      "2% (上限 $800/月)"
+    ],
+    "usd": [
+      "~0.5%",
+      "+1.5%"
+    ],
+    "cnyJpy": [
+      "~2.0%~3.0%",
+      "-1.0%~0%"
+    ],
+    "eurGbp": [
+      "~2.0%~3.0%",
+      "-1.0%~0%"
+    ]
+  },
+  {
+    "row": 28,
+    "editions": [
+      "dtcpay"
+    ],
+    "alias": "dtcpay",
+    "group": "IV",
+    "level": "Lv.2",
+    "network": "Visa / Mastercard",
+    "channel": [
+      "Singapore provider",
+      "MAS持牌大机构"
+    ],
+    "origin": [
+      "Singapore",
+      "新加坡"
+    ],
+    "type": "Debit/Prepaid",
+    "entry": [
+      "0%",
+      "0%"
+    ],
+    "usd": [
+      "0%",
+      "0%"
+    ],
+    "cnyJpy": [
+      "~1.0%",
+      "-1.0%"
+    ],
+    "eurGbp": [
+      "~1.0%",
+      "-1.0%"
+    ]
+  },
+  {
+    "row": 29,
+    "editions": [
+      "jupiter",
+      "jupiter-dcs"
+    ],
+    "alias": "Jupiter",
+    "group": "IV",
+    "level": "Lv.3",
+    "network": "Visa",
+    "channel": [
+      "Rain 454905 / DCS",
+      "Rain 454905 / DCS"
+    ],
+    "origin": [
+      "US · Puerto Rico · Singapore",
+      "美国·波多黎各·新加坡"
+    ],
+    "type": "Debit",
+    "entry": [
+      "2% on first $5,000/mo · USDC",
+      "前 $5,000/月 2% (USDC)"
+    ],
+    "usd": [
+      "0%",
+      "+2.0%"
+    ],
+    "cnyJpy": [
+      "Rain ~1.3% / DCS ~2.1%",
+      "Rain +0.7% / DCS -0.1%"
+    ],
+    "eurGbp": [
+      "Rain ~1.2% / DCS ~2.0%",
+      "Rain +0.8% / DCS 0%"
+    ]
+  },
+  {
+    "row": 30,
+    "editions": [
+      "plasma"
+    ],
+    "alias": "Plasma One",
+    "group": "IV",
+    "level": "Lv.3",
+    "network": "Visa",
+    "channel": [
+      "Bridge Ventures",
+      "Bridge Ventures"
+    ],
+    "origin": [
+      "US",
+      "美国"
+    ],
+    "type": "Debit/Prepaid",
+    "entry": [
+      "2% on first $500/mo · XPL",
+      "前 $500/月 2% (XPL)"
+    ],
+    "usd": [
+      "0%",
+      "+2.0%"
+    ],
+    "cnyJpy": [
+      "~1.7%",
+      "+0.3%"
+    ],
+    "eurGbp": [
+      "~1.5%",
+      "+0.5%"
+    ]
+  },
+  {
+    "row": 31,
+    "editions": [
+      "hyperbeat"
+    ],
+    "alias": "Hyperbeat",
+    "group": "IV",
+    "level": "Lv.3",
+    "network": "Visa",
+    "channel": [
+      "Rain",
+      "Rain生态通道"
+    ],
+    "origin": [
+      "US · Puerto Rico",
+      "美国·波多黎各"
+    ],
+    "type": "Debit",
+    "entry": [
+      "0.2% WHYPE",
+      "0.2% (WHYPE)"
+    ],
+    "usd": [
+      "0%",
+      "+0.2%"
+    ],
+    "cnyJpy": [
+      "0.4%~3.0%",
+      "-0.2%~-2.8%"
+    ],
+    "eurGbp": [
+      "0.4%~3.0%",
+      "-0.2%~-2.8%"
+    ]
+  }
+]

@@ -1,5 +1,19 @@
 # Release history
 
+## 16 December 2026 · Fee visibility
+
+The directory now opens with all three groups of sheet costs and net gains. Each card opens with the sheet expanded. The calculator shows the current currency’s estimates beside the relevant card and keeps ranges for conditional prices. [See the mobile view](screenshots/rates-zh.png). The web and agent advisors now explain the available sheet figures when a final quote depends on the account. Gate’s AI card image comes from the [issuer announcement](https://www.gate.com/zh/announcements/article/102688).
+
+## 16 December 2026 · v3 · Tester preview and reward settings
+
+A tester had to open a new tab, found the reward setting unclear when moving to Calculator and wanted excluded charges next to each price. The public page now allows the official tester to embed it. Home and Calculator show the same reward state. Each ranked row lists exclusions for the selected funding and opening assumptions. [See the browser checks](VALIDATION.md#production-checks-on-16-december).
+
+The [prefix trial](https://cardlens.wshdym.ccwu.cc/#trial/bin) links back to the same two matches in Compare cards. City names no longer override an explicit purchase currency in the tested advisor request.
+
+## 15 December 2026 · v2 · Expanded directory
+
+Mapped 31 spreadsheet rows to a directory of 34 editions with 31 [credited images](../web/cards/credits.json). Search by public card prefix, filter by currency group and review [PayFun examples](screenshots/payfun.png). The directory keeps sheet estimates separate from the issuer terms used for calculations.
+
 ## 14 December 2026 · Live agent and comparison
 
 - [Fixed two issues from live ASI:One testing](https://github.com/wsh258/CardLens/commit/a49d0ec10d2b3e93b8e76ef8d967ede068206cc6). The routing mention no longer causes a false privacy warning. Explicit English and Chinese requests now apply rewards and respect exclusions. The three timed examples are documented in the [validation report](VALIDATION.md#asione-live-checks).

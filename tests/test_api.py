@@ -42,8 +42,8 @@ def db(monkeypatch, tmp_path):
 
 def test_api():
     r = client.get("/")
-    assert r.status_code == 200 and r.headers["x-frame-options"] == "DENY"
-    assert "frame-ancestors" in r.headers["content-security-policy"]
+    assert r.status_code == 200 and "x-frame-options" not in r.headers
+    assert "frame-ancestors https://app.merryshipmas.com;" in r.headers["content-security-policy"]
     info = client.get("/api/catalog").json()
     assert "jupiter" in info["cards"] and len(info["currencies"]) == 9
     assert client.get("/api/cards/none").status_code == 404
@@ -57,6 +57,10 @@ def test_api():
 
 
 def test_security():
+    for path in ("/api/catalog", "/api/health", "/assets/main.js", "/not-found"):
+        headers = client.get(path).headers
+        assert headers["x-frame-options"] == "DENY"
+        assert "frame-ancestors 'none';" in headers["content-security-policy"]
     for path in (
         "/.env",
         "/assets/../.env",

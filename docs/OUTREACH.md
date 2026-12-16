@@ -2,11 +2,15 @@
 
 [Try the website](https://cardlens.wshdym.ccwu.cc/) · [Official tester route](https://app.merryshipmas.com/ms/feedback/test/cardlens-ec0f76)
 
-The event board task is live. The remaining messages below are drafts. Review the rules of each destination and obtain approval before posting. Avoid financial promotion and personal payment details.
+The event board task is live. One request was sent to the official Café. Other invitations remain drafts. Review the rules of each destination and obtain approval before posting. Avoid financial promotion and personal payment details.
 
 ## Official feedback board · published task
 
-Open Bybit EU for 12,000 JPY. Can you tell how FX affects the total and which charges are excluded?
+In Compare cards, search 454924. Then ask CardLens on ASI:One “BIN 454924”. Do both show the same two programs?
+
+## Official Café · sent once on 16 December
+
+The invitation asked people to try the sample prefix and included the [official tester route](https://app.merryshipmas.com/ms/feedback/test/cardlens-ec0f76) and [ASI:One exercise](https://cardlens.wshdym.ccwu.cc/#trial/bin). The Café displayed only the site root for the second link. The homepage now links to the same exercise. No direct messages were sent.
 
 ## ASI:One trial · unsent draft
 
