@@ -1,10 +1,12 @@
 # Release history
 
-## 19 December 2026 · v4
+## 19 December 2026 UTC · v4
+
+The event published v4 at 16:29 UTC with the original tester’s suggestion attached. Both the [public entry](https://app.merryshipmas.com/try/cardlens-ec0f76) and the final judging link now use this release.
 
 A reviewer wanted to try the lookup without finding a card number first. Three buttons below the search field now cover a [shared prefix](https://cardlens.wshdym.ccwu.cc/#compare/454924), a [debit example](https://cardlens.wshdym.ccwu.cc/#compare/442601) and a [prepaid example](https://cardlens.wshdym.ccwu.cc/#compare/493724). Results match from the start of a prefix. Switching examples clears conflicting filters while preserving the rate tab and the cards selected for comparison.
 
-The [video player](https://cardlens.wshdym.ccwu.cc/#demo) contains a recorded five-question ASI:One session and a web calculation. It includes six chapter buttons, two subtitle tracks and the [shared chat](https://asi1.ai/shared-chat/64375665-9f77-4a32-b60b-40d682ce7333).
+The [video player](https://cardlens.wshdym.ccwu.cc/#demo) contains a recorded five-question ASI:One session and a web calculation. It includes six chapter buttons, two subtitle tracks and the [shared chat](https://asi1.ai/shared-chat/64375665-9f77-4a32-b60b-40d682ce7333). Copy the first question below the video and open ASI:One directly. The same panel links to the Agentverse profile.
 
 ## 16 December 2026 · Fee visibility
 

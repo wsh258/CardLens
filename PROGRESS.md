@@ -56,8 +56,11 @@
 ## 2026-12-19 · CardLens v4
 
 - Sent a follow-up to the organizer in the original thread. Recorded a new five-question ASI:One chat, shared it and verified all five replies in a signed-out browser. The competition counter was off for this demonstration and was restored afterward.
+- The [3:28 demo](https://cardlens.wshdym.ccwu.cc/#demo) combines a timed screen capture with the web calculator. It includes English and Chinese captions, the exact example request, the Agentverse profile and a direct ASI:One link.
 
 
 ## 2026-12-20 · Online entry
 
-- The organizer confirmed the entry is eligible for judging with its existing receipt. Online teams use the event app only. Sponsor proof remains a distinct check.
+- NERDCONF confirmed that the existing receipt is sufficient for judging. Online entrants submit in the event app only.
+- Shipped v4 at 00:29 UTC+8. The release links the feedback about offering one-tap examples, and the public and judging versions both show v4. The [event page](https://app.merryshipmas.com/try/cardlens-ec0f76) points to the [demo and shared conversation](https://cardlens.wshdym.ccwu.cc/#demo).
+- The post-submission view showed the judge version, Shelled receipt and optional traction. The Fetch brief described the evidence but provided no input fields. Sent the organizer the public links, sample request and a description of the missing form. Fetch verification remains open.

@@ -5,6 +5,7 @@ from playwright.sync_api import sync_playwright, expect
 from urllib.parse import urlparse
 import os
 import json
+import re
 
 url = os.getenv("BASE_URL", "http://127.0.0.1:18761").rstrip("/")
 target = Path(os.getenv("SCREENSHOTS", ".local/shots"))
@@ -17,11 +18,13 @@ with sync_playwright() as driver:
     for width, height in [(1440, 1020), (390, 844), (320, 760), (820, 1040)]:
         errors = []
         api_calls = []
+        navigations = []
         page = browser.new_page(
             viewport={"width": width, "height": height}, locale="en-US"
         )
         page.set_default_timeout(16000)
         page.on("pageerror", lambda e: errors.append(str(e)))
+        page.on("framenavigated", lambda frame: navigations.append(frame.url))
         page.on("request", lambda r: api_calls.append(urlparse(r.url).path))
         page.goto(url, wait_until="domcontentloaded")
         page.wait_for_selector(".row")
@@ -139,9 +142,30 @@ with sync_playwright() as driver:
             expect(page.locator(".demoChapters button")).to_have_count(6)
             expect(player.locator("track")).to_have_count(2)
             expect(page.locator(".demoPage a[href^='https://asi1.ai/shared-chat/']")).to_have_count(1)
+            expect(page.locator(".demoPage a[href='/assets/fetch-demo.mp4']")).to_be_visible()
+            handle = os.environ["ASI_HANDLE"]
+            demo = page.locator(".demoPage .trialBody")
+            expect(demo.locator("#trialQuestion")).to_have_text(
+                "Compare 12000 JPY on Jupiter Rain, Bybit EU and Plasma One."
+            )
+            expect(demo.locator("a.primary")).to_have_attribute(
+                "href", f"https://asi1.ai/ai/{handle}"
+            )
+            profile = demo.locator("a[href^='https://agentverse.ai/']")
+            if re.fullmatch(r"agent1[a-z0-9]{59}", handle):
+                expect(profile).to_have_attribute(
+                    "href", f"https://agentverse.ai/agents/details/{handle}/profile"
+                )
+            else:
+                expect(profile).to_have_count(0)
             expect(player).to_have_attribute("preload", "none")
             fits()
-            page.screenshot(path=target / f"demo-{width}.png")
+            page.screenshot(path=target / f"demo-{width}.png", full_page=True)
+            page.locator("[data-act=lang]").click()
+            expect(demo.locator("#trialQuestion")).to_contain_text("12000 日元")
+            expect(demo.locator("[data-act=trialCopy]")).to_have_text("复制问题")
+            fits()
+            page.locator("[data-act=lang]").click()
             if os.getenv("EXPECT_VIDEO") == "1" and width in (1440, 390):
                 page.locator('[data-jump="37"]').click()
                 page.wait_for_function("""() => {
@@ -245,7 +269,7 @@ with sync_playwright() as driver:
                     expect(page.locator("#search")).to_have_value(prefix)
                     expect(page.locator("#scope")).to_have_value("")
                     expect(page.locator("#filter")).to_have_value("")
-                    assert urlparse(page.url).fragment == "compare/" + prefix
+                    expect(page).to_have_url(re.compile(r"#compare/" + prefix + r"$"))
                     expect(page.locator(".dirItem")).to_have_count(len(matches))
                     expect(page.locator("#directory .sheetCell:not([data-group=cnyJpy])")).to_have_count(0)
                     for key in matches:
@@ -254,10 +278,14 @@ with sync_playwright() as driver:
                 expect(page.locator("#lensNote")).to_contain_text("KAST and ether.fi")
                 page.screenshot(path=target / f"bin-{width}.png")
                 page.locator("#search").fill("45492406")
-                assert urlparse(page.url).fragment == "compare"
+                # replaceState is synchronous in the document. The driver's
+                # cached page.url can lag the browser's navigation event.
+                assert page.evaluate("location.hash") == "#compare"
+                expect(page).to_have_url(re.compile(r"#compare$"))
                 expect(page.locator("#directory .dirItem")).to_have_count(1)
                 page.locator("#search").fill("492406")
                 expect(page.locator("#directory .dirItem")).to_have_count(0)
+                assert all("492406" not in link for link in navigations)
                 page.locator("#clearSearch").click()
                 expect(page.locator("#search")).to_be_focused()
                 expect(page.locator("#clearSearch")).to_be_hidden()

@@ -22,8 +22,10 @@
 - [x] Receive two qualifying reviews, publish v3 with the second linked fix and confirm v3 in the saved draft.
 - [x] Update the tester task and post the approved one-time Café invitation.
 - [x] Give two qualifying reviews. The submission gate showed 2/2 given, 2/2 received and 1/1 linked.
-- [x] Confirm that the event recorded the submission on 16 December. Before v4 on 19 December, both public and judging versions were v3 with Follow Latest enabled.
+- [x] Confirm the 16 December submission and the setting that makes judges follow the latest eligible release.
 - [x] Follow up on the missing email receipt and Online route on 19 December.
 - [x] Receive the organizer’s confirmation that the in-app receipt is sufficient. Keep the original thread private.
-- [ ] Check [the event dashboard](https://app.merryshipmas.com/ms/build?project=cardlens-ec0f76&panel=submit) before **21 December 2026 at 07:59 UTC**. Recheck the judging version after any approved release.
-- [x] Implement the v3 tester’s suggestion. Add three public prefixes and a reset control to the directory.
+- [x] Verify the original [submission receipt](https://app.merryshipmas.com/ms/build?project=cardlens-ec0f76&panel=submit) after publishing v4. The public and judging versions both show v4.
+- [x] Publish the three sample prefixes and link the v3 tester’s review. The [public event page](https://app.merryshipmas.com/try/cardlens-ec0f76) shows the new description and demo URL.
+- [x] Send the public profile, direct agent link, prompt, video and shared chat to the organizer when the submitted panel omitted the Fetch fields.
+- [ ] Obtain confirmation of Fetch proof or save the links in the [event form](https://app.merryshipmas.com/ms/submit) if the fields become available before **21 December 2026 at 07:59 UTC**.

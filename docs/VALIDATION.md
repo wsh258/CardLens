@@ -5,9 +5,11 @@
 - The isolated Oracle QA run passed all 232 Python and seven JavaScript tests. The browser checks exercise [the three prefix buttons](../scripts/e2e.py) with conflicting filters, the selected rate group, English and Chinese, typed prefix privacy and clearing the search. A middle substring such as 492406 does not match 45492406.
 - The allowed organizer iframe supports the sample buttons with browser storage unavailable. The unrelated test parent remains blocked. [Frame checks](../scripts/frame_check.py) use simulated parent pages without submitting any contest feedback.
 - The [208-second recording](https://cardlens.wshdym.ccwu.cc/#demo) includes five genuine ASI:One requests. The [shared conversation](https://asi1.ai/shared-chat/64375665-9f77-4a32-b60b-40d682ce7333) displayed five questions and five replies in a separate logged-out browser. Builder telemetry was off for the recording and restored afterward. No outside-user count is inferred.
-- The player uses H.264 video, AAC narration and selectable English and Simplified Chinese tracks. With `EXPECT_VIDEO=1` and `EXPECT_TRIAL=1`, the browser suite checks playback at 0:37 and 2:21 and loads both caption files. Start a fresh isolated QA database for each local feedback test.
+- The player uses H.264 video, AAC narration and selectable English and Simplified Chinese tracks. With `EXPECT_VIDEO=1` and `EXPECT_TRIAL=1`, the browser suite checks playback at 0:37 and 2:21 and loads both caption files.
+- Repeated the public prefix search and manual edit twelve times per width at 320, 390, 820 and 1440 px. On all 48 runs the document returned to `#compare` after editing, and no captured navigation contained the typed eight digits. The suite checks both the document hash and the browser’s navigation events.
+- The public event page opened the CardLens listing. The event receipt showed v4 in both version fields after release. The follow-up requesting help with the missing Fetch fields is separate from that receipt.
 
-## Earlier checks on December 16
+For an isolated end-to-end run, use a fresh QA database for each feedback test. Allow the server to refresh its dated FX reference before testing the default cross-currency ranking. The 11 December offline snapshot had expired at this check and correctly suppressed those rankings. The live test used the 18 December reference.
 
 ## Reproducible checks
 

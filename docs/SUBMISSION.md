@@ -8,7 +8,7 @@ Know the real cost of every swipe.
 
 CardLens ranks the cards you already hold for a specific purchase, with a dated FX reference and an explanation of each fee.
 
-[Try the product](https://cardlens.wshdym.ccwu.cc/) · [Ask the advisor](https://cardlens.wshdym.ccwu.cc/#advisor) · [Repository](https://github.com/wsh258/CardLens) · [Official peer review](https://app.merryshipmas.com/ms/feedback/test/cardlens-ec0f76) · [Architecture](../README.md#how-an-answer-is-built) · [Screenshots](screenshots/)
+[Try the product](https://cardlens.wshdym.ccwu.cc/) · [Watch the demo](https://cardlens.wshdym.ccwu.cc/#demo) · [Read the chat](https://asi1.ai/shared-chat/64375665-9f77-4a32-b60b-40d682ce7333) · [Event page](https://app.merryshipmas.com/try/cardlens-ec0f76) · [Repository](https://github.com/wsh258/CardLens) · [Architecture](../README.md#how-an-answer-is-built) · [Screenshots](screenshots/)
 
 ## Project story
 
@@ -22,18 +22,20 @@ The first version serves travelers, subscription buyers and people comparing car
 
 The first tester waited for a quote and wanted to see why a card won. I included the quote in the initial page and put the FX rate and settlement currency next to the price. A second tester checked the yen calculation but had to leave the preview and found rewards confusing. I enabled the event preview, labeled the shared rewards setting and listed excluded costs on each ranked card. [Browser checks](VALIDATION.md#production-checks-on-16-december) cover both reward states and four screen widths.
 
+A third tester tried 454924 and asked for examples below search. V4 connects that review to three one-tap searches. One shows how a shared prefix can match two programs. The other two identify a debit card and a prepaid card.
+
 ## Evidence and disclosures
 
-| Item | Evidence as of 19 December | Remaining check |
+| Item | Evidence as of 20 December | Status |
 |---|---|---|
-| Website | Public HTTPS accepted by the event. [Release notes](CHANGELOG.md) and [test report](VALIDATION.md). | On 19 December the public comparison returned all three quotes, the catalog listed 34 editions and the 64.28 s video downloaded successfully. Keep the site live through judging. |
+| Website | Public HTTPS accepted by the event. [Release notes](CHANGELOG.md) and [test report](VALIDATION.md). | The live v4 site lists 34 editions. Its [3:28 demo](https://cardlens.wshdym.ccwu.cc/#demo) includes a real ASI:One conversation, a calculator check and bilingual captions. |
 | Fetch.ai main challenge | Signed Chat Protocol endpoint, [Agentverse](https://agentverse.ai/agents/details/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j/profile), [ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j) and [three timed builder checks](VALIDATION.md#asione-live-checks) with two fixes. | On 19 December the public profile was active, the direct link showed the example and the counter was configured. Confirm sponsor review and keep evidence of live use. |
 | Shelled AI | [Generated code](https://github.com/wsh258/CardLens/commit/2385e0daaa705e605422218c805f498db1b697ec) and [live feature](SAVINGS.md). The event displayed **Proof verified** after the private receipt was saved. | The checkbox, code link and all three private answers persisted on 19 December. Keep the notes private. |
 | Luxor Agent Cloud | A bounded [sandbox adapter](../scripts/source_audit.py) packages the same extraction logic used on the server. | On 19 December the workspace still showed a zero balance and the [event offer](https://luxor.ai/events/merry-shipmas) had ended. Require verified free credits and an actual sandbox run before claiming use. |
-| Peer progress | The event counted 2/2 reviews given, 2/2 received and 1/1 changes linked. V1 and v3 addressed two reviews. | V4 implements the reviewer’s suggestion with three sample prefixes in the [comparison](https://cardlens.wshdym.ccwu.cc/#compare/454924). This is optional. |
+| Peer progress | The gate showed 2/2 given, 2/2 received and 1/1 linked. | Three releases now link the reviews that led to them. The v4 release links the request for [sample BINs](https://cardlens.wshdym.ccwu.cc/#compare/454924). |
 | Prior work, AI and rights | New project created during the event. AI assistance covered research, code, copy and test authoring. Qwen runs on the origin during use. The official [Fetch starter](https://github.com/nerdconf/shipmas-starter/tree/main/fetch-agent) informed the protocol integration. MIT applies to original project code. | Keep third-party attributions and disclosures current if the project changes. |
 
-The [submission panel](https://app.merryshipmas.com/ms/build?panel=submit&project=cardlens-ec0f76&view=lock) records the entry as **Submitted for judging** on 16 December at 08:03 UTC. Before the v4 release on 19 December the public and judging links both pointed to v3. The judges follow the latest eligible release. The [updated deadline](https://www.merryshipmas.com/rules) is **21 December 2026 at 07:59 UTC**. Challenge proof and verified outside usage are evaluated separately.
+The [submission panel](https://app.merryshipmas.com/ms/build?project=cardlens-ec0f76&panel=submit) shows **Submitted for judging**. The entry was sealed on 16 December at 08:03 UTC. The v4 release went live on 19 December at 16:29 UTC. The original receipt now shows **v4 for both the public and final judges**. The [deadline](https://www.merryshipmas.com/rules) is **21 December 2026 at 07:59 UTC**. Sponsor verification and outside usage are evaluated separately.
 
 ## Online submission route
 
@@ -41,7 +43,9 @@ NERDCONF confirmed in writing that the existing in-app receipt is sufficient for
 
 The [event challenge brief](https://app.merryshipmas.com/ms/build?project=cardlens-ec0f76&panel=challenge) calls for a verified Agentverse address, an ASI:One link and one short request, a real task in under 20 seconds, the anonymous user counter and the peer feedback gate. The earlier proof panel also mentioned three trials, feedback and a change. The current brief does not specify a trial count. Keep the [guided trial](https://cardlens.wshdym.ccwu.cc/#trial) available and collect voluntary feedback.
 
-The [Fetch.ai Hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack) and [guide](https://docs.google.com/document/d/1FVEkc9NBQde2-4w55zIlTqDg0-zdnoH046MsSNyUeIc/edit) list four city agents. The organizer confirmed that Online teams submit only through the Merry Shipmas app. For the Fetch track, supply the public Agentverse profile and live ASI:One link in the [sponsor proof section](https://app.merryshipmas.com/ms/submit). Include the video or shared conversation in the project description.
+The [Fetch.ai Hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack) and [guide](https://docs.google.com/document/d/1FVEkc9NBQde2-4w55zIlTqDg0-zdnoH046MsSNyUeIc/edit) list four city agents. The organizer confirmed that Online teams submit only through the Merry Shipmas app. The [public description](https://app.merryshipmas.com/try/cardlens-ec0f76) includes the demo and shared conversation.
+
+The organizer requested an Agentverse profile and ASI:One link in the [Fetch sponsor proof section](https://app.merryshipmas.com/ms/submit). After submission, the form displayed only the judging version, the Shelled receipt and optional traction. The organizer has been sent both links, the example question, the video and the chat. Confirmation of Fetch proof is pending.
 
 The guide lists shared chats in both the required fields and an optional section. The recording and public conversation are available separately below.
 
@@ -49,7 +53,9 @@ The guide lists shared chats in both the required fields and an optional section
 
 [Play the chaptered demo](https://cardlens.wshdym.ccwu.cc/#demo) · [Download the 3:28 MP4](https://cardlens.wshdym.ccwu.cc/assets/fetch-demo.mp4) · [Read the shared ASI:One conversation](https://asi1.ai/shared-chat/64375665-9f77-4a32-b60b-40d682ce7333)
 
-The recording starts with one real ASI:One chat. The English narration and on-screen summaries explain the five requests. The website segment uses the v4 release candidate with the same purchase. A builder recorded these examples with competition telemetry disabled. The five requests are a reproducible demonstration, excluded from outside-user counts.
+The demo page includes the first question, a copy button, the [live agent](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j) and its [Agentverse profile](https://agentverse.ai/agents/details/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j/profile). Use the shared conversation to read the answers without signing in.
+
+The ASI:One segment uses 172 timed screenshots from one live conversation. Synthetic English narration explains five real requests. The browser recording that follows checks the same purchase in the v4 calculator. Competition telemetry was disabled for these builder questions and restored afterward. They do not count as outside usage.
 
 | Playback | What to check |
 |---|---|

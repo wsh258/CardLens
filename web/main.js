@@ -488,6 +488,16 @@ const trials={
  plan:[['Membership','会员成本'],['Is KAST Premium worth it at 500 USD per month?','每月消费 500 美元，KAST 会员值得吗？'],['Was the annual fee clear in the monthly estimate?','你能看懂年费如何分摊到每个月吗？']],
  ai:[['AI subscription','AI 订阅'],['Compare 20 USD for a direct monthly ChatGPT subscription with rewards on Infini and Bybit EU.','官网直付月费 20 美元订阅 ChatGPT，算上返现，比较 Infini 和 Bybit EU。'],['Could you tell which rewards apply and which cards are excluded?','你能看出哪些卡可获返现、哪些卡不适用吗？']]
 }
+function agentPrompt(question,showProfile=false){
+ const address=showProfile&&data.agent?.match(/^https:\/\/asi1\.ai\/ai\/(agent1[a-z0-9]{59})$/)?.[1]
+ const profile=address?href('https://agentverse.ai/agents/details/'+address+'/profile',t('Agentverse profile','Agentverse 公开资料')):''
+ return `<p id="trialQuestion">${esc(lang(question))}</p>
+ <div class="trialActions">${button(t('Copy question','复制问题'),'trialCopy','line')}
+  <a class="primary" href="${esc(data.agent)}" target="_blank" rel="noopener noreferrer">${t('Open ASI:One','打开 ASI:One')} ${ico('up',17)}</a>
+  ${profile}
+ </div>
+ <small>${t('ASI:One requires sign-in. Use sample amounts only. Never share card or account details.','ASI:One 需要登录。请只用示例金额，切勿提供卡号或账户信息。')}</small>`
+}
 function agentDemo(){
  const chapters=[
   [8,'A bill in Tokyo','东京消费'],
@@ -505,11 +515,17 @@ function agentDemo(){
   <track label="简体中文" kind="subtitles" srclang="zh-CN" src="/assets/fetch-zh.vtt" ${zh?'default':''}>
   </video>
   <div class="demoChapters">${chapters.map(([sec,en,cn])=>`<button type="button" data-jump="${sec}" aria-controls="fetchVideo"><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b> ${t(en,cn)}</button>`).join('')}</div>
-  <div class="trialActions"><a class="primary" href="#trial/bin">${t('Try the agent','试用智能体')} ${ico('arrow',16)}</a>
+  <div class="trialActions">
    ${href('https://asi1.ai/shared-chat/64375665-9f77-4a32-b60b-40d682ce7333',t('Read all five replies','查看五轮共享对话'))}
+   ${href('/assets/fetch-demo.mp4',t('Open MP4','打开 MP4 视频'))}
    <a href="#compare/454924" class="external">${t('Test BIN 454924','试查 454924')}</a>
   </div>
-  <small>${t('English synthetic narration. The chat and calculator use sample purchases. Check the live terms before relying on a price.','英文合成旁白，支持中文字幕。对话和计算器使用示例金额，请以最新条款为准。')}</small>
+  <small>${t('The chat was captured as timed screenshots with synthetic English narration. Check current terms before relying on a price.','对话按实际时间截屏录制，配有英文合成旁白和中文字幕。示例费用请以最新条款为准。')}</small>
+  ${data.agent?`<section class="panel trialBody">
+   <h2>${t('Try the first question','复测第一道问题')}</h2>
+   ${agentPrompt(trials.jpy[1],true)}
+   <a class="external" href="#trial/bin">${t('Try a different question','换个问题试试')} ${ico('arrow',15)}</a>
+  </section>`:''}
  </article>`
 }
 function trial(key){
@@ -521,9 +537,7 @@ function trial(key){
  <div class="panel trialBody">
  <nav aria-label="${t('Examples','示例')}">${Object.entries(trials).map(([id,tr])=>`<a href="#trial/${id}" class="line" ${key===id?'aria-current="page"':''}>${lang(tr[0])}</a>`).join('')}</nav>
  ${key==='bin'?`<p class="hint"><a class="external" href="#compare/454924">${t('Check the same public prefix in Compare cards','在卡片对比中查看同一公开卡段')} ↗</a></p>`:''}
- <p id="trialQuestion">${esc(lang(item[1]))}</p>
- <div class="trialActions">${button(t('Copy question','复制问题'),'trialCopy','line')}<a class="primary" href="${esc(data.agent)}" target="_blank" rel="noopener noreferrer">${t('Open ASI:One','打开 ASI:One')} ${ico('up',17)}</a></div>
- <small>${t('ASI:One requires sign-in. Use sample amounts only. Never share card or account details.','ASI:One 需要登录。请只用示例金额，切勿提供卡号或账户信息。')}</small>
+ ${agentPrompt(item[1])}
  <a class="external" href="#demo">${t('Watch the demo or read the shared chat','观看实录或查看共享对话')} ${ico('arrow',15)}</a>
  </div>
  <section class="panel trialBody">
