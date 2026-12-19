@@ -1,4 +1,13 @@
-# Validation · 16 December 2026
+# Validation · CardLens v4
+
+## December 19–20, 2026
+
+- The isolated Oracle QA run passed all 232 Python and seven JavaScript tests. The browser checks exercise [the three prefix buttons](../scripts/e2e.py) with conflicting filters, the selected rate group, English and Chinese, typed prefix privacy and clearing the search. A middle substring such as 492406 does not match 45492406.
+- The allowed organizer iframe supports the sample buttons with browser storage unavailable. The unrelated test parent remains blocked. [Frame checks](../scripts/frame_check.py) use simulated parent pages without submitting any contest feedback.
+- The [208-second recording](https://cardlens.wshdym.ccwu.cc/#demo) includes five genuine ASI:One requests. The [shared conversation](https://asi1.ai/shared-chat/64375665-9f77-4a32-b60b-40d682ce7333) displayed five questions and five replies in a separate logged-out browser. Builder telemetry was off for the recording and restored afterward. No outside-user count is inferred.
+- The player uses H.264 video, AAC narration and selectable English and Simplified Chinese tracks. With `EXPECT_VIDEO=1` and `EXPECT_TRIAL=1`, the browser suite checks playback at 0:37 and 2:21 and loads both caption files. Start a fresh isolated QA database for each local feedback test.
+
+## Earlier checks on December 16
 
 ## Reproducible checks
 

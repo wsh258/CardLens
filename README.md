@@ -6,7 +6,7 @@
 
 **Know the real cost of every swipe.**
 
-[Watch the web walkthrough (MP4)](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261216-4)
+**[Watch the 3:28 ASI:One demo](https://cardlens.wshdym.ccwu.cc/#demo)** · [Read the five-question chat](https://asi1.ai/shared-chat/64375665-9f77-4a32-b60b-40d682ce7333) · [MP4](https://cardlens.wshdym.ccwu.cc/assets/fetch-demo.mp4) · [Earlier web walkthrough](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261216-4)
 
 [Try CardLens](https://cardlens.wshdym.ccwu.cc/) · [Try ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j) · [Guided agent trial](https://cardlens.wshdym.ccwu.cc/#trial) · [Ask the advisor](https://cardlens.wshdym.ccwu.cc/#advisor) · [Compare three cards in Japan](https://cardlens.wshdym.ccwu.cc/?amount=12000&currency=JPY&source=USD&scene=japan&cards=jupiter%2Cbybit%2Cplasma) · [查看中文参赛说明](docs/HACKATHON.md)
 
@@ -19,6 +19,8 @@ Choose **Your current card** to see how much switching could save on this purcha
 ## Check a public card prefix
 
 [Search 454924](https://cardlens.wshdym.ccwu.cc/#compare/454924). The sheet lists KAST and ether.fi Cash under that prefix. Eight digits narrow the sheet match to KAST in this example. A prefix alone cannot identify a specific card or its terms. [Try the same question on ASI:One](https://cardlens.wshdym.ccwu.cc/#trial/bin). Only use the sample digits.
+
+A v3 tester asked for public examples under the search field. Use [442601](https://cardlens.wshdym.ccwu.cc/#compare/442601) for a debit example and [493724](https://cardlens.wshdym.ccwu.cc/#compare/493724) for a prepaid example. The three buttons use fixed public samples. Typed searches are kept out of the URL.
 
 The directory includes 31 reference rows with fees by currency, issuance channels and welcome offers. [All rates](https://cardlens.wshdym.ccwu.cc/#compare/all) shows issuer terms and the sheet’s three currency groups together. In the calculator, the sheet also gives a separate estimate before rewards for purchases with a known combined cost. The official ranking and savings use applicable issuer terms. [See the sources and methodology](docs/DATA.md).
 
@@ -107,4 +109,4 @@ curl -fsS https://cardlens.wshdym.ccwu.cc/api/compare \
 
 Use hypothetical amounts or anonymous observations. Never enter a card number, CVV, private key, recovery phrase or personal identifier. The service cannot issue cards, trade currencies, process a payment, determine eligibility or predict merchant acceptance. Issuer terms and local rules govern actual use. The MIT license covers project code. [Card images](web/cards/credits.json), issuer materials, trademarks and model weights retain their respective rights and are outside the code license.
 
-[Release history](docs/CHANGELOG.md) · [Submission and video script](docs/SUBMISSION.md) · [Testing and outreach](docs/OUTREACH.md) · [Progress](PROGRESS.md) · [Outstanding work](TODO.md)
+[Release history](docs/CHANGELOG.md) · [Submission and evidence](docs/SUBMISSION.md) · [Testing and outreach](docs/OUTREACH.md) · [Progress](PROGRESS.md) · [Outstanding work](TODO.md)

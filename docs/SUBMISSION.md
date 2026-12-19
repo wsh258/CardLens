@@ -24,57 +24,61 @@ The first tester waited for a quote and wanted to see why a card won. I included
 
 ## Evidence and disclosures
 
-| Item | Evidence as of 16 December | Remaining check |
+| Item | Evidence as of 19 December | Remaining check |
 |---|---|---|
-| Website | Public HTTPS accepted by the event. [Release notes](CHANGELOG.md) and [test report](VALIDATION.md). | Check once more before judging. |
-| Fetch.ai main challenge | Signed Chat Protocol endpoint, [Agentverse](https://agentverse.ai/agents/details/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j/profile), [ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j) and [three timed builder checks](VALIDATION.md#asione-live-checks) with two fixes. | The event still asks for three tries with feedback and one change. Confirm a qualifying external user and record the full demonstration. |
-| Shelled AI | [Generated code](https://github.com/wsh258/CardLens/commit/2385e0daaa705e605422218c805f498db1b697ec) and [live feature](SAVINGS.md). The event displayed **Proof verified** after the private receipt was saved. | Keep feedback private. Confirm the status at final submission. |
-| Luxor Agent Cloud | A bounded [sandbox adapter](../scripts/source_audit.py) packages the same extraction logic used on the server. | Workspace showed zero balance. Support contacted. Require verified free credits and an actual sandbox run before claiming use. |
-| Peer progress | Two qualifying reviews received. Linked the first note to v1 and the second to v3. The public tester task asks about the [sample prefix](https://cardlens.wshdym.ccwu.cc/#trial/bin). | The builder still needs to test two other projects and leave two qualifying reviews. |
-| Prior work, AI and rights | New project created during the event. AI assistance covered research, code, copy and test authoring. Qwen runs on the origin during use. The official [Fetch starter](https://github.com/nerdconf/shipmas-starter/tree/main/fetch-agent) informed the protocol integration. MIT applies to original project code. | Owner to review all claims, third-party terms and declarations before final submission. |
+| Website | Public HTTPS accepted by the event. [Release notes](CHANGELOG.md) and [test report](VALIDATION.md). | On 19 December the public comparison returned all three quotes, the catalog listed 34 editions and the 64.28 s video downloaded successfully. Keep the site live through judging. |
+| Fetch.ai main challenge | Signed Chat Protocol endpoint, [Agentverse](https://agentverse.ai/agents/details/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j/profile), [ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j) and [three timed builder checks](VALIDATION.md#asione-live-checks) with two fixes. | On 19 December the public profile was active, the direct link showed the example and the counter was configured. Confirm sponsor review and keep evidence of live use. |
+| Shelled AI | [Generated code](https://github.com/wsh258/CardLens/commit/2385e0daaa705e605422218c805f498db1b697ec) and [live feature](SAVINGS.md). The event displayed **Proof verified** after the private receipt was saved. | The checkbox, code link and all three private answers persisted on 19 December. Keep the notes private. |
+| Luxor Agent Cloud | A bounded [sandbox adapter](../scripts/source_audit.py) packages the same extraction logic used on the server. | On 19 December the workspace still showed a zero balance and the [event offer](https://luxor.ai/events/merry-shipmas) had ended. Require verified free credits and an actual sandbox run before claiming use. |
+| Peer progress | The event counted 2/2 reviews given, 2/2 received and 1/1 changes linked. V1 and v3 addressed two reviews. | V4 implements the reviewer’s suggestion with three sample prefixes in the [comparison](https://cardlens.wshdym.ccwu.cc/#compare/454924). This is optional. |
+| Prior work, AI and rights | New project created during the event. AI assistance covered research, code, copy and test authoring. Qwen runs on the origin during use. The official [Fetch starter](https://github.com/nerdconf/shipmas-starter/tree/main/fetch-agent) informed the protocol integration. MIT applies to original project code. | Keep third-party attributions and disclosures current if the project changes. |
 
-The saved draft selects v3 for judging. It includes the repository, direct ASI:One link, sample question, developer test timings and both feedback changes. The event checklist shows 6/7, with 0/2 given, 2/2 received and 1/1 linked. The ordinary submission checklist and challenge-specific proof have separate requirements. No prize or partner eligibility is assumed.
+The [submission panel](https://app.merryshipmas.com/ms/build?panel=submit&project=cardlens-ec0f76&view=lock) records the entry as **Submitted for judging** on 16 December at 08:03 UTC. Before the v4 release on 19 December the public and judging links both pointed to v3. The judges follow the latest eligible release. The [updated deadline](https://www.merryshipmas.com/rules) is **21 December 2026 at 07:59 UTC**. Challenge proof and verified outside usage are evaluated separately.
 
 ## Online submission route
 
-The [Merry Shipmas terms](https://www.merryshipmas.com/terms) require final submission through the event app and an emailed receipt. In [Weekly submission](https://app.merryshipmas.com/ms/build?panel=submit&project=cardlens-ec0f76&view=manifest), check the project answers and the version for judging. The [Fetch proof panel](https://app.merryshipmas.com/ms/build?panel=submit&project=cardlens-ec0f76&view=lock) currently shows the Agentverse profile awaiting review. The event still requests three ASI:One trials with feedback and a change. The [guided trial](https://cardlens.wshdym.ccwu.cc/#trial) lets testers open the actual agent and write a separate private note.
+NERDCONF confirmed in writing that the existing in-app receipt is sufficient for judging and that the Online entry is recorded. The receipt and correspondence are retained privately.
 
-The [Fetch.ai Hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack) calls for a designated submission agent. As of 14 December the [submission guide](https://docs.google.com/document/d/1FVEkc9NBQde2-4w55zIlTqDg0-zdnoH046MsSNyUeIc/edit) links to London, Bengaluru, San Francisco and New York. It gives no routing instruction for an Online entry. The organizer was emailed on 14 December. Keep the sponsor step open until the organizer confirms whether a second submission is required and provides the applicable link. Do not choose a city by proximity.
+The [event challenge brief](https://app.merryshipmas.com/ms/build?project=cardlens-ec0f76&panel=challenge) calls for a verified Agentverse address, an ASI:One link and one short request, a real task in under 20 seconds, the anonymous user counter and the peer feedback gate. The earlier proof panel also mentioned three trials, feedback and a change. The current brief does not specify a trial count. Keep the [guided trial](https://cardlens.wshdym.ccwu.cc/#trial) available and collect voluntary feedback.
 
-The guide marks the shared chat as required in the field table and also mentions it under optional bonus material. Prepare both the shared chat and the recording. Keep the actual evidence links in private submission records until approved for release.
+The [Fetch.ai Hackpack](https://www.fetch.ai/events/hackathons/merry-shipmas-2026-a-christmas-hackathon-by-nerdconf-x-fetch-ai/hackpack) and [guide](https://docs.google.com/document/d/1FVEkc9NBQde2-4w55zIlTqDg0-zdnoH046MsSNyUeIc/edit) list four city agents. The organizer confirmed that Online teams submit only through the Merry Shipmas app. For the Fetch track, supply the public Agentverse profile and live ASI:One link in the [sponsor proof section](https://app.merryshipmas.com/ms/submit). Include the video or shared conversation in the project description.
 
-## Recording script for the Fetch challenge
+The guide lists shared chats in both the required fields and an optional section. The recording and public conversation are available separately below.
 
-[Web walkthrough, 64.28 seconds, H.264 with English captions](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261216-4)
+## Fetch.ai demonstration
 
-The optional short-video field in the event dashboard accepts YouTube, Loom, Vimeo or X. The self-hosted walkthrough is linked in this repository. No external social post or third-party video upload has been made.
+[Play the chaptered demo](https://cardlens.wshdym.ccwu.cc/#demo) · [Download the 3:28 MP4](https://cardlens.wshdym.ccwu.cc/assets/fetch-demo.mp4) · [Read the shared ASI:One conversation](https://asi1.ai/shared-chat/64375665-9f77-4a32-b60b-40d682ce7333)
 
-**Target length 3 minutes 30 seconds.** Record the live ASI:One interaction. The separate web walkthrough is a supporting clip. Replace any missing on-screen evidence with a real demonstration before submitting. Never show access keys or private feedback.
+The recording starts with one real ASI:One chat. The English narration and on-screen summaries explain the five requests. The website segment uses the v4 release candidate with the same purchase. A builder recorded these examples with competition telemetry disabled. The five requests are a reproducible demonstration, excluded from outside-user counts.
 
-| Time | Screen action | English narration |
-|---|---|---|
-| 0:00–0:25 | Show the actual 12,000 JPY example in the app. | “Imagine you are paying a restaurant bill in Tokyo. The price is twelve thousand yen. You have three cards, each with a different fee schedule. You want to know how much each one will actually take from your balance.” |
-| 0:25–0:55 | Open the verified CardLens profile in ASI:One. Keep the agent identity visible. | “I can ask CardLens directly in English or Chinese. I’ll name the edition where it matters, because different issuers can have different prices. Compare twelve thousand yen on Jupiter Rain, Bybit EU and Plasma One.” |
-| 0:55–1:30 | Show the live answer, reference date, rates and ranking. Open one source. | “Here is the reference date and the net cost in dollars. This example assumes each balance is funded and rewards are off. The model helps interpret the question. CardLens then looks up the published terms and calculates everything using decimal arithmetic. The source links let me check those assumptions.” |
-| 1:30–2:00 | In the web advisor, repeat the question. Open the calculation and a card breakdown. | “I can reproduce the same request on the website. This row tells me the settlement currency and the FX percentage. Here I can see the reference value and each added fee. Charges that were paid earlier are marked separately. ATM transactions are outside this comparison.” |
-| 2:00–2:30 | Reset to all cards, select AI subscriptions and enable direct monthly billing and rewards. | “Here is the first monthly payment for a twenty-dollar ChatGPT subscription, billed directly. With the full AI allowance available, the Standard plan on Infini Lite returns six dollars. That brings the estimated net cost to fourteen dollars. Infini Pro does not support this payment.” |
-| 2:30–3:00 | In ASI:One, ask “Is KAST Premium worth it at 500 USD per month?” Then request a comparison with no amount. | “For a membership, the relevant question is whether the extra reward pays for the annual commitment. This tool considers the plan fee and reward caps. If I omit the amount, I should be asked for the missing input before I get a ranking.” |
-| 3:00–3:30 | Show the released fix, moderated observation form and repository. | “Our first reviewer questioned why several fees looked free. The first result now arrives with the page, and each row explains how FX applies. The site also accepts anonymized observations for review. The published terms and community data stay separate. You can try the calculator and inspect the code at these links.” |
+| Playback | What to check |
+|---|---|
+| 0:08 | A pre-funded purchase of 12,000 JPY, dated 18 December. The three estimates are $74.67, $75.05 and $75.79. |
+| 0:37 | Public prefix 454924 returns KAST and ether.fi. It cannot uniquely identify a card. |
+| 1:03 | Direct monthly subscription with unused rewards. Infini Lite and Bybit EU return estimates. The unsupported Pro version is excluded. |
+| 1:31 | Compare KAST Premium and Standard at $500 per month after allocating the annual fee. |
+| 1:56 | With no amount or currency, the agent explains applicable terms and asks for the missing details. |
+| 2:21 | Reproduce the Tokyo example, change the current card and try the new public prefixes. |
 
-## Before final submission
+[English captions](../web/fetch-en.vtt) · [Chinese subtitles](../web/fetch-zh.vtt) · [Earlier website-only demo](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261216-4)
+
+The English narration uses Piper and the [LJ Speech voice](https://huggingface.co/rhasspy/piper-voices/blob/main/en/en_US/ljspeech/medium/MODEL_CARD). The chat panel uses timestamped captures of the actual interface. The side panel, titles and subtitles are editorial additions.
+
+## Submission and outstanding proof
 
 - [x] Online registration, solo project, track selection, public repository and working HTTPS link.
 - [x] V1 and v3 linked to qualifying reviews. The v3 draft and official tester task were saved.
 - [x] Saved the address-based Agentverse profile URL and a description of the feedback change to the draft.
-- [ ] Give two qualifying reviews on the organizer's board and verify the counter.
+- [x] Give two qualifying reviews on the organizer’s board and verify the counter.
 - [ ] Verify the identity, demonstrations and usage evidence for each retained challenge. Reassess incomplete add-ons before the cutoff. A sponsor code or local simulation cannot stand in for a completed integration.
-- [x] Confirm a fresh request via [ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j). Use **Compare 12000 JPY on Jupiter Rain, Bybit EU and Plasma One.**
+- [x] Test the example on 14 December via [ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j). Use **Compare 12000 JPY on Jupiter Rain, Bybit EU and Plasma One.**
 - [x] Verify the Shelled receipt for the [deployed selector](https://github.com/wsh258/CardLens/commit/ad4024b9d3fc0245d64993bc7d4c06816f1054f7).
-- [ ] Record 3–5 minutes showing the real ASI:One request and result. Keep the original recording and a separate playable demo video URL. The short web walkthrough above covers only the website.
-- [ ] After recording, reopen the **same ASI:One conversation** and check the full history for private details. Once cleared for sharing, open sidebar search → **Current chat → Share chat**. Save the generated `https://asi1.ai/shared-chat/…` URL separately. Check that a signed-out viewer can read the recorded request and CardLens reply.
-- [ ] Verify the video and repository links separately. Retain the three attempts, feedback and resulting change, including the time to complete the live task.
-- [ ] Resolve the Online routing question with the organizer. If a separate Fetch submission is required, use only the confirmed destination after final approval and retain its status and Team ID separately from the event receipt.
-- [ ] Confirm geographic eligibility, personal declarations, account terms, proof fields and the version selected for judging. Obtain final approval and retain the actual receipt. Deadline is **20 December 2026, 07:59 UTC**.
+- [x] Record the [3:28 demonstration](https://cardlens.wshdym.ccwu.cc/#demo) and keep the raw capture private.
+- [x] Share the [same ASI:One conversation](https://asi1.ai/shared-chat/64375665-9f77-4a32-b60b-40d682ce7333). A logged-out viewer could read all five questions and five replies.
+- [ ] Document voluntary feedback from genuine outside users separately from these builder tests.
+- [x] Confirm the Online route with the organizer. No city-agent submission is needed.
+- [x] Confirm the event submission and the current version for judges. Keep the dashboard receipt private.
+- [x] Receive written confirmation that the in-app receipt is sufficient for judging.
 
 ## Next steps after the event
 

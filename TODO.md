@@ -8,10 +8,10 @@
 - [x] Exercise ACP with the SDK, publish its manifest and register a signed HTTPS endpoint.
 - [x] Bind the public profile and test three requests in [ASI:One](https://asi1.ai/ai/agent1qtz42cdfuca8ppjq3hzrwuwu3fp535nu7f6qe2yjdzgrrdllf59pgtfyg4j). Record timing and two fixes in [validation](docs/VALIDATION.md#asione-live-checks).
 - [ ] Obtain feedback from genuine ASI:One trials, document a change and confirm qualifying outside use with the organizers. Builder tests were excluded from the counter.
-- [ ] Save the 3–5 minute live ASI:One demo and its video URL.
-- [ ] After recording, review the same conversation for privacy and save its approved **Current chat → Share chat** URL separately. Verify read access.
+- [x] Save the [3:28 ASI:One recording](https://cardlens.wshdym.ccwu.cc/assets/fetch-demo.mp4) and the chaptered player.
+- [x] Verify five questions and answers in the [same shared conversation](https://asi1.ai/shared-chat/64375665-9f77-4a32-b60b-40d682ce7333) while signed out.
 - [x] Ask the organizer where Online participants file Fetch materials and where to put the two separate links.
-- [ ] Confirm the [Online submission route](docs/SUBMISSION.md#online-submission-route) with the organizer before using any city-specific ASI:One submission agent.
+- [x] Confirm the Online submission route directly with the organizer. The Merry Shipmas entry is sufficient. No separate city agent is required.
 - [x] Ship [the Shelled comparison](docs/SAVINGS.md) and verify the private proof status.
 - [ ] Resolve the zero Luxor balance with support. Only run the authorized single sandbox after confirming a free allowance without overage risk. Reassess the track if unavailable.
 - [x] Test fees (30+), intents (20+), API, security, responsive UI and end-to-end use.
@@ -21,5 +21,9 @@
 - [x] Publish v2 with 31 mapped source rows, prefix search, offer information and credited artwork.
 - [x] Receive two qualifying reviews, publish v3 with the second linked fix and confirm v3 in the saved draft.
 - [x] Update the tester task and post the approved one-time Café invitation.
-- [ ] Personally try two distinct projects and submit two qualifying reviews through the [official review board](https://app.merryshipmas.com/ms/build?feedback=give&project=cardlens-ec0f76). Check that both count.
-- [ ] Verify outside use, request final confirmation, submit and check email receipt.
+- [x] Give two qualifying reviews. The submission gate showed 2/2 given, 2/2 received and 1/1 linked.
+- [x] Confirm that the event recorded the submission on 16 December. Before v4 on 19 December, both public and judging versions were v3 with Follow Latest enabled.
+- [x] Follow up on the missing email receipt and Online route on 19 December.
+- [x] Receive the organizer’s confirmation that the in-app receipt is sufficient. Keep the original thread private.
+- [ ] Check [the event dashboard](https://app.merryshipmas.com/ms/build?project=cardlens-ec0f76&panel=submit) before **21 December 2026 at 07:59 UTC**. Recheck the judging version after any approved release.
+- [x] Implement the v3 tester’s suggestion. Add three public prefixes and a reset control to the directory.

@@ -133,6 +133,42 @@ with sync_playwright() as driver:
         page.locator("[data-act=close]").click()
         if os.getenv("EXPECT_TRIAL") == "1":
             page.goto(url + "/#home")
+            page.locator(".hero a[href='#demo']").click()
+            player = page.locator("#fetchVideo")
+            expect(player).to_be_visible()
+            expect(page.locator(".demoChapters button")).to_have_count(6)
+            expect(player.locator("track")).to_have_count(2)
+            expect(page.locator(".demoPage a[href^='https://asi1.ai/shared-chat/']")).to_have_count(1)
+            expect(player).to_have_attribute("preload", "none")
+            fits()
+            page.screenshot(path=target / f"demo-{width}.png")
+            if os.getenv("EXPECT_VIDEO") == "1" and width in (1440, 390):
+                page.locator('[data-jump="37"]').click()
+                page.wait_for_function("""() => {
+                    const v = document.querySelector('#fetchVideo')
+                    return v.readyState >= 2 && !v.paused && v.currentTime >= 37
+                }""", timeout=25000)
+                assert player.evaluate("v => Math.abs(v.duration - 208) < 0.25")
+                page.locator('[data-jump="141"]').click()
+                page.wait_for_function("""() => {
+                    const v = document.querySelector('#fetchVideo')
+                    return v.readyState >= 2 && !v.seeking && v.currentTime >= 141
+                }""", timeout=25000)
+                player.evaluate("""v => {
+                    v.pause()
+                    for (const track of v.textTracks) track.mode = 'hidden'
+                }""")
+                page.wait_for_function("""() => Array.from(document.querySelector('#fetchVideo').textTracks)
+                    .every(t => t.cues && t.cues.length >= 25)""")
+            page.locator(".demoPage [href='#compare/454924']").click()
+            expect(page.locator(".dirItem")).to_have_count(2)
+            page.goto(url + "/#compare/442601")
+            expect(page.locator(".productLink")).to_have_attribute("href", "#card/solid")
+            page.goto(url + "/#compare/493724")
+            expect(page.locator(".productLink")).to_have_attribute("href", "#card/infini-pro")
+            page.locator("#clearSearch").click()
+            page.goto(url + "/#home")
+            page.wait_for_selector(".hero")
             page.locator(".hero a[href='#trial/bin']").click()
             expect(page.locator("#trialQuestion")).to_contain_text("BIN 454924")
             expect(page.locator(".trialActions a")).to_have_attribute(
@@ -194,6 +230,39 @@ with sync_playwright() as driver:
                 expect(page.locator("#directory .sheetCell")).to_have_count(105)
                 expect(page.locator("#directory")).not_to_contain_text("Not verified")
                 expect(page.locator("#side .sideEstimate")).to_have_count(4)
+                expect(page.locator(".binExamples [aria-pressed]")).to_have_count(3)
+                page.locator("#scope").select_option("paused")
+                page.locator("#filter").select_option("GBP")
+                page.locator("[data-currency=cnyJpy]").click()
+                for prefix, matches in (
+                    ("442601", ["solid"]),
+                    ("493724", ["infini-pro"]),
+                    ("454924", ["kast", "etherfi"]),
+                ):
+                    btn = page.locator(f'[data-bin="{prefix}"]')
+                    btn.click()
+                    expect(btn).to_have_attribute("aria-pressed", "true")
+                    expect(page.locator("#search")).to_have_value(prefix)
+                    expect(page.locator("#scope")).to_have_value("")
+                    expect(page.locator("#filter")).to_have_value("")
+                    assert urlparse(page.url).fragment == "compare/" + prefix
+                    expect(page.locator(".dirItem")).to_have_count(len(matches))
+                    expect(page.locator("#directory .sheetCell:not([data-group=cnyJpy])")).to_have_count(0)
+                    for key in matches:
+                        expect(page.locator(f'.productLink[href="#card/{key}"]')).to_have_count(1)
+                    fits()
+                expect(page.locator("#lensNote")).to_contain_text("KAST and ether.fi")
+                page.screenshot(path=target / f"bin-{width}.png")
+                page.locator("#search").fill("45492406")
+                assert urlparse(page.url).fragment == "compare"
+                expect(page.locator("#directory .dirItem")).to_have_count(1)
+                page.locator("#search").fill("492406")
+                expect(page.locator("#directory .dirItem")).to_have_count(0)
+                page.locator("#clearSearch").click()
+                expect(page.locator("#search")).to_be_focused()
+                expect(page.locator("#clearSearch")).to_be_hidden()
+                expect(page.locator("#directory .dirItem")).to_have_count(34)
+                page.locator('[data-currency=""]').click()
                 page.locator("#search").fill("454924")
                 expect(page.locator(".dirItem")).to_have_count(2)
                 if os.getenv("EXPECT_TRIAL") == "1":
@@ -305,6 +374,12 @@ with sync_playwright() as driver:
                 expected[3:] = [value.split(" / ")[index].split(" ",1)[1] for value in expected[3:]]
             assert strip["values"] == expected, (strip, expected)
         print("All source rates and rewards visible", width, flush=True)
+        page.locator('[data-bin="454924"]').click()
+        expect(page.locator("#lensNote")).to_contain_text("共用")
+        expect(page.locator(".dirItem")).to_have_count(2)
+        page.screenshot(path=target / f"bin-zh-{width}.png")
+        fits()
+        page.locator("#clearSearch").click()
         page.locator("#search").fill("流光")
         expect(page.locator(".dirItem")).to_contain_text("入门返现")
         expect(page.locator(".dirItem")).to_contain_text("~1.5%~2.0%")

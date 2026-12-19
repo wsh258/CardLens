@@ -117,6 +117,14 @@ input[type=checkbox]{width:16px;height:16px;accent-color:#146349;flex-shrink:0;m
 .list>*+*,dl>div+div{border-top:1px solid var(--line)}
 
 .controls{margin-bottom:20px;gap:15px}
+.controls:has(#scope){display:grid;grid-template-columns:minmax(180px,1.65fr) repeat(2,minmax(122px,1fr)) auto;row-gap:12px}
+.controls:has(#scope)>input,.controls:has(#scope)>select{width:100%;max-width:none;min-width:0}
+.binExamples{grid-column:1/-1;grid-row:2;display:flex;align-items:center;gap:8px;flex-wrap:wrap;color:var(--muted);font-size:13px}
+.binExamples button{padding:7px 13px;background:var(--panel);border:1px solid var(--line);border-radius:22px;color:var(--muted);font-size:13px;font-weight:500;min-height:36px}
+.binExamples b{color:var(--green);font-variant-numeric:tabular-nums;margin-right:4px}
+.binExamples button:hover{border-color:var(--green);background:var(--tint)}
+.binExamples button[aria-pressed=true]{color:var(--ink);background:var(--mint);border-color:var(--green)}
+#clearSearch{background:none;border:0;text-decoration:underline;text-underline-offset:3px;color:var(--green)}
 .controls input{max-width:380px}
 .controls select{max-width:240px}
 .controls .primary{margin-left:auto;flex-shrink:0}
@@ -337,6 +345,21 @@ dl .total{font-weight:680}
 .viewSwitch button{padding:8px 14px;border-radius:9px;background:transparent;font-size:13px;font-weight:600;color:var(--muted)}
 .viewSwitch button[aria-pressed=true]{color:var(--green);background:var(--panel);box-shadow:0 1px 5px #13352b12}
 #lensNote{margin:10px 0 16px}
+.demoPage{max-width:940px;margin:38px auto 64px}
+.demoHead h1{font-size:clamp(28px,4vw,46px)}
+.demoHead p{margin:10px 0 22px}
+#fetchVideo{display:block;width:100%;aspect-ratio:16/9;background:#082e26;border-radius:16px}
+.demoChapters{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin:14px 0 20px}
+.demoChapters button{background:var(--panel);border:1px solid var(--line);border-radius:10px;text-align:left;padding:10px 14px}
+.demoChapters button:hover{background:var(--mint);border-color:var(--green)}
+.demoChapters b{font-variant-numeric:tabular-nums;color:var(--green);margin-right:5px}
+.demoPage small{margin-top:18px}
+@media(max-width:680px){
+ .demoChapters{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .demoChapters button{font-size:13px;padding:9px}
+ .demoChapters b{display:block}
+ .demoPage{margin-top:22px}
+}
 .productLink{color:var(--ink);text-decoration:none;min-width:0}
 .productLink:hover b,.sheetOffer a,.cardTitle .routeName{color:var(--green)}
 .cardTitle .routeName{overflow-wrap:anywhere;font-size:11px}
@@ -374,7 +397,12 @@ dl .total{font-weight:680}
 .keyTerms:empty{display:none}
 @media(max-width:680px){
  .controls:has(#scope){display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
- .controls:has(#scope) input,.controls:has(#scope) button{grid-column:1/-1}
+ .controls:has(#scope)>input,.controls:has(#scope)>button{grid-column:1/-1}
+ .binExamples{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}
+ #binHelp{grid-row:1;grid-column:1/3}
+ #clearSearch{grid-row:1;grid-column:3;padding:0;font-size:12px;min-height:27px;justify-self:end}
+ .binExamples button[data-bin]:not(#clearSearch){grid-row:2;border-radius:12px;font-size:12px;padding:5px 1px}
+ .binExamples b{display:block;font-size:14px;margin:0}
  .controls:has(#scope) select{padding-left:8px;font-size:13px}
 }
 .rewardSwitch{font-weight:650;color:var(--muted)}

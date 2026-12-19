@@ -66,6 +66,14 @@ with sync_playwright() as pw:
                 }"""
             )
             page.screenshot(path=out / "frame-preview.png")
+            app.locator("nav a[href='#compare']").click()
+            app.locator('[data-bin="454924"]').click()
+            expect(app.locator(".dirItem")).to_have_count(2)
+            expect(app.locator("#lensNote")).to_contain_text("KAST and ether.fi")
+            app.locator('[data-bin="493724"]').click()
+            expect(app.locator(".productLink")).to_have_attribute("href", "#card/infini-pro")
+            app.locator("#clearSearch").click()
+            expect(app.locator(".dirItem")).to_have_count(34)
             assert not blocked
             print("Allowed parent, storage blocked, reward toggle and reset OK", before, after)
         else:

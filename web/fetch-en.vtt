@@ -1,0 +1,88 @@
+WEBVTT
+
+00:00:00.420 --> 00:00:06.517
+Dinner in Tokyo costs 12,000 yen. Which card in your wallet costs the least?
+
+00:00:08.000 --> 00:00:11.220
+Open CardLens in ASI:One.
+
+00:00:11.500 --> 00:00:19.393
+I’ll use the sample question to compare three cards. I only need the amount, currency and card names.
+
+00:00:20.800 --> 00:00:27.125
+Here’s the ranking. Bybit EU comes first, followed by Jupiter Rain and Plasma One.
+
+00:00:28.000 --> 00:00:35.616
+These estimates use funded balances. Each result links to the issuer’s terms and a dated exchange rate.
+
+00:00:36.800 --> 00:00:41.260
+Now try a public card prefix. Never enter your full card number.
+
+00:00:43.000 --> 00:00:48.835
+The same six digits match both KAST and ether.fi in our comparison sheet.
+
+00:00:49.800 --> 00:00:53.800
+Knowing the program matters because their fees can differ.
+
+00:00:55.000 --> 00:01:00.790
+Next, let’s compare a monthly subscription. I’ll ask for rewards this time.
+
+00:01:02.800 --> 00:01:09.880
+This example assumes a direct purchase, eligible spending and an unused monthly allowance.
+
+00:01:10.000 --> 00:01:16.504
+With a six dollar reward, Infini Lite comes to fourteen dollars. Bybit comes to nineteen ninety.
+
+00:01:17.300 --> 00:01:22.045
+Infini Pro is excluded because this merchant is unsupported.
+
+00:01:23.300 --> 00:01:27.300
+What if a higher reward rate comes with an annual fee?
+
+00:01:29.700 --> 00:01:35.154
+Let’s ask about KAST Premium at five hundred dollars of monthly spending.
+
+00:01:36.000 --> 00:01:42.362
+At this spending level, the extra rewards fall short of the fee by about eighty one dollars a month.
+
+00:01:43.100 --> 00:01:47.245
+Other membership benefits are outside this calculation.
+
+00:01:48.000 --> 00:01:52.665
+One last test. I’ll leave out both the amount and the currency.
+
+00:01:56.500 --> 00:02:00.830
+CardLens can still show published terms for these cards.
+
+00:02:02.700 --> 00:02:09.182
+It asks for the missing details before ranking. Even a currency symbol can be ambiguous.
+
+00:02:10.000 --> 00:02:16.650
+All five replies are in one shared chat. You can inspect the sources and try the same questions yourself.
+
+00:02:21.200 --> 00:02:27.568
+Let’s check the original dinner bill in the web calculator. The same three cards are selected.
+
+00:02:29.200 --> 00:02:33.518
+Choose Plasma One as the current card to see the difference in dollars.
+
+00:02:35.000 --> 00:02:41.633
+Open the top result to inspect the conversion fee, excluded costs and source links.
+
+00:02:43.000 --> 00:02:48.880
+A tester asked for sample prefixes right below the search box. Version four adds three.
+
+00:02:49.000 --> 00:02:55.726
+The first example returns the same two programs as the chat. Select yen to focus the comparison.
+
+00:02:57.000 --> 00:03:02.322
+Try the debit and prepaid examples. Each narrows the list to a different card.
+
+00:03:05.000 --> 00:03:11.527
+Clear the filters to restore all editions. You can also open the same task in ASI:One.
+
+00:03:13.000 --> 00:03:18.144
+The guided examples are available in English and Chinese.
+
+00:03:20.900 --> 00:03:26.016
+Try CardLens with a sample purchase. Start with the cards you already have.

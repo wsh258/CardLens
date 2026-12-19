@@ -16,7 +16,7 @@ const t=(a,b)=>zh?b:a, lang=pair=>pair[+zh], unknown=()=>t('Not verified','尚�
 let data,cards,quote,seq=0,answer,question='',busy=false,sort='net',scope='',sheetCurrency='',filter='',search='',page,compareList=['jupiter','bybit','plasma']
 const initial={amount:'12000',currency:'JPY',source:'USD',scene:'japan',cards:[],funding:'balance',monthly:'500',previous:'0',rewards:false,welcome:false,new:false,tier:'standard',chain:'Solana',ai_direct:false,ai_used:'0',plasma_activation:'unknown',kast_issuance:'unknown',etherfi_issuance:'unknown',mcc:''}
 let q={...initial}
-const paths={trial:['Try CardLens on ASI:One','在 ASI:One 试用 CardLens'],home:['Home','首页'],compare:['Compare cards','卡片对比'],calculator:['Calculator','计算器'],rewards:['Rewards','福利'],reports:['Community','实测社区'],method:['Methodology','计算方法'],about:['About','关于'],advisor:['AI advisor','AI 顾问']}
+const paths={demo:['Agent demo','演示视频'],trial:['Try CardLens on ASI:One','在 ASI:One 试用 CardLens'],home:['Home','首页'],compare:['Compare cards','卡片对比'],calculator:['Calculator','计算器'],rewards:['Rewards','福利'],reports:['Community','实测社区'],method:['Methodology','计算方法'],about:['About','关于'],advisor:['AI advisor','AI 顾问']}
 const scenes={japan:['Japan','日本消费','JPY','12000','plane'],ai:['AI subscriptions','AI 订阅','USD','20','spark'],daily:['Daily spend','人民币日常','CNY','500','card'],uk:['UK','英国消费','GBP','80','globe'],travel:['Europe','欧洲旅行','EUR','250','plane'],shop:['Shopping','跨境电商','HKD','800','bag'],games:['Gaming','游戏消费','USD','60','game'],other:['Other','其他','USD','100','card']}
 const fieldNames={channel:['BIN / channel · sheet','BIN / 通道 · 参考表'],
  issuer:['Issuer','发行方'],region:['Availability','申请地区'],kyc:['Identity checks','身份核验'],virtual:['Virtual card','虚拟开卡费'],physical:['Physical card','实体开卡费'],delivery:['Shipping','邮费'],monthly:['Monthly fee','月费'],annual:['Annual fee','年费'],lock:['Tier / lockup','等级及锁仓'],network:['Network','卡组织'],settlement:['Settlement','结算币种'],assets:['Funding assets','支持资产'],chains:['Deposit networks','充值网络'],deposit:['Deposit fee','充值费'],withdrawal:['Withdrawal fee','提现费'],gas:['Network cost','链费'],conversion:['Conversion','资产兑换'],purchase:['Purchase fee','消费费'],foreign:['Cross-border fee','跨境费'],fx:['FX fee','外汇费'],small:['Small payment','小额费'],refund:['Refund fee','退款费'],reversal:['Reversal fee','撤销费'],reward:['Reward rate','消费返还率'],cap:['Reward limits','返还上限'],eligibility:['Conditions','返还条件'],exclusions:['Exclusions','排除项'],welcome:['Welcome offer','新用户福利'],referral:['Referral','邀请奖励'],limit:['Limits','限额'],apple:['Apple Pay','Apple Pay'],google:['Google Pay','Google Pay'],paypal:['PayPal','PayPal'],effective:['Effective date','生效日']}
@@ -68,7 +68,7 @@ function frame(){
  document.documentElement.lang=zh?'zh-CN':'en'
  document.documentElement.dataset.theme=dark?'dark':'light'
  $('header').innerHTML=`<div class="wrap top">${brand()}<nav>${['home','compare','calculator','rewards','reports','method','about'].map(nav).join('')}</nav><div class="actions">${button(t('中文','EN'),'lang','quiet','globe')}<button class="quiet" aria-label="${t('Toggle theme','切换主题')}" data-act="theme">${ico(dark?'sun':'moon')}</button><a class="advisorLink" href="#advisor">${ico('spark')}${lang(paths.advisor)}</a><button class="quiet menu" aria-label="Menu" data-act="menu">${ico('menu')}</button></div></div>`
- $('footer').innerHTML=`<div class="wrap foot">${brand()}<div>${nav('method')}${nav('about')}${href('https://github.com/wsh258/CardLens','GitHub')}${button(t('Feedback','反馈'),'feedback','quiet')}</div></div><div class="wrap legal">${t('Estimates only. Eligibility, merchant acceptance and settlement rates vary. No transactions are processed here.','仅供费用估算，不保证申请资格、支付成功或实际结算金额。本站不处理交易。')}</div>`
+ $('footer').innerHTML=`<div class="wrap foot">${brand()}<div>${nav('demo')}${nav('method')}${nav('about')}${href('https://github.com/wsh258/CardLens','GitHub')}${button(t('Feedback','反馈'),'feedback','quiet')}</div></div><div class="wrap legal">${t('Estimates only. Eligibility, merchant acceptance and settlement rates vary. No transactions are processed here.','仅供费用估算，不保证申请资格、支付成功或实际结算金额。本站不处理交易。')}</div>`
 }
 let toastId
 function toast(msg){$('#toast').textContent=msg;clearTimeout(toastId);toastId=setTimeout(()=>$('#toast').textContent='',3600)}
@@ -105,7 +105,7 @@ function artwork(key,placement='list'){
  return `<span class="cardArt" data-art="${esc(key)}"><img alt="${alt}" width="342" height="216" src="/assets/cards/${esc(art.file)}" decoding="async" loading="${load}"${placement==='hero'?' fetchpriority="high"':''}></span>`
 }
 function hero(){
- const example=data.agent?`<a class="external" href="#trial/bin">${t('Try BIN 454924 on ASI:One','在 ASI:One 试查卡段 454924')} ${ico('arrow',15)}</a>`:''
+ const example=data.agent?`<a class="external" href="#trial/bin">${t('Try BIN 454924 on ASI:One','在 ASI:One 试查卡段 454924')} ${ico('arrow',15)}</a> <a class="external" href="#demo">${t('Watch demo','观看演示')}</a>`:''
  return `<section class="hero"><div>${status()}<h1>${t('Which card costs less?','刷哪张卡更省钱？')}</h1><p>${t('Compare fees, FX and rewards.','比较手续费、汇率和返现。')} ${example}</p></div><div class="art" aria-hidden="true"><div>${artwork('krak','hero')}</div><div>${artwork('jupiter','hero')}</div></div></section>`
 }
 const heading=(title,sub='')=>`<section class="heading"><h1>${title}</h1><p>${sub}</p></section>`
@@ -383,10 +383,25 @@ function highlights(c){
  ${c.channel?`<p class="refBin"><strong>${t('BIN / channel','BIN / 发卡通道')}</strong> · ${esc(channel(c))} <small>${t('Comparison sheet · a prefix may be shared by several issuers.','整理表线索 · 卡段可能由多个发卡项目共用。')}</small></p>`:''}
  ${items.length?`<h3>${t('Offers and conditions','福利与适用条件')}</h3>${items.map(o=>`<p class="perk"><b>${esc(o.value)} · ${esc(lang(o.title))}</b><br>${esc(lang(o.terms))} ${href(o.source,t('Terms','条款'))}</p>`).join('')}`:''}`
 }
+const sampleBins=[
+ ['454924',['Shared','共用卡段']],
+ ['442601',['Debit','借记卡']],
+ ['493724',['Prepaid','预付卡']]
+]
+const isSample=value=>sampleBins.some(([bin])=>bin===value)
+function showSample(bin){
+ if(bin&&!isSample(bin))return
+ search=$('#search').value=bin
+ scope=$('#scope').value=''
+ filter=$('#filter').value=''
+ // Only a public preset can enter the URL. Typed searches stay in this tab.
+ history.replaceState(null,'',bin?'#compare/'+bin:'#compare')
+ compare()
+}
 function matchesCard(c){
  const ref=c.references[0], needle=search.trim().toLowerCase()
  const tags=[c.id,c.name,c.edition,c.issuer,c.region,c.network,...(c.channel||[]),...c.references.map(r=>r.alias)]
- if(/^\d+$/.test(needle)&&!channel(c).includes(needle))return false
+ if(/^\d+$/.test(needle)&&!(channel(c).match(/\d{6,8}/g)||[]).some(bin=>bin.startsWith(needle)))return false
  if(filter&&c.settlement!==filter)return false
  if(needle&&!tags.filter(Boolean).join(' ').toLowerCase().includes(needle))return false
  if(scope==='perks')return Boolean(detailsFor(c).length)
@@ -430,7 +445,13 @@ function sideSheet(){
  brackets.map(([label,key])=>row(label+t(' · sheet',' · 整理表'),(ref,c)=>t('Cost ','汇损 ')+editionValue(c,ref,key,0)+'<br>'+t('Net gain ','净收益 ')+editionValue(c,ref,key,1))).join('')
 }
 function directoryControls(){
- return `<div class="controls"><input type="search" value="${esc(search)}" id="search" aria-label="Search" maxlength="60" autocomplete="off" placeholder="${t('Card, issuer or BIN prefix','卡名、发行方或 BIN 前缀')}"><select id="filter" aria-label="Settlement">${opts({'':t('All currencies','全部结算币种'),USD:'USD',EUR:'EUR',GBP:'GBP'},filter)}</select>
+ return `<div class="controls"><input type="search" value="${esc(search)}" id="search" aria-label="${t('Search','搜索卡片')}" aria-describedby="binHelp" maxlength="60" autocomplete="off" placeholder="${t('Card, issuer or BIN prefix','卡名、发行方或 BIN 前缀')}">
+ <div class="binExamples" role="group" aria-label="${t('Sample BINs','示例卡段')}">
+ <span id="binHelp">${t('Try a public BIN','试查公开卡段')}</span>
+ ${sampleBins.map(([bin,kind])=>`<button type="button" data-bin="${bin}" aria-pressed="false" aria-controls="directory"><b>${bin}</b> ${lang(kind)}</button>`).join('')}
+ <button type="button" id="clearSearch" data-bin="" hidden>${t('Clear filters','清除筛选')}</button>
+ </div>
+ <select id="filter" aria-label="${t('Settlement','结算币种')}">${opts({'':t('All currencies','全部结算币种'),USD:'USD',EUR:'EUR',GBP:'GBP'},filter)}</select>
  <select id="scope" aria-label="${t('Filter by','筛选条件')}">${opts({'':t('All editions','全部版本'),schedule:t('Published schedule','公开费表'),perks:t('Offers with terms','有官方福利'),bin:t('6–8 digit BIN','有 6–8 位卡段'),paused:t('Existing holders only','仅存量用户'),'Lv.1':t('Sheet · Lv.1','表内门槛 · Lv.1'),'Lv.2':t('Sheet · Lv.2','表内门槛 · Lv.2'),'Lv.3':t('Sheet · Lv.3','表内门槛 · Lv.3')},scope)}</select>
  ${button(t('View comparison','查看横向对比'),'scroll','primary','down')}</div>
  <div class="dirBar"><div class="viewSwitch">${[['',t('All rates','全部费率')],...brackets.map(([label,id])=>[id,label])].map(([id,label])=>`<button type="button" data-currency="${id}" aria-pressed="${id===sheetCurrency}">${esc(label)}</button>`).join('')}</div><small id="matchCount" role="status"></small></div>
@@ -438,9 +459,18 @@ function directoryControls(){
 }
 function compare(){
  const keys=Object.keys(cards).filter(k=>matchesCard(cards[k]))
+ const query=search.trim()
+ all('[data-bin]:not(#clearSearch)').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.bin===query)))
+ $('#clearSearch').hidden=!(query||scope||filter)
  $('#matchCount').textContent=keys.length+' / '+Object.keys(cards).length+t(' editions',' 个版本')
  $('#lensNote').textContent=t('Issuer FX is one fee. The sheet estimates total costs and net gains by currency. Search only with a public prefix.','官方 FX 为单项换汇费，整理表列出各币种综合汇损和净收益。请仅用公开卡段查询。')
- if(search.trim()==='454924'&&data.agent)$('#lensNote').insertAdjacentHTML('beforeend',` <a class="external" href="#trial/bin">${t('Check this prefix on ASI:One','在 ASI:One 核对这个卡段')} ↗</a>`)
+ if(/^\d{6,8}$/.test(query)){
+  const shared=query==='454924'
+  $('#lensNote').textContent=shared
+   ?t('KAST and ether.fi share 454924 in the sheet. Check the program and edition before comparing fees.','整理表中的 KAST 与 ether.fi 共用 454924。比较费用前请确认发卡项目和版本。')
+   :t('Prefix matches come from the comparison sheet. Confirm the edition with your issuer.','卡段匹配来自整理表，请向发卡方确认具体版本。')
+  if(shared&&data.agent)$('#lensNote').insertAdjacentHTML('beforeend',` <a class="external" href="#trial/bin">${t('Check this prefix on ASI:One','在 ASI:One 核对这个卡段')} ↗</a>`)
+ }
  $('#directory').innerHTML=keys.map(directoryRow).join('')||`<p class="empty">${t('No matching edition.','没有匹配的卡片。')}</p>`
  $('#side').innerHTML=compareList.length?`<div class="sectionTitle"><h2>${t('Side by side','横向对比')}</h2>${button(t('Compare costs','计算成本'),'useList','primary','arrow')}</div><div class="panel scroll"><table><thead><tr><th>${t('Edition','卡片版本')}</th>${compareList.map(k=>`<th>${cardTitle(k)}</th>`).join('')}</tr></thead><tbody>${sideSheet()}${['network','channel','settlement','fx','purchase','virtual','annual','reward','cap','welcome','referral','kyc','deposit','conversion','refund','limit'].filter(f=>compareList.some(k=>field(cards[k],f)!=='—')).map(f=>`<tr><th>${lang(fieldNames[f])}</th>${compareList.map(k=>`<td>${field(cards[k],f)}</td>`).join('')}</tr>`).join('')}<tr><th>${t('Source','来源')}</th>${compareList.map(k=>`<td>${href(cards[k].sources[0],cards[k].checked)}</td>`).join('')}</tr></tbody></table></div>`:''
 }
@@ -458,6 +488,30 @@ const trials={
  plan:[['Membership','会员成本'],['Is KAST Premium worth it at 500 USD per month?','每月消费 500 美元，KAST 会员值得吗？'],['Was the annual fee clear in the monthly estimate?','你能看懂年费如何分摊到每个月吗？']],
  ai:[['AI subscription','AI 订阅'],['Compare 20 USD for a direct monthly ChatGPT subscription with rewards on Infini and Bybit EU.','官网直付月费 20 美元订阅 ChatGPT，算上返现，比较 Infini 和 Bybit EU。'],['Could you tell which rewards apply and which cards are excluded?','你能看出哪些卡可获返现、哪些卡不适用吗？']]
 }
+function agentDemo(){
+ const chapters=[
+  [8,'A bill in Tokyo','东京消费'],
+  [37,'A shared BIN','共用卡段'],
+  [63,'Subscription rewards','订阅返现'],
+  [91,'Annual fees','会员年费'],
+  [116,'Missing details','缺少金额'],
+  [141,'Check the math','复核计算'],
+ ]
+ return `<article class="demoPage">
+  <div class="demoHead"><h1>${t('CardLens on ASI:One','CardLens 实录')}</h1>
+  <p>${t('Five questions in one chat, followed by a check in the web calculator. Recorded 19 December 2026.','同一段 ASI:One 对话的五次问答与网页复算，录制于 2026 年 12 月 19 日。')}</p></div>
+  <video id="fetchVideo" controls preload="none" playsinline poster="/assets/fetch-cover.jpg" src="/assets/fetch-demo.mp4" aria-label="${t('CardLens live walkthrough','CardLens 实际操作演示')}">
+  <track label="English" kind="captions" srclang="en" src="/assets/fetch-en.vtt">
+  <track label="简体中文" kind="subtitles" srclang="zh-CN" src="/assets/fetch-zh.vtt" ${zh?'default':''}>
+  </video>
+  <div class="demoChapters">${chapters.map(([sec,en,cn])=>`<button type="button" data-jump="${sec}" aria-controls="fetchVideo"><b>${Math.floor(sec/60)}:${String(sec%60).padStart(2,'0')}</b> ${t(en,cn)}</button>`).join('')}</div>
+  <div class="trialActions"><a class="primary" href="#trial/bin">${t('Try the agent','试用智能体')} ${ico('arrow',16)}</a>
+   ${href('https://asi1.ai/shared-chat/64375665-9f77-4a32-b60b-40d682ce7333',t('Read all five replies','查看五轮共享对话'))}
+   <a href="#compare/454924" class="external">${t('Test BIN 454924','试查 454924')}</a>
+  </div>
+  <small>${t('English synthetic narration. The chat and calculator use sample purchases. Check the live terms before relying on a price.','英文合成旁白，支持中文字幕。对话和计算器使用示例金额，请以最新条款为准。')}</small>
+ </article>`
+}
 function trial(key){
  const item=trials[key]
  if(!data.agent)return heading(lang(paths.trial))+`<p>${t('The external chat is unavailable.','外部聊天暂不可用。')} ${nav('advisor')}</p>`
@@ -470,6 +524,7 @@ function trial(key){
  <p id="trialQuestion">${esc(lang(item[1]))}</p>
  <div class="trialActions">${button(t('Copy question','复制问题'),'trialCopy','line')}<a class="primary" href="${esc(data.agent)}" target="_blank" rel="noopener noreferrer">${t('Open ASI:One','打开 ASI:One')} ${ico('up',17)}</a></div>
  <small>${t('ASI:One requires sign-in. Use sample amounts only. Never share card or account details.','ASI:One 需要登录。请只用示例金额，切勿提供卡号或账户信息。')}</small>
+ <a class="external" href="#demo">${t('Watch the demo or read the shared chat','观看实录或查看共享对话')} ${ico('arrow',15)}</a>
  </div>
  <section class="panel trialBody">
  <h2>${lang(item[2])}</h2>
@@ -535,12 +590,13 @@ function render(firstQuote=null){
   funding()
   if(firstQuote&&firstQuote.query){quote=firstQuote;drawResults()}else compute()
  }else if(page==='compare'){
-  if(k==='454924'||k==='all'){search=k==='all'?'':k;scope='';sheetCurrency='';filter=''}
+  if(isSample(k)||k==='all'){search=k==='all'?'':k;scope='';sheetCurrency='';filter=''}
   view.innerHTML=heading(lang(paths.compare),t('Compare issuer terms or explore the 31-row reference sheet by currency.','按条款对比卡片，或按币种查看 31 条整理表记录。'))+directoryControls()
   compare()
  }else if(page==='card'){
   view.innerHTML=`<div class="details"><a href="#compare">${ico('back')} ${lang(paths.compare)}</a><div class="panel prose">${detailBody(k)}${button(t('Calculate this card','用此卡计算'),'single-'+k,'primary','arrow')}</div></div>`
- }else if(page==='advisor')view.innerHTML=advisor()
+ }else if(page==='demo')view.innerHTML=agentDemo()
+ else if(page==='advisor')view.innerHTML=advisor()
  else if(page==='trial')view.innerHTML=trial(Object.hasOwn(trials,k)?k:'jpy')
  else if(page==='rewards')view.innerHTML=rewards()
  else if(page==='reports')reports()
@@ -558,6 +614,19 @@ async function share(){
  sheet(t('Share scenario','分享场景'),`<p>${info}</p><input id="share" readonly value="${esc(url)}"><div class="buttons">${button(t('Copy link','复制链接'),'copy','primary','link')}</div>`)
 }
 document.addEventListener('click',async e=>{
+ const jump=e.target.closest('[data-jump]')
+ if(jump){
+  const player=$('#fetchVideo')
+  player.currentTime=Number(jump.dataset.jump)
+  try{await player.play()}catch{player.focus()}
+  return
+ }
+ const sample=e.target.closest('[data-bin]')
+ if(sample){
+  showSample(sample.dataset.bin)
+  if(!sample.dataset.bin)$('#search').focus({preventScroll:true})
+  return
+ }
  const segment=e.target.closest('[data-currency]')
  if(segment){
   sheetCurrency=segment.dataset.currency
@@ -617,7 +686,11 @@ document.addEventListener('change',e=>{
  else if(el.name==='funding'){readForm();if($('#calc').checkValidity())compute();else{seq++;$('#results').innerHTML=''}}
 })
 document.addEventListener('input',e=>{
- if(e.target.id==='search'){search=e.target.value;compare()}
+ if(e.target.id==='search'){
+  if(location.hash.startsWith('#compare/'))history.replaceState(null,'','#compare')
+  search=e.target.value
+  compare()
+ }
  if(e.target.closest('#calc')&&e.target.tagName==='INPUT'&&e.target.type!=='checkbox'){seq++;$('#results').innerHTML=''}
 })
 document.addEventListener('submit',async e=>{

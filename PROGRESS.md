@@ -35,10 +35,29 @@
 ## 2026-12-16 · v3
 
 - Addressed the second qualifying note about the event preview, rewards setting and exclusions on ranked rows. Tested four public viewport sizes, two simulated parent origins and the 31 image hashes. The [test report](docs/VALIDATION.md) includes results and scope.
-- Published v3 with the second note selected. The saved event draft retained both feedback changes and displayed v3 for judging. The dashboard showed **6/7** with 0/2 given, 2/2 received and 1/1 linked.
-- Published the [public prefix exercise](https://cardlens.wshdym.ccwu.cc/#trial/bin) on the tester board and sent one official Café invitation. The browser walkthrough covers the website only. Live ASI:One evidence, outbound reviews and final approval remain open.
+- Published v3 with the second note selected. The saved event draft retained both feedback changes and displayed v3 for judging. Before the two outgoing reviews, the dashboard showed **6/7** with 0/2 given, 2/2 received and 1/1 linked.
+- Published the [public prefix exercise](https://cardlens.wshdym.ccwu.cc/#trial/bin) on the tester board and sent one official Café invitation. The browser walkthrough covers the website only. Live ASI:One evidence, outbound reviews and final approval were open at that point.
 
 ## 2026-12-16 · Fee comparison
 
 - Verified all 217 rate and entry reward values against the source CSV. Displayed all three currency groups by default, with separate calculations for issuer schedules and sheet estimates. Added per-edition checks to prevent cross-applying Rain and DCS prices.
 - Replaced the Gate family image with the issuer's AI Card photograph and linked the specific voucher terms. Updated the screenshots and [walkthrough](https://cardlens.wshdym.ccwu.cc/demo.mp4?v=20261216-4).
+
+## 2026-12-16 · Event submission
+
+- The event counted both outgoing reviews. The gate showed 2/2 given, 2/2 received and 1/1 linked. The builder submitted CardLens at 16:03 UTC+8. The receipt number is kept out of the public project notes.
+
+## 2026-12-19 · Pre-judging checks
+
+- Confirmed the dashboard status **Submitted for judging**, a working link and v3 for both the public and the judges. Final judges follow the latest eligible release. The event’s [rules](https://www.merryshipmas.com/rules), [terms](https://www.merryshipmas.com/terms) and Event Book now agree on **21 December 07:59 UTC**.
+- The public catalog returned 34 editions. The ACP endpoint returned ready. Agentverse listed the agent as active and available on ASI:One. The ASI:One profile showed the sample request. No test messages were sent during this check.
+- Verified the private Shelled receipt fields without changing them. The Luxor workspace still had no balance. The scheduled check ran on the project server. The official email receipt and the Online-specific Fetch route were awaiting confirmation at this point.
+
+## 2026-12-19 · CardLens v4
+
+- Sent a follow-up to the organizer in the original thread. Recorded a new five-question ASI:One chat, shared it and verified all five replies in a signed-out browser. The competition counter was off for this demonstration and was restored afterward.
+
+
+## 2026-12-20 · Online entry
+
+- The organizer confirmed the entry is eligible for judging with its existing receipt. Online teams use the event app only. Sponsor proof remains a distinct check.
